@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Universal Music Studio Beta 1.0: generador multigénero de prompts para Suno con controles personalizables.">
-<title>Universal Music Studio | Suno Prompt Architect · Beta 1.0</title>
+<meta name="description" content="Universal Music Studio Beta 1.1: estudio multigénero ampliado para diseñar prompts musicales detallados para Suno.">
+<meta name="application-name" content="Universal Music Studio">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2350b8ff%27/%3E%3Cstop offset=%271%27 stop-color=%27%238175ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2717%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M27 15v27.5a8 8 0 1 1-5-7.4V22l24-5v21.5a8 8 0 1 1-5-7.4V12z%27 fill=%27%23081321%27/%3E%3C/svg%3E">
+<title>Universal Music Studio | Suno Prompt Architect · Beta 1.1</title>
 <style>
 :root{
   --bg:#0b1220;--bg2:#111c2d;--panel:#142238;--panel2:#192b43;--panel3:#0e1929;
@@ -153,6 +155,33 @@ body[data-theme="light"] .footer-note{color:#68768a}
 @media(max-width:850px){.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.preset-grid{grid-template-columns:1fr 1fr}.top-actions{align-items:stretch}.appearance-settings{width:100%}.appearance-settings>summary{width:100%}.appearance-pop{left:0;right:auto}.version-pill{margin-left:5px}}
 
+
+/* Beta 1.1 — responsive header, expanded controls and touch-friendly layout */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:19px;background:rgba(15,27,44,.72);backdrop-filter:blur(14px)}
+.brand{width:100%;align-items:center}.brand h1{font-size:clamp(17px,2vw,24px);line-height:1.22;overflow-wrap:anywhere}.brand p{font-size:10px;letter-spacing:.15em}
+.top-actions{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:11px;padding-top:13px;border-top:1px solid var(--line)}
+.action-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.action-group+.action-group{padding-left:11px;border-left:1px solid var(--line)}
+.action-group .btn{min-height:40px}.appearance-settings{position:relative}
+.exclude-chip-grid{display:flex;flex-wrap:wrap;gap:7px;padding:3px 0 5px}
+.exclude-chip{border:1px solid var(--line2);background:rgba(255,255,255,.045);color:var(--text);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;line-height:1.15;transition:.15s ease}
+.exclude-chip:hover,.exclude-chip:focus-visible{border-color:var(--accent);background:rgba(98,182,255,.13);outline:none}
+body[data-theme="light"] .topbar{background:rgba(255,255,255,.82)}
+body[data-theme="light"] .exclude-chip{background:#f7f9fc;color:#23334a}
+.field input[type=text]{min-width:0}
+select,textarea,input{max-width:100%}
+.panel,.panel-head,.form-body,.group-content,.field,.output-body{min-width:0}
+.workspace{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)}
+@media(min-width:1100px){.topbar{grid-template-columns:minmax(250px,.8fr) minmax(0,1.7fr);align-items:center}.top-actions{justify-content:flex-end;border-top:0;border-left:1px solid var(--line);padding:0 0 0 14px}.action-group{justify-content:flex-end}.action-group+.action-group{border-left:1px solid var(--line)}}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr)}.output-panel{position:static}.top-actions{justify-content:flex-start;flex-wrap:wrap}.action-group+.action-group{padding-left:0;border-left:0}}
+@media(max-width:650px){
+ .app{padding:10px 9px 30px}.topbar{padding:13px;border-radius:15px;gap:12px}.brand{align-items:flex-start}.logo{width:40px;height:40px;flex:0 0 40px;border-radius:12px;font-size:20px}.brand h1{font-size:clamp(15px,4.2vw,20px);letter-spacing:.01em}.brand p{font-size:9px;letter-spacing:.1em}.version-pill{font-size:9px;margin-left:4px;padding:3px 6px}
+ .top-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.action-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.action-group .btn{width:100%;min-width:0;padding:9px 7px;font-size:11px;white-space:normal}.appearance-settings{width:100%;grid-column:1/-1}.appearance-settings>summary{width:100%}.appearance-settings>summary{width:100%;min-height:40px}.appearance-pop{left:0;right:auto;width:min(290px,calc(100vw - 36px))}
+ .hero{padding:18px 15px;margin-bottom:13px}.hero h2{font-size:26px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px 7px}.stat strong{font-size:17px}.stat span{font-size:8px;letter-spacing:.06em}
+ .workspace{gap:12px}.fields{grid-template-columns:minmax(0,1fr);gap:11px}.field.full{grid-column:auto}.panel-head{padding:13px}.form-body,.output-body{padding:11px}.group-content{padding:2px 10px 13px}.group-meta{font-size:9px;letter-spacing:.04em}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preset{min-width:0}.tabs{gap:3px}.tab{padding:9px 4px;font-size:10px}.output-actions{grid-template-columns:1fr}.output-actions .btn:first-child{grid-column:auto}.output-box{min-height:200px;font-size:11px;padding:11px}.summary-grid{grid-template-columns:1fr 1fr}.footer-note{font-size:10px}
+}
+@media(max-width:380px){.top-actions{grid-template-columns:1fr}.action-group{grid-template-columns:1fr}.appearance-settings{grid-column:auto}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.preset-grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.exclude-chip{transition:none}}
+
 </style>
 </head>
 <body>
@@ -160,26 +189,32 @@ body[data-theme="light"] .footer-note{color:#68768a}
   <header class="topbar">
     <div class="brand">
       <div class="logo">♫</div>
-      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.0</span></h1><p>Suno Prompt Architect</p></div>
+      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.1</span></h1><p>Suno Prompt Architect</p></div>
     </div>
     <div class="top-actions">
-      <button class="btn danger" id="clearBtn" type="button" title="Vaciar todas las variables">⌫ Limpiar campos</button>
-      <button class="btn" id="themeToggle" type="button">☼ Modo claro</button>
-      <details class="appearance-settings" id="appearanceSettings">
-        <summary>◉ Colores</summary>
-        <div class="appearance-pop">
-          <strong>Personalizar apariencia</strong>
-          <div class="color-row"><label for="accentPicker">Color de acento</label><input type="color" id="accentPicker" value="#62b6ff"></div>
-          <div class="color-row"><label for="backgroundPicker">Fondo principal</label><input type="color" id="backgroundPicker" value="#0b1220"></div>
-          <div class="color-row"><label for="panelPicker">Paneles</label><input type="color" id="panelPicker" value="#142238"></div>
-          <button class="btn subtle" id="resetColors" type="button">Restaurar colores</button>
-        </div>
-      </details>
-      <button class="btn" id="saveBtn" type="button">◉ Guardar configuración</button>
-      <button class="btn" id="savedBtn" type="button">▤ Mis configuraciones</button>
-      <button class="btn" id="exportJsonBtn" type="button">↓ Exportar JSON</button>
-      <button class="btn" id="importJsonBtn" type="button">↑ Importar JSON</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <div class="action-group" aria-label="Acciones y apariencia">
+        <button class="btn danger" id="clearBtn" type="button" title="Vaciar todas las variables">⌫ Limpiar campos</button>
+        <button class="btn" id="themeToggle" type="button">☼ Modo claro</button>
+        <details class="appearance-settings" id="appearanceSettings">
+          <summary>◉ Colores</summary>
+          <div class="appearance-pop">
+            <strong>Personalizar apariencia</strong>
+            <div class="color-row"><label for="accentPicker">Color de acento</label><input type="color" id="accentPicker" value="#62b6ff"></div>
+            <div class="color-row"><label for="backgroundPicker">Fondo principal</label><input type="color" id="backgroundPicker" value="#0b1220"></div>
+            <div class="color-row"><label for="panelPicker">Paneles</label><input type="color" id="panelPicker" value="#142238"></div>
+            <button class="btn subtle" id="resetColors" type="button">Restaurar colores</button>
+          </div>
+        </details>
+      </div>
+      <div class="action-group" aria-label="Configuraciones guardadas">
+        <button class="btn" id="saveBtn" type="button">◉ Guardar configuración</button>
+        <button class="btn" id="savedBtn" type="button">▤ Mis configuraciones</button>
+      </div>
+      <div class="action-group" aria-label="Importar y exportar">
+        <button class="btn" id="exportJsonBtn" type="button">↓ Exportar JSON</button>
+        <button class="btn" id="importJsonBtn" type="button">↑ Importar JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
     </div>
   </header>
 <main class="workspace">
@@ -197,6 +232,10 @@ body[data-theme="light"] .footer-note{color:#68768a}
           <div class="group-content"><div class="fields">
             <div class="field"><label for="genre1">Género principal</label><select id="genre1"></select></div>
             <div class="field"><label for="genre2">Segundo género</label><select id="genre2"></select></div>
+            <div class="field"><label for="subgenre1">Subgénero principal</label><select id="subgenre1"></select></div>
+            <div class="field"><label for="subgenre2">Subgénero complementario</label><select id="subgenre2"></select></div>
+            <div class="field"><label for="customGenre">Género personalizado</label><input id="customGenre" type="text" placeholder="Escribe un género propio..."></div>
+            <div class="field"><label for="customSubgenre">Subgénero personalizado</label><input id="customSubgenre" type="text" placeholder="Escribe un subgénero o microestilo..."></div><div class="field full"><small class="hint">La biblioteca incluye estilos internacionales y una sección ampliada de Regional Mexicano. Los campos personalizados permiten introducir etiquetas propias.</small></div>
             <div class="field full"><label for="blend">Balance de la fusión</label><select id="blend">
               <option value="">Seleccionar balance de fusión...</option><option value="Balanced fusion, both genres equally prominent">50/50 · Equilibrado</option>
               <option value="Primary genre dominant, secondary genre used as complementary elements">Predominio del género principal</option>
@@ -232,7 +271,14 @@ body[data-theme="light"] .footer-note{color:#68768a}
             <div class="field"><label for="bass">Bajo</label><select id="bass"></select></div>
             <div class="field"><label for="drums">Percusión y batería</label><select id="drums"></select></div>
             <div class="field"><label for="guitar">Guitarras</label><select id="guitar"></select></div>
-            <div class="field full"><label for="keys">Piano y teclados</label><select id="keys"></select></div>
+            <div class="field"><label for="keys">Piano y teclados</label><select id="keys"></select></div>
+            <div class="field"><label for="strings">Cuerdas adicionales</label><select id="strings"></select></div>
+            <div class="field"><label for="brassWoodwinds">Metales y maderas</label><select id="brassWoodwinds"></select></div>
+            <div class="field"><label for="regionalMexican">Instrumentación regional mexicana</label><select id="regionalMexican"></select></div>
+            <div class="field"><label for="acousticWorld">Instrumentos acústicos y del mundo</label><select id="acousticWorld"></select></div>
+            <div class="field"><label for="percussionDetail">Percusión complementaria</label><select id="percussionDetail"></select></div>
+            <div class="field"><label for="electronicDetail">Capas y efectos electrónicos</label><select id="electronicDetail"></select></div>
+            <div class="field full"><label for="soloInstrument">Instrumento solista / protagonista</label><select id="soloInstrument"></select></div>
           </div></div>
         </details>
 
@@ -254,8 +300,16 @@ body[data-theme="light"] .footer-note{color:#68768a}
           <summary>05 · Estructura y dinámica <span class="group-meta">Arreglo / evolución</span></summary>
           <div class="group-content"><div class="fields">
             <div class="field full"><label for="structure">Estructura principal</label><select id="structure"></select></div>
+            <div class="field"><label for="introArrangement">Intro / apertura</label><select id="introArrangement"></select></div>
+            <div class="field"><label for="verseArrangement">Versos / desarrollo</label><select id="verseArrangement"></select></div>
+            <div class="field"><label for="preChorusArrangement">Pre-coro / build-up</label><select id="preChorusArrangement"></select></div>
+            <div class="field"><label for="chorusArrangement">Coro / drop principal</label><select id="chorusArrangement"></select></div>
+            <div class="field"><label for="bridgeArrangement">Puente / breakdown</label><select id="bridgeArrangement"></select></div>
+            <div class="field"><label for="instrumentalBreak">Interludio / solo instrumental</label><select id="instrumentalBreak"></select></div>
+            <div class="field"><label for="finaleArrangement">Clímax / outro / final</label><select id="finaleArrangement"></select></div>
             <div class="field"><label for="dynamics">Dinámica de intensidad</label><select id="dynamics"></select></div>
             <div class="field"><label for="transitions">Transiciones y efectos</label><select id="transitions"></select></div>
+            <div class="field full"><label for="customStructure">Estructura personalizada / indicaciones por sección</label><textarea id="customStructure" rows="3" placeholder="Ej. intro de 8 compases, verso íntimo, coro con banda completa, solo de acordeón, último coro doble y cierre seco..."></textarea></div>
           </div></div>
         </details>
 
@@ -264,7 +318,8 @@ body[data-theme="light"] .footer-note{color:#68768a}
           <div class="group-content"><div class="fields">
             <div class="field"><label for="production">Estética de producción</label><select id="production"></select></div>
             <div class="field"><label for="mix">Mezcla y espacialidad</label><select id="mix"></select></div>
-            <div class="field full"><label for="exclude">Excluir estilos y elementos no deseados</label><textarea id="exclude" rows="4" placeholder="Ej. muddy mix, harsh clipping, unwanted genres..."></textarea><small class="hint">Este texto se enviará al campo Exclude. Si tu versión de Suno no muestra ese campo, puedes omitirlo.</small></div>
+            <div class="field full"><label>Agregar exclusiones rápidas</label><div class="exclude-chip-grid" id="excludeChips" aria-label="Botones de estilos y elementos para excluir"></div><small class="hint">Cada botón agrega el término al campo Exclude. Puedes combinar varios y editar el texto manualmente.</small></div>
+            <div class="field full"><label for="exclude">Excluir estilos y elementos no deseados</label><textarea id="exclude" rows="4" placeholder="Ej. reggaeton, trap beat, distorted vocals, muddy mix, harsh clipping..."></textarea><small class="hint">Este texto se enviará al campo Exclude. Si tu versión de Suno no muestra ese campo, puedes omitirlo.</small></div>
           </div></div>
         </details>
       </div>
@@ -293,7 +348,7 @@ body[data-theme="light"] .footer-note{color:#68768a}
       </div>
     </aside>
   </main>
-  <p class="footer-note">Universal Music Studio Beta 1.0 · Herramienta local para diseñar prompts. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
+  <p class="footer-note">Universal Music Studio Beta 1.1 · Herramienta local para diseñar prompts. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
@@ -357,12 +412,94 @@ const optionSets = {
   mix: [
     ['Amplia y cinematográfica','Wide stereo image, powerful controlled low end, clear vocals and detailed orchestral separation'],['Potente y contundente','Punchy dynamic mix, tight bass, strong transients and impactful drums'],['Cálida y orgánica','Warm natural mix, organic instrument separation and smooth dynamic balance'],['Profunda e inmersiva','Deep immersive spatial image, atmospheric reverberation and expansive soundstage'],['Limpia y definida','Clean detailed mix, precise frequency balance, focused instruments and transparent sound']
   ]
-};;
+ };
+// Expanded genre library and additional production variables — Beta 1.1.
+const expandedGenres = [
+ ['Afro House','Afro House'],['Organic House','Organic House'],['Melodic House','Melodic House'],['Bass House','Bass House'],['Future Rave','Future Rave'],['Speed House','Speed House'],['Hardstyle','Hardstyle'],['Hardcore Techno','Hardcore Techno'],['UK Garage','UK Garage'],['2-Step Garage','2-Step Garage'],['Jersey Club','Jersey Club'],['Liquid Drum and Bass','Liquid Drum and Bass'],['Neurofunk','Neurofunk'],['Breakcore','Breakcore'],['Trip-Hop','Trip-Hop'],['IDM / Intelligent Electronica','IDM / Intelligent Electronica'],['Big Beat','Big Beat'],['Electroclash','Electroclash'],['Darkwave','Darkwave'],['EBM','Electronic Body Music'],['Vaporwave','Vaporwave'],['Dream Pop','Dream Pop'],['Bedroom Pop','Bedroom Pop'],['Art Pop','Art Pop'],['Hyperpop','Hyperpop'],['Baroque Pop','Baroque Pop'],['Power Pop','Power Pop'],['Indie Folk','Indie Folk'],['Folk Pop','Folk Pop'],['Country Pop','Country Pop'],['Country Rock','Country Rock'],['Americana','Americana'],['Bluegrass','Bluegrass'],['Alt-Country','Alternative Country'],['Blues Rock','Blues Rock'],['Southern Rock','Southern Rock'],['Psychedelic Rock','Psychedelic Rock'],['Post-Rock','Post-Rock'],['Shoegaze','Shoegaze'],['Grunge','Grunge'],['Punk Rock','Punk Rock'],['Pop Punk','Pop Punk'],['Emo Rock','Emo Rock'],['Post-Hardcore','Post-Hardcore'],['Alternative Metal','Alternative Metal'],['Progressive Metal','Progressive Metal'],['Symphonic Metal','Symphonic Metal'],['Power Metal','Power Metal'],['Gothic Metal','Gothic Metal'],['Folk Metal','Folk Metal'],['Metalcore','Metalcore'],['Nu Metal','Nu Metal'],['Latin Urban','Latin Urban'],['Reggaeton','Reggaeton'],['Dembow','Dembow'],['Latin Trap','Latin Trap'],['Bachata','Bachata'],['Salsa','Salsa'],['Merengue','Merengue'],['Cumbia','Cumbia'],['Cumbia Sonidera','Cumbia Sonidera'],['Vallenato','Vallenato'],['Bolero','Bolero'],['Mambo','Mambo'],['Cha-Cha-Chá','Cha-Cha-Chá'],['Son Cubano','Son Cubano'],['Rumba Flamenca','Rumba Flamenca'],['Flamenco Pop','Flamenco Pop'],['Tango','Tango'],['Bossa Nova','Bossa Nova'],['Samba','Samba'],['MPB','Música Popular Brasileira'],['Regional Mexicano','Regional Mexican Music'],['Norteño','Norteño'],['Norteño Sax','Norteño Sax'],['Norteño Banda','Norteño Banda'],['Banda Sinaloense','Banda Sinaloense'],['Banda Tradicional','Traditional Mexican Banda'],['Mariachi','Mariachi'],['Ranchera','Ranchera'],['Corrido','Corrido'],['Corrido Tumbado','Corrido Tumbado'],['Corrido Progresivo','Progressive Corrido'],['Corrido Bélico','Corrido Bélico'],['Corrido Romántico','Romantic Corrido'],['Sierreño','Sierreño'],['Campirano','Campirano'],['Sierreño Urbano','Urban Sierreño'],['Huapango Norteño','Norteño Huapango'],['Huapango Arribeño','Huapango Arribeño'],['Música Huasteca','Huasteca Regional Music'],['Grupero','Grupero'],['Balada Grupera','Grupero Ballad'],['Duranguense','Duranguense'],['Tecnobanda','Tecnobanda'],['Quebradita','Quebradita'],['Cumbia Norteña','Cumbia Norteña'],['Cumbia Grupera','Cumbia Grupera'],['Bolero Ranchero','Bolero Ranchero'],['Mariachi Pop','Mariachi Pop'],['Ranchera Pop','Ranchera Pop'],['Polka Norteña','Norteño Polka'],['Redova y Chotís','Redova and Chotis'],['Son Jarocho','Son Jarocho'],['Son Huasteco','Son Huasteco'],['Son Istmeño','Son Istmeño'],['Jazz','Jazz'],['Bebop','Bebop'],['Smooth Jazz','Smooth Jazz'],['Swing','Swing'],['Big Band','Big Band'],['Modal Jazz','Modal Jazz'],['Nu Jazz','Nu Jazz'],['Gospel','Gospel'],['Contemporary Christian','Contemporary Christian Music'],['Spiritual / Sacred','Sacred Music'],['Neo-Soul','Neo-Soul'],['Funk','Funk'],['Disco','Disco'],['Afrobeats','Afrobeats'],['Amapiano','Amapiano'],['Highlife','Highlife'],['Reggae','Reggae'],['Dancehall','Dancehall'],['Dub','Dub'],['Ska','Ska'],['Celtic Folk','Celtic Folk'],['Andean Folk','Andean Folk'],['World Fusion','World Music Fusion'],['New Classical','Contemporary Classical'],['Chamber Music','Chamber Music'],['Minimalism','Musical Minimalism'],['Opera','Opera'],['Neoclassical','Neoclassical Music']
+];
+optionSets.genre1.push(...expandedGenres);
+const expandedSubgenres = [
+ 'Norteño clásico','Norteño romántico','Norteño sax con balada','Norteño con acordeón protagonista','Norteño banda','Norteño moderno','Norteño cumbia','Norteño huapango','Norteño polka','Norteño country','Norteño pop','Norteño rock','Banda sinaloense romántica','Banda sinaloense de viento','Banda de tambora tradicional','Banda moderna con tuba','Banda quebradita','Banda cumbia','Banda ranchera','Banda balada','Banda festiva','Banda con metales cinematográficos','Mariachi tradicional','Mariachi ranchero','Mariachi de gala','Mariachi romántico','Mariachi pop','Mariachi sinfónico','Mariachi bolero','Ranchera tradicional','Ranchera moderna','Ranchera sentimental','Ranchera bravía','Bolero ranchero','Corrido tradicional','Corrido norteño','Corrido sierreño','Corrido tumbado acústico','Corrido tumbado urbano','Corrido progresivo','Corrido bélico','Corrido romántico','Corrido de superación','Corrido narrativo','Corrido con banda','Corrido con tololoche','Corrido con requinto','Sierreño de guitarra y requinto','Sierreño romántico','Sierreño urbano','Campirano acústico','Campirano romántico','Huapango norteño','Huapango huasteco','Huapango arribeño','Duranguense tradicional','Duranguense romántico','Tecnobanda de metales','Quebradita noventera','Grupero romántico','Balada grupera','Cumbia norteña','Cumbia grupera','Cumbia sonidera mexicana','Cumbia texana','Cumbia andina','Polka norteña','Redova norteña','Chotís norteño','Son jarocho tradicional','Son huasteco huapanguero','Afro house melódico','Afro house orgánico','Progressive house melódico','Deep house soulful','Tech house minimal','Melodic techno cinematográfico','Uplifting trance','Vocal trance','Psytrance full-on','Psytrance progressive','Liquid drum and bass','Neurofunk oscuro','Synthwave cinematográfico','Dream pop atmosférico','Indie pop alternativo','Pop rock de estadio','Power ballad','Hard rock clásico','Symphonic metal épico','Progressive metal instrumental','Latin pop romántico','Latin pop bailable','Reggaeton old school','Reggaeton pop','Reggaeton oscuro','Latin trap melódico','Bachata sensual','Bachata tradicional','Salsa romántica','Salsa dura','Merengue típico','Cumbia villera','Cumbia romántica','Bolero clásico','Bossa nova lounge','Flamenco fusión','Country western','Outlaw country','Bluegrass acústico','Americana cinematográfica','Neo-soul alternativo','Gospel coral','Jazz fusión','Jazz cinematic','Ambient drone','Dark ambient','Cinematic orchestral','Neo-classical piano','Post-rock crescendo','Shoegaze dreamlike'
+].map(x=>[x,x]);
+const expandedInstrumentOptions = {
+ orchestra: [
+  ['Cuerdas completas legato y pizzicato','Full string section: violins, violas, cellos and double basses, legato, pizzicato and tremolo articulations'],['Cámara barroca','Baroque chamber ensemble with harpsichord, violins, viola da gamba and continuo'],['Orquesta romántica','Romantic symphony orchestra with lush strings, expressive woodwinds and broad brass'],['Orquesta de metales','Large brass ensemble with French horns, trumpets, trombones, bass trombone and tuba'],['Cuerdas cinematográficas rítmicas','Cinematic string ostinatos, spiccato, marcato and rhythmic unison patterns'],['Coro sinfónico mixto','Mixed SATB choir with orchestral support and wide cinematic harmonies'],['Arpa y celesta','Concert harp, celesta, glockenspiel and delicate orchestral colors'],['Ensemble de cámara moderno','Modern chamber ensemble with intimate strings, piano and subtle woodwinds']
+ ],
+ orchestralStyle: [
+  ['Contrapunto y fugato','Detailed orchestral counterpoint, fugato passages and interwoven melodic lines'],['Ostinato rítmico','Persistent rhythmic ostinatos in strings, brass and low orchestral instruments'],['Legato expresivo','Long expressive legato phrases, lyrical string melodies and warm harmonic voicing'],['Staccato y spiccato','Precise staccato, spiccato and marcato orchestral articulations'],['Crescendo por capas','Layered orchestral crescendo with incremental additions of strings, brass and percussion'],['Contrapunto coral','Choir and orchestra with layered counterpoint and sustained harmonic movement']
+ ],
+ synth: [
+  ['Juno / analog poly synth','Warm analog polyphonic synthesizers, lush chorus pads and vintage filter movement'],['FM digital bells','FM synthesis bells, glassy digital mallets and crystalline harmonic accents'],['Granular textures','Granular synthesis, micro-sampling, evolving spectral textures and atmospheric details'],['Wavetable leads','Modern wavetable synthesizer leads, animated modulation and bright harmonic movement'],['Modular sequences','Modular analog sequences, clocked pulses, random modulation and evolving patterns'],['Vocoder / talkbox','Synthesizer vocoder textures, formant movement and robotic harmonic layers'],['Chiptune / 8-bit','8-bit chiptune arpeggios, pulse waves and retro game-inspired textures'],['Tape textures','Tape-worn synth pads, wow and flutter, analog hiss and soft saturation']
+ ],
+ bass: [
+  ['Sub bass 808','Deep 808 sub bass with controlled slides, long tails and tight kick interaction'],['808 distorsionado','Saturated distorted 808 bass with aggressive midrange harmonics'],['Synth bass mono','Monophonic analog synth bass with resonant filter and punchy envelopes'],['Fretless bass','Expressive fretless electric bass with slides and fluid melodic phrasing'],['Upright double bass','Acoustic upright double bass with woody resonance and natural articulation'],['Slap bass','Percussive slap and pop electric bass with syncopated funk accents'],['Bajo sexto grave','Low-register bajo sexto and acoustic bass support with regional Mexican articulation'],['Tololoche','Traditional tololoche bass with woody plucked tone and regional Mexican pulse'],['Tuba / sousaphone bass','Deep banda tuba or sousaphone bass line with punchy low brass articulation']
+ ],
+ drums: [
+  ['Batería acústica vintage','Vintage acoustic drum kit with dry snare, warm kick and restrained cymbals'],['Batería moderna pop','Modern pop drum kit with tight kick, crisp snare and controlled tom fills'],['Breakbeat cortado','Chopped breakbeats, syncopated ghost notes and intricate sampled drum patterns'],['Drum and bass breaks','Fast breakbeat drums with detailed ghost notes and rolling hi-hats'],['Trap hats y rolls','Trap hi-hat rolls, syncopated snare patterns and punchy electronic kick'],['Boom bap','Dusty boom bap kick and snare, swung sample-based percussion'],['Half-time pesado','Heavy half-time kick and snare with spacious low percussion'],['Banda tambora y tarola','Traditional banda tambora and tarola patterns with lively regional accents'],['Tambora sinaloense','Sinaloense tambora ensemble with deep bass drum and bright snare patterns'],['Redoblante de marcha','Marching snare rolls, rudimental flourishes and ensemble accents']
+ ],
+ guitar: [
+  ['Guitarra de doce cuerdas','Bright twelve-string acoustic and electric guitar layers'],['Guitarra barítona','Low-tuned baritone electric guitar with wide sustained tones'],['Guitarra slide / lap steel','Expressive slide guitar and lap steel glides with country-style phrasing'],['Guitarra nylon','Nylon-string classical guitar with warm fingerstyle articulation'],['Guitarra requinto','Mexican requinto guitar with bright melodic runs and ornamented fills'],['Bajo sexto rítmico','Bajo sexto strumming and bass-register chord movement in regional Mexican style'],['Guitarra sierreña','Sierreño acoustic guitar ensemble with tight rhythmic strumming'],['Guitarra eléctrica surf','Clean surf guitar with spring reverb and tremolo'],['Guitarra funk muteada','Muted funk guitar scratches, tight chord stabs and syncopated rhythm'],['Guitarra djent / metal','Precision low-tuned palm-muted guitar riffs and percussive modern metal articulation']
+ ],
+ keys: [
+  ['Fender Rhodes','Vintage Fender Rhodes electric piano with warm bell-like tine attack'],['Wurlitzer','Wurlitzer electric piano with gritty midrange and percussive response'],['Clavinet','Clavinet funk keyboard with sharp muted rhythmic articulation'],['Hammond B3','Hammond B3 organ with rotary Leslie speaker movement'],['Órgano de iglesia','Pipe organ with monumental sustained chords and reverberant acoustic space'],['Clavicémbalo','Harpsichord with crisp baroque plucked strings'],['Melotrón','Mellotron flute and string tape keyboard textures'],['Piano preparado','Prepared piano with muted, mechanical and percussive timbres'],['Piano vertical íntimo','Upright piano with intimate room resonance and felted hammer tone'],['Acordeón de teclado','Keyboard accordion with expressive bellows dynamics and melodic phrasing']
+ ]
+};
+Object.entries(expandedInstrumentOptions).forEach(([k,v])=>optionSets[k].push(...v));
+optionSets.subgenre1=expandedSubgenres;
+optionSets.subgenre2=expandedSubgenres;
+optionSets.strings=[
+ ['Violín solista','Expressive solo violin with lyrical vibrato and agile melodic ornamentation'],['Violas y cellos','Warm viola and cello harmonies with sustained legato and rhythmic accents'],['Contrabajos','Deep double bass section with pizzicato and arco articulations'],['Cuarteto de cuerdas','String quartet with two violins, viola and cello'],['Arpa','Concert harp arpeggios, glissandos and delicate plucked accents'],['Mandolina','Bright mandolin tremolo and rhythmic picking'],['Banjo','Acoustic banjo rolls and country-bluegrass picking'],['Dobro','Resonator dobro guitar with metallic slide tone'],['Sin cuerdas adicionales','No additional string instruments']
+];
+optionSets.brassWoodwinds=[
+ ['Trompetas y trombones','Trumpet and trombone section with bold stabs and melodic brass lines'],['Trompas francesas','French horn ensemble with broad cinematic harmonic swells'],['Tuba y bombardino','Tuba and euphonium with rounded low brass and lyrical counterlines'],['Saxofón alto y tenor','Alto and tenor saxophones with expressive riffs and section voicings'],['Saxofón barítono','Baritone saxophone with deep punchy riffs'],['Clarinete y clarinete bajo','Clarinet and bass clarinet with agile lines and dark low-register color'],['Flauta y piccolo','Concert flute and piccolo with bright agile passages'],['Oboe y corno inglés','Oboe and English horn with lyrical expressive melodies'],['Fagot y contrafagot','Bassoon and contrabassoon with warm woody low-register lines'],['Metales de banda mexicana','Mexican banda brass section: trumpets, trombones, clarinets and tuba']
+];
+optionSets.regionalMexican=[
+ ['Acordeón diatónico norteño','Diatonic button accordion with norteño phrasing, melodic runs and bellows accents'],['Acordeón cromático','Chromatic accordion with expressive lead lines and broad chord voicings'],['Bajo sexto','Bajo sexto with syncopated regional Mexican strumming and bass movement'],['Bajo quinto','Bajo quinto rhythmic accompaniment with bright strummed chords'],['Requinto mexicano','Mexican requinto lead guitar with fast melodic fills and ornamented phrases'],['Tololoche','Tololoche acoustic bass with woody plucked tone'],['Tuba sinaloense','Sinaloense banda tuba with punchy bass lines and rhythmic accents'],['Tambora y tarola','Banda tambora and tarola with traditional regional rhythmic patterns'],['Trompetas de banda','Banda trumpets playing harmonized melodic lines and rhythmic stabs'],['Trombones de banda','Banda trombones with bold low-mid brass harmonies'],['Clarinetes de banda','Banda clarinet section with agile melodic runs and bright countermelodies'],['Saxofón norteño','Tenor saxophone with norteño sax riffs and melodic fills'],['Vihuela mexicana','Mexican vihuela with bright rhythmic strumming'],['Guitarrón de mariachi','Mariachi guitarrón with resonant plucked bass patterns'],['Violines de mariachi','Mariachi violin section with lyrical unison melodies and harmonized responses'],['Trompetas de mariachi','Mariachi trumpets with bold melodic calls and harmonized phrases'],['Guitarra de mariachi','Mariachi acoustic guitar rhythmic accompaniment'],['Charchetas / saxhores','Regional Mexican low brass and saxhorn textures'],['Metales + acordeón','Banda brass ensemble combined with expressive norteño accordion'],['Requinto + bajo sexto','Sierreño lead requinto and bajo sexto rhythmic foundation'],['Tuba + charchetas','Banda tuba and charchetas with full low brass movement'],['Sin instrumentos regionales','No specific regional Mexican instruments']
+];
+optionSets.acousticWorld=[
+ ['Piano acústico','Acoustic grand piano with natural hammer attack and room resonance'],['Guitarra clásica','Classical nylon-string guitar with fingerpicked passages'],['Cuatro venezolano','Venezuelan cuatro strumming and bright rhythmic patterns'],['Charango','Andean charango with bright tremolo and rhythmic picking'],['Quena y zampoña','Andean quena flute and panpipes with breathy melodic lines'],['Bandoneón','Bandoneon with expressive tango phrasing and bellows dynamics'],['Ukelele','Ukulele with light plucked strumming'],['Cítara / sitar','Sitar with ornamented Indian melodic phrases and sympathetic string resonance'],['Kora','West African kora with cascading plucked patterns'],['Oud','Oud with warm Middle Eastern plucked ornamentation'],['Duduk','Armenian duduk with breathy and mournful melodic tone'],['Violín folk','Folk fiddle with ornamented regional melodic phrasing'],['Acordeón diatónico folk','Folk diatonic accordion with dance rhythms and melodic flourishes'],['Sin instrumentos acústicos extra','No additional acoustic or world instruments']
+];
+optionSets.percussionDetail=[
+ ['Congas y bongós','Congas and bongos with syncopated hand percussion patterns'],['Cajón peruano','Peruvian cajón with deep bass slaps and crisp high tones'],['Timbales latinos','Latin timbales with metallic fills and bell accents'],['Güiro y maracas','Guiro and maracas with continuous Latin rhythmic texture'],['Claves y campana','Afro-Cuban claves and cowbell patterns'],['Pandereta y shaker','Tambourine and shaker with bright high-frequency motion'],['Darbuka y riq','Darbuka and riq with Middle Eastern hand percussion ornamentation'],['Taiko y bombos','Taiko drums and large ceremonial bass drums'],['Tímpani y gran cassa','Orchestral timpani and concert bass drum impacts'],['Cencerro y güira','Cowbell and güira with Caribbean rhythmic drive'],['Vibraslap y accesorios','Vibraslap, woodblocks, triangles and assorted percussion colors'],['Sin percusión adicional','No extra percussion layers']
+];
+optionSets.electronicDetail=[
+ ['Risers y downlifters','Long risers, downlifters and cinematic transition sweeps'],['Impacts y booms','Deep cinematic impacts, sub drops and metallic hits'],['Noise sweeps y filtros','White-noise sweeps, filter automation and resonant transitions'],['Glitches y stutters','Glitch edits, rhythmic stutters and granular fills'],['Reverse cymbals','Reverse cymbals, reversed piano swells and suction transitions'],['Arpegios secuenciados','Clocked arpeggiators and evolving step-sequenced patterns'],['Sidechain pumping','Rhythmic sidechain compression and breathing synth pads'],['Vocoder y formantes','Vocoder layers and synthetic formant textures'],['Texturas lo-fi','Vinyl noise, tape hiss, subtle wow and flutter'],['Sin efectos adicionales','No extra electronic effects']
+];
+optionSets.soloInstrument=[
+ ['Acordeón','Expressive accordion lead melody'],['Requinto','Mexican requinto lead guitar solo'],['Bajo sexto','Bajo sexto featured rhythmic and melodic phrases'],['Saxofón','Expressive saxophone solo'],['Trompeta','Trumpet lead solo'],['Violín','Solo violin melody'],['Cello','Expressive solo cello'],['Guitarra eléctrica','Electric guitar lead solo'],['Guitarra acústica','Acoustic guitar fingerstyle solo'],['Piano','Piano solo passage'],['Sintetizador lead','Soaring synthesizer lead melody'],['Flauta','Flute solo melody'],['Arpa','Harp solo arpeggios'],['Voz / melisma','Lead vocal melismatic passage'],['Sin instrumento solista','No featured solo instrument']
+];
+const sectionOptions = {
+ introArrangement:[['Intro atmosférica','Atmospheric instrumental intro with gradual texture reveals'],['Intro acústica íntima','Intimate solo acoustic instrument introduction'],['Intro de banda completa','Full band opening with immediate rhythmic energy'],['Intro de acordeón','Norteño accordion lead intro with a memorable melodic hook'],['Intro de metales','Banda brass fanfare with trumpet and trombone accents'],['Intro orquestal','Cinematic orchestral opening with strings and brass'],['Intro electrónica DJ','Extended electronic DJ intro with beat and filtered synth layers'],['Intro vocal / hablado','Spoken or sung vocal pickup before the main groove'],['Intro minimalista','Sparse minimal intro with a single motif'] ],
+ verseArrangement:[['Verso contenido','Restrained verse arrangement with reduced instrumentation and intimate vocals'],['Verso narrativo regional','Storytelling verse with steady regional Mexican rhythm and melodic fills'],['Verso acústico','Acoustic guitar or piano-led verse with light percussion'],['Verso con bajo protagonista','Bass-led verse with a clear rhythmic pocket'],['Verso alternado','Alternating vocal phrases and instrumental responses'],['Verso creciente','Verse that progressively adds layers and rhythmic intensity'],['Verso rap / hablado','Rhythmic spoken or rap-like verse delivery'] ],
+ preChorusArrangement:[['Pre-coro ascendente','Rising pre-chorus with increasing harmony, percussion and melodic tension'],['Build-up electrónico','Electronic build-up with risers, snare rolls and filter automation'],['Puente armónico','Harmonic lift with chord inversion and expanding backing vocals'],['Reducción y pausa','Drop in instrumentation followed by a short pause before the chorus'],['Redoble de banda','Banda snare roll and brass pickup leading into the chorus'],['Aceleración emocional','Emotional melodic lift with rising vocal register'] ],
+ chorusArrangement:[['Coro explosivo','Explosive full-band chorus with wide harmonies and memorable melodic hook'],['Coro de estadio','Anthemic stadium chorus with gang vocals and powerful drums'],['Coro regional de metales','Full banda brass chorus with tuba, tambora, trumpets and trombones'],['Coro norteño','Norteño chorus driven by accordion, bajo sexto and strong bass pulse'],['Coro sierreño','Sierreño chorus with requinto hooks, acoustic guitars and intimate harmonies'],['Drop electrónico','Powerful electronic drop with layered synth leads and heavy low end'],['Coro coral sinfónico','Grand symphonic choir and orchestral chorus'],['Coro íntimo','Intimate chorus with restrained accompaniment and close harmonies'],['Coro doble / armonizado','Double-tracked lead vocals with stacked harmonies and counter-melodies'] ],
+ bridgeArrangement:[['Puente emocional','Emotional bridge with harmonic contrast and gradual return to the final chorus'],['Breakdown instrumental','Stripped-down instrumental breakdown with filtered textures'],['Puente orquestal','Orchestral bridge with strings, brass and cinematic crescendo'],['Puente de guitarra','Featured guitar bridge and melodic solo passage'],['Puente de acordeón','Accordion-led regional instrumental bridge with melodic variations'],['Puente hablado','Spoken or narrated bridge with minimal accompaniment'],['Cambio tonal','Modulating bridge with a key change into the final section'],['Silencio dramático','Brief dramatic stop or near-silence before the final climax'] ],
+ instrumentalBreak:[['Solo de acordeón','Extended accordion solo with norteño phrasing and melodic flourishes'],['Solo de requinto','Sierreño requinto solo with fast ornamented melodic runs'],['Solo de guitarra eléctrica','Electric guitar solo with expressive bends and sustained notes'],['Solo de saxofón','Saxophone solo with melodic improvisation'],['Solo de trompeta','Trumpet solo with bold melodic calls'],['Interludio de metales','Banda brass instrumental interlude with ensemble hits'],['Interludio de cuerdas','Orchestral string interlude with counterpoint'],['Solo de piano','Expressive piano solo passage'],['Break de sintetizador','Synthesizer lead break with arpeggios and modulation'],['Interludio de percusión','Percussion feature with rhythmic fills and ensemble breaks'],['Sin interludio instrumental','No featured instrumental break'] ],
+ finaleArrangement:[['Último coro ampliado','Extended final chorus with added harmonies and full instrumentation'],['Clímax orquestal','Monumental orchestral climax with full strings, brass and percussion'],['Último drop','Final high-energy electronic drop with maximum impact'],['Cierre regional en seco','Final regional ensemble hit with a clean abrupt stop'],['Coda instrumental','Instrumental coda that reprises the main melodic hook'],['Outro acústico','Intimate acoustic outro with gradual decrescendo'],['Outro atmosférico','Atmospheric fading outro with spacious textures'],['Outro de banda','Full-band ending with repeated hook and sustained final chord'],['Final largo y sostenido','Long sustained final chord with natural resonance'],['Final circular','Ending that returns to the opening motif'] ]
+};
+Object.entries(sectionOptions).forEach(([k,v])=>optionSets[k]=v);
+optionSets.customStructure=[];
+const expandedDynamics=[
+ ['Verso íntimo / coro expansivo','Intimate low-density verses contrasted with wide explosive choruses'],['Crescendo en tres etapas','Three-stage dynamic crescendo with distinct energy lifts'],['Oleadas de energía','Alternating waves of high and low intensity across sections'],['Corte total y regreso','Sudden full-band stop followed by a powerful return'],['Dinámica de corrido narrativo','Steady narrative drive with instrumental punctuation and section lifts'],['Dinámica de banda','Live banda ensemble energy with brass swells, tambora accents and dynamic breaks'],['Final ascendente','Continuous final-section escalation with additional layers and harmonies']
+];
+const expandedStructures=[
+ ['Regional mexicano — corrido narrativo','Intro de requinto or accordion, verse 1, verse 2, instrumental response, central chorus or refrain, verse 3, instrumental solo, final refrain and short outro'],['Norteño clásico','Accordion intro, verse, chorus, verse, accordion interlude, chorus, final instrumental tag and outro'],['Norteño sax romántico','Saxophone hook intro, verse 1, pre-chorus, chorus, verse 2, sax solo, final chorus and melodic outro'],['Banda sinaloense','Brass fanfare intro, verse, pre-chorus, full banda chorus, instrumental banda break, verse 2, final chorus and ending hit'],['Mariachi ranchero','Trumpet and violin intro, verse, chorus, instrumental mariachi interlude, second verse, final chorus and sustained ending'],['Ranchera tradicional','Instrumental intro, verse, refrain, second verse, repeated refrain, vocal climax and orchestral cadence'],['Corrido tumbado','Guitar or requinto intro, narrative verse, hook, second verse, hook, instrumental requinto solo and outro'],['Sierreño acústico','Requinto intro, intimate verse, chorus, second verse, requinto lead break, final chorus and acoustic outro'],['Grupero romántico','Keyboard intro, verse, pre-chorus, romantic chorus, second verse, instrumental keyboard solo, bridge and final chorus'],['Duranguense / tecnobanda','Full rhythm intro, verse, dance chorus, brass and keyboard break, second verse, double chorus and band finale'],['Cumbia norteña','Accordion intro, verse, chorus, instrumental accordion riff, second verse, chorus, extended dance outro'],['Huapango norteño','Intro with rhythmic string and accordion motif, verse, huapango refrain, instrumental zapateado break, final refrain'],['Pop moderno con post-coro','Intro, verse, pre-chorus, chorus, post-chorus hook, verse 2, chorus, bridge, final chorus and outro'],['Balada cinematográfica','Piano intro, intimate verse, rising pre-chorus, wide chorus, second verse, orchestral bridge, final chorus and coda'],['Rock progresivo por movimientos','Atmospheric intro, theme A, instrumental development, theme B, contrasting bridge, reprise, extended finale'],['Canción en forma AABA','Intro, A section, repeated A section, contrasting B bridge, final A reprise and coda'],['EDM con doble drop','DJ intro, first build, drop 1, breakdown, second build, drop 2, final extended drop and outro'],['Suite instrumental cinematográfica','Opening motif, thematic statement, development, quiet interlude, orchestral climax, reprise and coda'],['Canción de autor acústica','Fingerpicked intro, verse 1, refrain, verse 2, bridge, final refrain and intimate outro']
+];
+optionSets.structure.push(...expandedStructures);
+optionSets.dynamics.push(...expandedDynamics);
+optionSets.transitions.push(
+ ['Ritmos regionales y cortes de banda','Regional Mexican ensemble breaks, banda brass pickups, tambora fills and accordion turnarounds'],
+ ['Remates y cortes norteños','Norteño stops, ensemble hits, accordion pickups and rhythmic turnarounds'],
+ ['Redobles y llamadas','Snare rolls, brass calls, drum fills and short ensemble breaks'],
+ ['Crescendos de cuerdas','Layered string crescendos, tremolo swells and orchestral impacts'],
+ ['Cortes electrónicos glitch','Glitch cuts, beat mutes, stutter edits and reverse impacts'],
+ ['Transiciones acústicas','Natural instrumental turnarounds, strummed pickups and melodic responses']
+);
 const selectIds = Object.keys(optionSets);
 const fieldIds = [
- 'genre1','genre2','blend','mood','theme','custom','bpm','key','energy','groove','duration',
- 'orchestra','orchestralStyle','synth','bass','drums','guitar','keys','voice','language','vocalStyle',
- 'vocalTexture','lyricsMode','lyricsTheme','lyricsText','structure','dynamics','transitions','production','mix','exclude'
+ 'genre1','genre2','subgenre1','subgenre2','customGenre','customSubgenre','blend','mood','theme','custom','bpm','key','energy','groove','duration',
+ 'orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument','voice','language','vocalStyle',
+ 'vocalTexture','lyricsMode','lyricsTheme','lyricsText','structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','customStructure','dynamics','transitions','production','mix','exclude'
 ];
 const blankState = Object.fromEntries(fieldIds.map(id => [id, '']));
 const fillSelect = (id, items, placeholder='Seleccionar...') => {
@@ -451,16 +588,22 @@ function getVoiceLine(s){
  return [s.voice,s.language,s.vocalStyle,s.vocalTexture].filter(Boolean).join(', ');
 }
 function buildStyle(s){
- const genres=s.genre1&&s.genre2?`Fusion of ${s.genre1} and ${s.genre2}`:(s.genre1||s.genre2);
+ const primary=s.customGenre||s.genre1, secondary=s.genre2;
+ const genreParts=[primary,secondary].filter(Boolean);
+ const genres=genreParts.length===2?`Fusion of ${genreParts[0]} and ${genreParts[1]}`:(genreParts[0]||'');
  const parts=genres?[genres]:[];
- if(s.blend&&s.genre1&&s.genre2)parts.push(s.blend);
+ if(s.subgenre1)parts.push(`Primary subgenre: ${s.subgenre1}`);
+ if(s.subgenre2)parts.push(`Secondary subgenre: ${s.subgenre2}`);
+ if(s.customSubgenre)parts.push(`Custom subgenre: ${s.customSubgenre}`);
+ if(s.blend&&primary&&secondary)parts.push(s.blend);
  if(s.bpm)parts.push(`${s.bpm} BPM`);
  if(s.key&&s.key!=='No especificada')parts.push(`Key: ${s.key}`);
  if(s.energy)parts.push(`Energy level ${s.energy}/10`);
  if(s.mood)parts.push(`Mood: ${s.mood}`);
- ['groove','orchestra','orchestralStyle','synth','bass','drums','guitar','keys'].forEach(id=>{if(s[id])parts.push(s[id])});
+ ['groove','orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument'].forEach(id=>{if(s[id])parts.push(s[id])});
  const vocal=getVoiceLine(s);if(vocal)parts.push(vocal);
- ['structure','dynamics','transitions'].forEach(id=>{if(s[id])parts.push(s[id])});
+ ['structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','dynamics','transitions'].forEach(id=>{if(s[id])parts.push(s[id])});
+ if(s.customStructure)parts.push(`Custom arrangement instructions: ${s.customStructure}`);
  if(s.duration)parts.push(`Approximate target duration: ${s.duration}`);
  ['production','mix'].forEach(id=>{if(s[id])parts.push(s[id])});
  if(s.theme)parts.push(`Original musical concept: ${s.theme}`);
@@ -488,7 +631,7 @@ function render(){
  $('output').textContent=value||'El resultado aparecerá aquí cuando selecciones variables o cargues un preset.';
  $('output').classList.toggle('empty',!value);
  $('summary').innerHTML='';
- const summaryItems=[['Género',s.genre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
+ const summaryItems=[['Género',s.customGenre||s.genre1],['Subgénero',s.customSubgenre||s.subgenre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
  if(!summaryItems.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Sin variables configuradas todavía.';$('summary').appendChild(p)}
  summaryItems.forEach(([k,v])=>{const d=document.createElement('div');d.className='summary-item';const b=document.createElement('b');b.textContent=v;d.append(document.createTextNode(k),b);$('summary').appendChild(d)});
  window.currentOutputs=outputs;
@@ -502,8 +645,8 @@ fieldIds.forEach(id=>{const el=$(id);if(el){['input','change'].forEach(evt=>el.a
 $('clearBtn').addEventListener('click',()=>{applyState(blankState);clearActivePreset();$('presetDetails').open=false;showToast('Todos los campos fueron limpiados')});
 $('copyCurrent').addEventListener('click',()=>copyText(window.currentOutputs[document.querySelector('.tab.active').dataset.tab]));
 $('copyAll').addEventListener('click',()=>{const o=window.currentOutputs;copyText(`STYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}`)});
-$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Suno_Prompt_Configuration_Beta_1.0.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.0\n\nSTYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}\n`)});
-$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_Beta_1.0_Config.json',JSON.stringify(readState(),null,2),'application/json'));
+$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Suno_Prompt_Configuration_Beta_1.1.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.1\n\nSTYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}\n`)});
+$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_Beta_1.1_Config.json',JSON.stringify(readState(),null,2),'application/json'));
 $('importJsonBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);clearActivePreset();showToast('Configuración importada')}catch(err){showToast('Archivo JSON no válido')}e.target.value=''});
 const storageKey='universalMusicStudio.savedConfigs.beta1';
@@ -530,6 +673,13 @@ $('themeToggle').addEventListener('click',()=>{activeTheme=activeTheme==='dark'?
 function storeColors(){const p={accent:$('accentPicker').value,bg:$('backgroundPicker').value,panel:$('panelPicker').value};localStorage.setItem(paletteKey,JSON.stringify(p));applyPalette()}
 ['accentPicker','backgroundPicker','panelPicker'].forEach(id=>$(id).addEventListener('input',storeColors));
 $('resetColors').addEventListener('click',()=>{localStorage.removeItem(paletteKey);applyPalette();showToast('Paleta predeterminada restaurada')});
+
+// Quick-add exclusion tags. Duplicate entries are ignored; users can still edit the field.
+const excludeTerms = [
+ 'Reggaeton','Latin trap','Trap beat','Drill','Hip-hop / rap','EDM drop','Dubstep','Techno','House music','Hardstyle','Metal','Hard rock','Pop punk','Country','Jazz','Salsa','Bachata','Cumbia','Regional Mexican banda','Norteño','Mariachi','Corrido tumbado','Sierreño','Accordion','Banda brass','808 bass','Heavy autotune','Vocal chops','Spoken vocals','Choir','Female vocals','Male vocals','Crowd vocals','Acoustic guitar','Electric guitar distortion','Piano','Synth arpeggios','Orchestral strings','Brass section','Excessive reverb','Muddy mix','Harsh clipping','Lo-fi noise','Crowd ambience','Sound effects'
+];
+const chipContainer=$('excludeChips');
+excludeTerms.forEach(term=>{const b=document.createElement('button');b.type='button';b.className='exclude-chip';b.textContent=`+ ${term}`;b.dataset.exclude=term;b.addEventListener('click',()=>{const area=$('exclude');const current=area.value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);if(!current.some(x=>x.toLowerCase()===term.toLowerCase()))current.push(term);area.value=current.join(', ');clearActivePreset();render();showToast(`Exclusión agregada: ${term}`)});chipContainer.appendChild(b)});
 
 populatePresets();
 applyTheme();
