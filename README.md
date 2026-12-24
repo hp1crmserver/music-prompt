@@ -2,7 +2,7 @@
 
 **Current documented version: Beta 1.1**
 
-A responsive, standalone HTML prompt builder for creating detailed, structured music-generation prompts for Suno. The interface is designed for desktop, tablet and mobile use.
+A responsive, standalone HTML prompt builder for creating detailed, structured music-generation prompts for Suno, with a separate output package for Mozart AI. The interface is designed for desktop, tablet and mobile use.
 
 ## What's new in Beta 1.1
 
@@ -15,8 +15,12 @@ A responsive, standalone HTML prompt builder for creating detailed, structured m
 - Added more instrument choices associated with Regional Mexican arrangements, such as accordion, bajo sexto, bajo quinto, requinto, tololoche, tuba, tambora, tarola and clarinets.
 - Expanded dynamic song-structure controls with additional sections, arrangement directions and custom structure text.
 - Added quick-pick buttons in the **Exclude** section to append unwanted styles and elements to the exclusion prompt.
+- Added a dedicated **Mozart AI** output package, with separate composition, lyric, layer and refinement prompts.
+- Added advanced vocal controls for **vocal register** and **vocal range/tessitura**, including user-defined note ranges.
 
 ## Main features
+
+### Music creation and Suno prompts
 
 - Multi-genre prompt building and genre fusion.
 - Controls for tempo, key, energy, mood and groove.
@@ -27,7 +31,24 @@ A responsive, standalone HTML prompt builder for creating detailed, structured m
 - Separate **Style**, **Lyrics** and **Exclude** prompt outputs.
 - Presets, light/dark themes and customizable colors.
 - Import/export of prompt configurations.
-- Standalone HTML delivery; no application server is required to open the page locally.
+
+### Vocal characterization
+
+- Vocal register choices, including chest/modal, head, mixed, falsetto, belting, lyrical/classical, whistle and vocal fry.
+- Ability to specify register transitions and vocal delivery.
+- Tessitura and voice-type options across lower, middle and higher voice categories, including bass, baritone, tenor, contralto, alto, mezzo-soprano, soprano and coloratura soprano.
+- Custom vocal range field for explicit note boundaries, for example `A3–E5`.
+
+### Mozart AI deliverables
+
+The dedicated **Mozart AI** tab prepares a copy-ready prompt package organized into:
+
+- **Create:** the main composition brief, describing the musical direction and arrangement.
+- **Lyrics:** the lyric content in a separate output.
+- **Layers:** individual instructions for musical layers such as drums, bass, harmony, keyboards, melody, guitars, regional instruments, synthesizers and vocals.
+- **Refinement:** additional prompts to revise a section, strengthen the instrumental identity or refine the ending.
+
+The Mozart AI package is generated locally for copying into the corresponding workflow. The HTML tool does **not** connect to Mozart AI through an API or automatically submit prompts to that service.
 
 ## Run locally or host
 
