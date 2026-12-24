@@ -82,7 +82,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .output-panel{position:sticky;top:16px}
 .output-body{padding:17px}
 .output-intro{color:var(--muted);font-size:12px;margin:0 0 14px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:#0c1727;border:1px solid var(--line);border-radius:12px;margin-bottom:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:#0c1727;border:1px solid var(--line);border-radius:12px;margin-bottom:13px}
 .tab{border:0;border-radius:8px;padding:10px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
 .tab.active{background:linear-gradient(135deg,rgba(98,182,255,.2),rgba(140,124,255,.18));color:#f0f7ff;box-shadow:inset 0 0 0 1px rgba(145,193,255,.16)}
 .output-box{min-height:260px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0a1422;border:1px solid var(--line);border-radius:12px;padding:15px;color:#d7e5f7;font-size:12px;line-height:1.68;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -179,6 +179,7 @@ select,textarea,input{max-width:100%}
  .hero{padding:18px 15px;margin-bottom:13px}.hero h2{font-size:26px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px 7px}.stat strong{font-size:17px}.stat span{font-size:8px;letter-spacing:.06em}
  .workspace{gap:12px}.fields{grid-template-columns:minmax(0,1fr);gap:11px}.field.full{grid-column:auto}.panel-head{padding:13px}.form-body,.output-body{padding:11px}.group-content{padding:2px 10px 13px}.group-meta{font-size:9px;letter-spacing:.04em}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preset{min-width:0}.tabs{gap:3px}.tab{padding:9px 4px;font-size:10px}.output-actions{grid-template-columns:1fr}.output-actions .btn:first-child{grid-column:auto}.output-box{min-height:200px;font-size:11px;padding:11px}.summary-grid{grid-template-columns:1fr 1fr}.footer-note{font-size:10px}
 }
+@media(max-width:420px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.top-actions{grid-template-columns:1fr}.action-group{grid-template-columns:1fr}.appearance-settings{grid-column:auto}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.preset-grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.exclude-chip{transition:none}}
 
@@ -189,7 +190,7 @@ select,textarea,input{max-width:100%}
   <header class="topbar">
     <div class="brand">
       <div class="logo">♫</div>
-      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.1</span></h1><p>Suno Prompt Architect</p></div>
+      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.1</span></h1><p>Suno + Mozart AI Prompt Architect</p></div>
     </div>
     <div class="top-actions">
       <div class="action-group" aria-label="Acciones y apariencia">
@@ -289,6 +290,9 @@ select,textarea,input{max-width:100%}
             <div class="field" id="languageField"><label for="language">Idioma</label><select id="language"></select></div>
             <div class="field" id="vocalStyleField"><label for="vocalStyle">Estilo de interpretación</label><select id="vocalStyle"></select></div>
             <div class="field full" id="vocalTextureField"><label for="vocalTexture">Textura vocal</label><select id="vocalTexture"></select></div>
+            <div class="field" id="voiceRegisterField"><label for="voiceRegister">Registro vocal</label><select id="voiceRegister"></select><small class="hint">Técnica o mecanismo predominante de emisión vocal.</small></div>
+            <div class="field" id="voiceTessituraField"><label for="voiceTessitura">Tesitura vocal</label><select id="voiceTessitura"></select><small class="hint">Clasificación orientativa de la zona cómoda de canto.</small></div>
+            <div class="field full" id="voiceRangeCustomField"><label for="voiceRangeCustom">Rango o notas específicas (opcional)</label><input id="voiceRangeCustom" type="text" placeholder="Ej. G2–D4, A3–E5, notas objetivo o límites de la melodía..."><small class="hint">Puedes indicar notas exactas, un rango aproximado o una preferencia de altura.</small></div>
             <div class="field full" id="vocalNoteField"><div class="vocal-note" id="vocalNote"></div></div>
             <div class="field full" id="lyricsModeField"><label for="lyricsMode">Modo de letras</label><select id="lyricsMode"></select></div>
             <div class="field full" id="lyricsThemeField"><label for="lyricsTheme">Tema y argumento de la canción</label><textarea id="lyricsTheme" placeholder="Describe la historia, emociones, personajes o mensaje que debe transmitir la letra..."></textarea></div>
@@ -326,13 +330,14 @@ select,textarea,input{max-width:100%}
     </section>
 
     <aside class="panel output-panel">
-      <div class="panel-head"><div><h3>Resultado para Suno</h3><small>Salida actualizada automáticamente</small></div><span class="tag">PROMPT</span></div>
+      <div class="panel-head"><div><h3>Entregables musicales</h3><small>Prompts y materiales listos para Suno y Mozart AI</small></div><span class="tag">PROMPT PACK</span></div>
       <div class="output-body">
-        <p class="output-intro">Selecciona una pestaña para revisar y copiar cada campo. Puedes editar la letra generada antes de copiarla.</p>
-        <div class="tabs" role="tablist" aria-label="Campos de Suno">
+        <p class="output-intro">Revisa los campos de Suno o cambia a MOZART AI para obtener un paquete de creación con prompt principal, letra, instrucciones de capas y solicitudes de refinamiento.</p>
+        <div class="tabs" role="tablist" aria-label="Entregables para Suno y Mozart AI">
           <button class="tab active" data-tab="style" role="tab" aria-selected="true">STYLE</button>
           <button class="tab" data-tab="lyrics" role="tab" aria-selected="false">LYRICS</button>
           <button class="tab" data-tab="exclude" role="tab" aria-selected="false">EXCLUDE</button>
+          <button class="tab" data-tab="mozart" role="tab" aria-selected="false">MOZART AI</button>
         </div>
         <div id="output" class="output-box empty" aria-live="polite"><span class="empty-state">El resultado aparecerá aquí cuando selecciones variables o cargues un preset.</span></div>
         <div class="output-actions">
@@ -344,11 +349,11 @@ select,textarea,input{max-width:100%}
           <h4>Resumen de configuración</h4>
           <div class="summary-grid" id="summary"></div>
         </div>
-        <div class="footer-note">Consejo: utiliza Custom Mode en Suno. Pega Style en “Styles”, Lyrics en el campo de letras y Exclude en las exclusiones disponibles. Los BPM, tonalidad, duración y estructura son orientativos; el modelo puede interpretarlos con variaciones.</div>
+        <div class="footer-note">Suno: pega Style, Lyrics y Exclude en sus campos correspondientes. Mozart AI: utiliza el bloque principal en Create, la letra en Lyrics y los briefs individuales en Layers. Los BPM, rangos vocales, duración y estructura son orientativos.</div>
       </div>
     </aside>
   </main>
-  <p class="footer-note">Universal Music Studio Beta 1.1 · Herramienta local para diseñar prompts. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
+  <p class="footer-note">Universal Music Studio Beta 1.1 · Generador de entregables para Suno y Mozart AI. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
@@ -396,6 +401,12 @@ const optionSets = {
   language: [['Español latinoamericano','Spanish lyrics, natural Latin American Spanish pronunciation'],['Español neutro','Spanish lyrics, clear neutral Spanish pronunciation'],['Inglés','English lyrics, natural English pronunciation'],['Bilingüe español / inglés','Bilingual Spanish and English lyrics'],['Portugués','Portuguese lyrics, natural Brazilian Portuguese pronunciation'],['Francés','French lyrics, natural French pronunciation'],['Italiano','Italian lyrics, natural Italian pronunciation']],
   vocalStyle: [['Emotiva y expresiva','Expressive, emotional vocal delivery'],['Épica y poderosa','Powerful soaring vocals with dramatic delivery'],['Etérea y atmosférica','Ethereal airy vocals and haunting melodies'],['Operística','Dramatic operatic vocal performance with sustained notes'],['Pop contemporáneo','Contemporary pop vocal delivery with catchy melodic phrasing'],['Rock potente','Powerful rock vocal delivery with dynamic intensity'],['Íntima y delicada','Intimate delicate vocals with restrained emotional expression'],['Soul / Gospel','Soulful expressive vocals with rich gospel-inspired dynamics'],['Íntima y narrativa','Intimate storytelling vocal performance with clear diction']],
   vocalTexture: [['Armonías en capas','Layered cinematic harmonies'],['Dobles voces','Doubled vocals and subtle harmonies'],['Coros amplios','Wide layered backing vocal ensembles'],['Voz cercana y seca','Intimate close-miked vocal with minimal effects'],['Reverb cinematográfica','Spacious cinematic reverberation and atmospheric vocal layers'],['Coro sinfónico de fondo','Symphonic choir backing layers supporting the lead vocals']],
+  voiceRegister: [
+    ['Voz de pecho / registro modal','Chest voice / modal register'],['Voz de cabeza','Head voice'],['Voz mixta','Mixed voice / blended chest-head register'],['Falsete','Falsetto register'],['Belting / voz plena proyectada','Belting / powerful full-voice projection'],['Voz lírica / clásica','Classical / legit vocal production'],['Voz de silbido','Whistle register'],['Vocal fry / registro crepitante','Vocal fry / creaky register'],['Registro hablado / recitado','Speech-like spoken register'],['Transición flexible entre registros','Flexible transitions across vocal registers']
+  ],
+  voiceTessitura: [
+    ['Bajo — tesitura grave (aprox. E2–E4)','Bass — low tessitura (approx. E2–E4)'],['Bajo-barítono (aprox. A2–F4)','Bass-baritone (approx. A2–F4)'],['Barítono (aprox. A2–A4)','Baritone (approx. A2–A4)'],['Tenor (aprox. C3–C5)','Tenor (approx. C3–C5)'],['Contratenor (aprox. G3–E5)','Countertenor (approx. G3–E5)'],['Contralto (aprox. F3–F5)','Contralto (approx. F3–F5)'],['Alto (aprox. G3–E5)','Alto (approx. G3–E5)'],['Mezzosoprano (aprox. A3–A5)','Mezzo-soprano (approx. A3–A5)'],['Soprano (aprox. C4–C6)','Soprano (approx. C4–C6)'],['Soprano coloratura (aprox. C4–F6)','Coloratura soprano (approx. C4–F6)'],['Tesitura media / flexible','Medium / flexible tessitura'],['Rango amplio de varias octavas','Wide multi-octave range']
+  ],
   lyricsMode: [['Generar letras a partir de una temática','generate'],['Utilizar mis propias letras','own'],['Sin letra, solo vocalizaciones','wordless']],
   structure: [
     ['Épica con dos grandes drops','Orchestral intro, gradual electronic build-up, powerful hybrid drop, emotional breakdown, monumental final climax and cinematic outro'],['Pop / Rock convencional','Intro, verse, pre-chorus, catchy chorus, second verse, chorus, guitar solo, bridge, final chorus and outro'],['EDM / Dance','Atmospheric DJ intro, progressive build-up, first drop, breakdown, second build-up, final drop and extended outro'],['Cinematográfica progresiva','Atmospheric opening, gradual orchestral development, progressive electronic build, grand symphonic climax and extended outro'],['Trance sinfónico','Atmospheric intro, progressive arpeggio build, orchestral breakdown, euphoric melodic drop, final climax and DJ outro'],['Ambient evolutiva','Slow atmospheric opening, evolving instrumental layers, gradual emotional crescendo and fading ambient outro'],['Rock de estadio','Powerful guitar intro, verse, explosive chorus, instrumental guitar solo, bridge and massive final chorus'],['Minimalista','Minimal intro, subtle rhythmic development, gradual textural layering, emotional climax and delicate outro'],['Verso-coro con puente','Intro, verse one, pre-chorus, chorus, verse two, chorus, bridge, final chorus and outro']
@@ -499,7 +510,7 @@ const selectIds = Object.keys(optionSets);
 const fieldIds = [
  'genre1','genre2','subgenre1','subgenre2','customGenre','customSubgenre','blend','mood','theme','custom','bpm','key','energy','groove','duration',
  'orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument','voice','language','vocalStyle',
- 'vocalTexture','lyricsMode','lyricsTheme','lyricsText','structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','customStructure','dynamics','transitions','production','mix','exclude'
+ 'vocalTexture','voiceRegister','voiceTessitura','voiceRangeCustom','lyricsMode','lyricsTheme','lyricsText','structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','customStructure','dynamics','transitions','production','mix','exclude'
 ];
 const blankState = Object.fromEntries(fieldIds.map(id => [id, '']));
 const fillSelect = (id, items, placeholder='Seleccionar...') => {
@@ -566,6 +577,10 @@ function updateConditionalFields(){
  $('languageField').style.display=(!s.voice||noWords)?'none':'';
  $('vocalStyleField').style.display=(!s.voice||noWords)?'none':'';
  $('vocalTextureField').style.display=(!s.voice||isInstrumental(s)||isChops(s))?'none':'';
+ const rangeVisible=!!s.voice&&!isInstrumental(s)&&!isChops(s)&&!isChoir(s)&&!isNarration(s);
+ $('voiceRegisterField').style.display=rangeVisible?'':'none';
+ $('voiceTessituraField').style.display=rangeVisible?'':'none';
+ $('voiceRangeCustomField').style.display=rangeVisible?'':'none';
  $('vocalNoteField').style.display=(!s.voice)?'none':((noWords||isLeadChoir(s)||isNarration(s))?'block':'none');
  $('lyricsModeField').style.display=(!s.voice||noWords)?'none':'';
  $('lyricsThemeField').style.display=(!noWords&&s.voice&&s.lyricsMode==='generate')?'block':'none';
@@ -576,6 +591,7 @@ function updateConditionalFields(){
  else if(isChops(s))note='Solo vocal chops no verbales: muestras breves y melódicas usadas como textura rítmica. Sin palabras.';
  else if(isInstrumental(s))note='Modo instrumental: se excluirán voces, coros, vocalizaciones y letras.';
  else if(isNarration(s))note='Modo hablado: narración hablada en lugar de interpretación melódica cantada.';
+ else if(s.voiceRegister||s.voiceTessitura||s.voiceRangeCustom)note='Registro y tesitura se incorporan como orientación interpretativa para guiar la altura, comodidad y color de la voz. Los rangos indicados son aproximados y pueden variar según cada cantante.';
  $('vocalNote').textContent=note;
 }
 function getVoiceLine(s){
@@ -583,9 +599,16 @@ function getVoiceLine(s){
  if(isInstrumental(s))return 'Instrumental composition only, no vocals, no lyrics, no choir, no vocal samples';
  if(isChoir(s))return 'Wordless harmonic choir only, sustained ahh and ohh vowel harmonies, layered soprano, alto, tenor and bass choral textures, no lyrics, no intelligible words, no solo lead vocals';
  if(isChops(s))return 'Wordless electronic vocal chops, short melodic non-verbal vocal textures, no lyrics and no intelligible words';
- if(isLeadChoir(s))return `Lead vocals, ${s.language}, ${s.vocalStyle}, ${s.vocalTexture}, supported by a layered wordless symphonic choir singing sustained ahh and ohh harmonies, no words in the backing choir`;
  if(isNarration(s))return `Spoken word narration, ${s.language}, clear expressive speech delivery, cinematic narration texture`;
- return [s.voice,s.language,s.vocalStyle,s.vocalTexture].filter(Boolean).join(', ');
+ let base=isLeadChoir(s)
+  ? `Lead vocals, ${s.language}, ${s.vocalStyle}, ${s.vocalTexture}, supported by a layered wordless symphonic choir singing sustained ahh and ohh harmonies, no words in the backing choir`
+  : [s.voice,s.language,s.vocalStyle,s.vocalTexture].filter(Boolean).join(', ');
+ const rangeDetails=[];
+ if(s.voiceRegister)rangeDetails.push(`Vocal register: ${s.voiceRegister}`);
+ if(s.voiceTessitura)rangeDetails.push(`Vocal tessitura: ${s.voiceTessitura}`);
+ if(s.voiceRangeCustom)rangeDetails.push(`Target vocal range / notes: ${s.voiceRangeCustom}`);
+ if(rangeDetails.length)base+=`, ${rangeDetails.join(', ')}; keep the melody comfortable and idiomatic for the specified voice type`;
+ return base;
 }
 function buildStyle(s){
  const primary=s.customGenre||s.genre1, secondary=s.genre2;
@@ -624,14 +647,100 @@ function buildLyrics(s){
  }
  return '';
 }
+function buildMozartCreate(s){
+ const genre=[s.customGenre||s.genre1,s.customSubgenre||s.subgenre1,s.subgenre2,s.genre2].filter(Boolean).join(' / ')||'an original contemporary musical style';
+ const sounds=['orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument'].map(id=>s[id]).filter(Boolean);
+ const soundText=sounds.length?sounds.join('; '):'Use a focused arrangement with complementary instruments and a clear melodic identity';
+ const feel=[s.mood,s.theme?`concept: ${s.theme}`:'',s.energy?`energy ${s.energy}/10`:'',s.groove].filter(Boolean).join(', ');
+ const tempo=[s.bpm?`${s.bpm} BPM`:'',s.key&&s.key!=='No especificada'?`key ${s.key}`:''].filter(Boolean).join(', ');
+ const voice=getVoiceLine(s);
+ const movement=[s.structure,s.introArrangement,s.verseArrangement,s.preChorusArrangement,s.chorusArrangement,s.bridgeArrangement,s.instrumentalBreak,s.finaleArrangement,s.dynamics,s.transitions,s.customStructure].filter(Boolean).join('; ');
+ const production=[s.production,s.mix].filter(Boolean).join('; ');
+ const duration=s.duration?`Approximate target duration: ${s.duration}.`:'';
+ const sentences=[
+  `Create an original ${genre} song${feel?` with a ${feel} feel`:''}${tempo?`, around ${tempo}`:''}.`,
+  `Use these defining sounds and instruments: ${soundText}.`,
+  voice?`Vocal direction: ${voice}.`:'Keep it instrumental unless a vocal arrangement is explicitly added.',
+  movement?`Develop the composition with this progression: ${movement}.`:'Give the song a clear opening, progressive development, memorable central section and intentional ending.',
+  duration,
+  production?`Production direction: ${production}.`:''
+ ].filter(Boolean);
+ return `[MOZART AI — CREATE / SONG DESCRIPTION]
+${sentences.join(' ')}
+
+[WORKFLOW NOTE]
+Use the main description in Mozart AI Create. Add the separate lyrics below in the Lyrics card when using Advanced mode, or enable Lyrics for a vocal song. For an instrumental, disable Lyrics. The requested duration is a creative target, not a guaranteed exact runtime.`;
+}
+function buildMozartLayers(s){
+ const tempo=s.bpm?`${s.bpm} BPM`:'the established session tempo';
+ const key=s.key&&s.key!=='No especificada'?` in ${s.key}`:'';
+ const entries=[];
+ const drums=[s.groove,s.drums,s.percussionDetail].filter(Boolean).join('; ')||'A genre-appropriate drum groove with controlled dynamics';
+ entries.push(`[DRUMS LAYER]
+Create a loopable drum layer at ${tempo}${key}. Direction: ${drums}. Establish a clear pocket, natural accents and a clean ending for seamless looping. Do not add bass, chords or lead melody.`);
+ const bass=[s.bass].filter(Boolean).join('; ')||'A supportive bass line that defines the root movement and locks tightly to the kick';
+ entries.push(`[BASS LAYER]
+Create an isolated bass layer at ${tempo}${key}. Direction: ${bass}. Lock the rhythm to the drum groove, support the harmony and leave space for the lead. No drums, chords or lead melody.`);
+ const harmony=[s.keys,s.orchestra,s.orchestralStyle,s.strings,s.brassWoodwinds,s.synth].filter(Boolean).join('; ')||'A harmonic bed with warm sustained chords and a clear progression';
+ entries.push(`[HARMONY / KEYS LAYER]
+Create a chordal and textural layer at ${tempo}${key}. Direction: ${harmony}. Support the song's harmonic progression without crowding the rhythm section or taking over the main melody. No drums or bass.`);
+ const lead=s.soloInstrument||'A distinctive melodic lead instrument appropriate to the selected genre';
+ entries.push(`[MELODY / INSTRUMENTAL HOOK LAYER]
+Create a memorable lead motif at ${tempo}${key}. Lead sound: ${lead}. Use a recognizable short phrase, tasteful variations and call-and-response with the harmony. Keep the part isolated; do not add a full backing arrangement.`);
+ if(s.guitar){
+  entries.push(`[GUITAR LAYER]
+Create an isolated guitar part at ${tempo}${key}. Direction: ${s.guitar}. Support the established groove with appropriate strumming, riffs, arpeggios or fills. Leave space for the main vocal and lead hook. Do not add drums or bass.`);
+ }
+ const regional=[s.regionalMexican,s.acousticWorld].filter(Boolean).join('; ');
+ if(regional){
+  entries.push(`[REGIONAL / ACOUSTIC INSTRUMENT LAYER]
+Create an isolated instrumental layer at ${tempo}${key}. Direction: ${regional}. Preserve stylistic authenticity, idiomatic articulation and rhythmic phrasing. Keep it compatible with the existing session and avoid adding unrelated instruments.`);
+ }
+ if(s.synth||s.electronicDetail){
+  entries.push(`[SYNTH / SOUND DESIGN LAYER]
+Create an isolated electronic texture or synth part at ${tempo}${key}. Direction: ${[s.synth,s.electronicDetail].filter(Boolean).join('; ')}. Add movement and atmosphere without masking the lead melody or vocal. No drums or bass.`);
+ }
+ if(s.voice&&!isInstrumental(s)&&!isChoir(s)&&!isChops(s)&&!isNarration(s)){
+  entries.push(`[VOCAL LAYER]
+Create an isolated vocal part that fits the existing session at ${tempo}${key}. Direction: ${voice}. Keep phrasing natural, aligned to the song structure and within the specified vocal register and tessitura. Do not generate additional instruments.`);
+ }else if(isChoir(s)){
+  entries.push(`[WORDLESS CHOIR LAYER]
+Create isolated wordless choir harmonies: sustained ahh and ohh vowels, layered soprano, alto, tenor and bass sections. No words, no lead singer and no additional instruments.`);
+ }
+ return `[MOZART AI — LAYERS WORKSPACE]
+Generate each part as a separate layer in the existing session. The session should preserve its established genre, tempo and key. Create one layer at a time, listen for compatibility, and use variants where needed.
+
+${entries.join('\n\n')}`;
+}
+function buildMozartRefinements(s){
+ const lead=s.soloInstrument||s.guitar||s.regionalMexican||'main melodic instrument';
+ const chorus=s.chorusArrangement||'main chorus or central section';
+ const finale=s.finaleArrangement||'final section';
+ return `[MOZART AI — REFINEMENT / EDIT PROMPTS]
+
+[01 · Stronger central section]
+Make ${chorus} more memorable and emotionally impactful. Increase melodic clarity and arrangement width while preserving the current genre, tempo, key and core groove. Do not rewrite unrelated sections.
+
+[02 · Clearer instrumental identity]
+Bring the ${lead} forward as the recognizable musical signature. Improve its phrasing and call-and-response with the rhythm section. Keep the existing harmony and overall arrangement intact.
+
+[03 · More intentional ending]
+Refine ${finale} so the song reaches a satisfying, deliberate ending. Resolve the musical tension naturally and avoid an abrupt cutoff. Preserve the established sound and identity.`;
+}
+function buildMozartPackage(s){
+ const lyrics=buildLyrics(s);
+ const layers=buildMozartLayers(s);
+ const refinements=buildMozartRefinements(s);
+ return `${buildMozartCreate(s)}\n\n${lyrics?`[MOZART AI — LYRICS CARD]\n${lyrics}`:'[MOZART AI — LYRICS CARD]\nNo lyrics supplied. Disable Lyrics for an instrumental generation.'}\n\n${layers}\n\n${refinements}`;
+}
 function render(){
  const s=readState(), active=document.querySelector('.tab.active')?.dataset.tab||'style';
- const outputs={style:buildStyle(s),lyrics:buildLyrics(s),exclude:s.exclude||''};
+ const outputs={style:buildStyle(s),lyrics:buildLyrics(s),exclude:s.exclude||'',mozart:buildMozartPackage(s)};
  const value=outputs[active];
  $('output').textContent=value||'El resultado aparecerá aquí cuando selecciones variables o cargues un preset.';
  $('output').classList.toggle('empty',!value);
  $('summary').innerHTML='';
- const summaryItems=[['Género',s.customGenre||s.genre1],['Subgénero',s.customSubgenre||s.subgenre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
+ const summaryItems=[['Género',s.customGenre||s.genre1],['Subgénero',s.customSubgenre||s.subgenre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Registro',s.voiceRegister],['Tesitura',s.voiceTessitura||s.voiceRangeCustom],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
  if(!summaryItems.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Sin variables configuradas todavía.';$('summary').appendChild(p)}
  summaryItems.forEach(([k,v])=>{const d=document.createElement('div');d.className='summary-item';const b=document.createElement('b');b.textContent=v;d.append(document.createTextNode(k),b);$('summary').appendChild(d)});
  window.currentOutputs=outputs;
@@ -644,8 +753,8 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>swit
 fieldIds.forEach(id=>{const el=$(id);if(el){['input','change'].forEach(evt=>el.addEventListener(evt,()=>{clearActivePreset();if(id==='voice'||id==='lyricsMode')updateConditionalFields();render()}));}});
 $('clearBtn').addEventListener('click',()=>{applyState(blankState);clearActivePreset();$('presetDetails').open=false;showToast('Todos los campos fueron limpiados')});
 $('copyCurrent').addEventListener('click',()=>copyText(window.currentOutputs[document.querySelector('.tab.active').dataset.tab]));
-$('copyAll').addEventListener('click',()=>{const o=window.currentOutputs;copyText(`STYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}`)});
-$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Suno_Prompt_Configuration_Beta_1.1.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.1\n\nSTYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}\n`)});
+$('copyAll').addEventListener('click',()=>{const o=window.currentOutputs;copyText(`SUNO — STYLE OF MUSIC:\n${o.style}\n\nSUNO — LYRICS:\n${o.lyrics}\n\nSUNO — EXCLUDE STYLES:\n${o.exclude}\n\nMOZART AI — COMPLETE PACKAGE:\n${o.mozart}`)});
+$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Universal_Music_Studio_Beta_1.1_Deliverables.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.1\n\nSUNO — STYLE OF MUSIC:\n${o.style}\n\nSUNO — LYRICS:\n${o.lyrics}\n\nSUNO — EXCLUDE STYLES:\n${o.exclude}\n\nMOZART AI — COMPLETE PACKAGE:\n${o.mozart}\n`)});
 $('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_Beta_1.1_Config.json',JSON.stringify(readState(),null,2),'application/json'));
 $('importJsonBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);clearActivePreset();showToast('Configuración importada')}catch(err){showToast('Archivo JSON no válido')}e.target.value=''});
