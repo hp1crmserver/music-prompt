@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Universal Music Studio Beta 1.0: generador multigénero de prompts para Suno con controles personalizables.">
+<title>Universal Music Studio | Suno Prompt Architect · Beta 1.0</title>
+<style>
+:root{
+  --bg:#0b1220;--bg2:#111c2d;--panel:#142238;--panel2:#192b43;--panel3:#0e1929;
+  --line:rgba(168,190,220,.16);--line2:rgba(168,190,220,.28);--text:#edf4ff;--muted:#9caec5;
+  --accent:#62b6ff;--accent2:#8c7cff;--green:#42d6a0;--orange:#ffbd69;--danger:#ff7d89;
+  --shadow:0 18px 48px rgba(0,0,0,.24);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 550px at 12% -12%,rgba(66,127,208,.20),transparent 65%),radial-gradient(900px 500px at 95% 0%,rgba(120,95,220,.13),transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:0 auto;padding:28px 24px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#50b8ff,#8175ff);color:#081321;font-size:23px;font-weight:900;box-shadow:0 8px 25px rgba(82,151,255,.28)}
+.brand h1{font-size:clamp(19px,2vw,25px);letter-spacing:.04em;margin:0;font-weight:850}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.17em;text-transform:uppercase}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line2);background:rgba(255,255,255,.045);color:var(--text);border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:13px;transition:.18s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:rgba(98,182,255,.65);background:rgba(98,182,255,.10)}
+.btn.primary{border:0;color:#071526;background:linear-gradient(135deg,#75c9ff,#9b91ff);box-shadow:0 8px 22px rgba(93,155,255,.20)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.subtle{background:transparent}
+.btn.danger:hover{border-color:rgba(255,125,137,.7);background:rgba(255,125,137,.09)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:25px 28px;margin-bottom:22px;background:linear-gradient(115deg,rgba(35,72,112,.72),rgba(36,39,83,.67)),linear-gradient(135deg,#172b45,#161f38);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-75px;top:-170px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.018)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#b8dcff;text-transform:uppercase;font-weight:800}
+.hero h2{font-size:clamp(25px,3vw,38px);line-height:1.12;margin:9px 0 10px;letter-spacing:-.035em}
+.hero p{max-width:760px;margin:0;color:#c3d2e6;font-size:14px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.tag{font-size:11px;font-weight:750;letter-spacing:.06em;padding:6px 10px;border:1px solid rgba(209,229,255,.2);background:rgba(8,18,34,.25);border-radius:999px;color:#d8eaff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat{border:1px solid var(--line);background:rgba(20,34,56,.72);border-radius:15px;padding:13px 16px}
+.stat strong{display:block;font-size:23px;line-height:1.1;color:#eaf5ff}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.workspace{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(360px,.86fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,34,56,.96),rgba(15,27,44,.97));border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-head h3{margin:0;font-size:16px;letter-spacing:.01em}.panel-head small{color:var(--muted);font-size:11px}
+.form-body{padding:18px}
+.preset-wrap{margin-bottom:20px}
+.preset-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.preset-title strong{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#c2d9f5}
+.preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.preset{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);border-radius:11px;padding:10px 8px;text-align:left;min-height:62px;transition:.18s}
+.preset:hover,.preset.active{border-color:rgba(98,182,255,.7);background:rgba(98,182,255,.11)}
+.preset b{display:block;font-size:11px;line-height:1.25}.preset span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+details.group{border:1px solid var(--line);border-radius:14px;margin:11px 0;background:rgba(255,255,255,.018);overflow:hidden}
+details.group[open]{background:rgba(255,255,255,.025)}
+details.group summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:13px;color:#e7f1ff}
+details.group summary::-webkit-details-marker{display:none}
+details.group summary:after{content:"＋";font-size:16px;color:var(--accent);font-weight:500}
+details.group[open] summary:after{content:"−"}
+.group-meta{font-size:10px;color:var(--muted);font-weight:550;margin-left:auto;margin-right:8px;text-transform:uppercase;letter-spacing:.09em}
+.group-content{padding:2px 15px 16px;border-top:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px;padding-top:14px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:#c9d9ee;margin-bottom:6px}
+.hint{display:block;color:var(--muted);font-size:10px;font-weight:450;margin-top:3px;line-height:1.35}
+select,input[type=text],textarea{width:100%;border:1px solid var(--line2);background:#0d192a;color:var(--text);border-radius:10px;padding:10px 11px;outline:none;min-height:42px;transition:.18s}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(98,182,255,.11)}
+select{appearance:auto}select option{background:#102039;color:#fff}
+textarea{resize:vertical;min-height:88px;line-height:1.45}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.range-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.range-value{font-weight:850;color:#a6d8ff;font-variant-numeric:tabular-nums}
+.range-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:-3px}
+.checkline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.checkline input{accent-color:var(--accent)}
+.vocal-note{padding:12px 13px;border:1px solid rgba(66,214,160,.27);background:rgba(66,214,160,.075);border-radius:11px;color:#c8f7e6;font-size:12px;line-height:1.45}
+.output-panel{position:sticky;top:16px}
+.output-body{padding:17px}
+.output-intro{color:var(--muted);font-size:12px;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:#0c1727;border:1px solid var(--line);border-radius:12px;margin-bottom:13px}
+.tab{border:0;border-radius:8px;padding:10px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
+.tab.active{background:linear-gradient(135deg,rgba(98,182,255,.2),rgba(140,124,255,.18));color:#f0f7ff;box-shadow:inset 0 0 0 1px rgba(145,193,255,.16)}
+.output-box{min-height:260px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0a1422;border:1px solid var(--line);border-radius:12px;padding:15px;color:#d7e5f7;font-size:12px;line-height:1.68;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.output-box.empty{color:#8295ad}
+.output-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.output-actions .btn:first-child{grid-column:1/-1}
+.summary{margin-top:16px;padding:13px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px}
+.summary h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:#bcd5f1}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.summary-item{font-size:11px;color:var(--muted);min-width:0}.summary-item b{display:block;color:#e0ecfb;font-size:12px;overflow-wrap:anywhere}
+.footer-note{margin:20px 2px 0;color:#8497b0;font-size:11px;line-height:1.55}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);background:#dff8ee;color:#0d3829;padding:11px 16px;border-radius:11px;font-weight:800;font-size:12px;box-shadow:0 12px 35px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(2,8,16,.72);z-index:60;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);background:#142238;border:1px solid var(--line2);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 6px}.modal p{color:var(--muted);font-size:12px;margin:0 0 14px}.modal-list{display:grid;gap:8px;max-height:320px;overflow:auto}.saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0e1b2d}.saved-item strong{font-size:12px;display:block}.saved-item small{font-size:10px;color:var(--muted)}.saved-item .btn{padding:7px 9px;font-size:11px}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.output-panel{position:static}.output-box{max-height:440px}}
+@media(max-width:650px){.app{padding:15px 12px 40px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:flex-start}.hero{padding:20px 18px}.stats{gap:7px}.stat{padding:11px 10px}.stat strong{font-size:19px}.stat span{font-size:9px}.form-body,.output-body{padding:12px}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{padding:15px}.output-actions{grid-template-columns:1fr}.output-actions .btn:first-child{grid-column:auto}.btn{white-space:normal}.brand p{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* BETA 1.0 additions */
+.version-pill{display:inline-flex;align-items:center;margin-left:9px;padding:4px 8px;border:1px solid var(--line2);border-radius:999px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.08em;vertical-align:middle}
+.top-actions{align-items:center}
+.appearance-settings{position:relative}
+.appearance-settings>summary{list-style:none;cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.045);color:var(--text);border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.appearance-settings>summary::-webkit-details-marker{display:none}
+.appearance-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(310px,calc(100vw - 32px));padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+.color-row{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:12px;margin:9px 0;color:var(--text);font-size:12px;font-weight:650}
+input[type=color]{width:48px;height:34px;border:1px solid var(--line2);border-radius:8px;background:transparent;padding:3px;cursor:pointer}
+.preset-details{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;background:rgba(255,255,255,.018);overflow:hidden}
+.preset-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;font-weight:850;font-size:13px;color:var(--text)}
+.preset-details>summary::-webkit-details-marker{display:none}
+.preset-details>summary:after{content:'＋';color:var(--accent);font-size:17px;font-weight:500}
+.preset-details[open]>summary:after{content:'−'}
+.preset-grid{padding:0 13px 14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.preset{min-height:66px}
+.preset b{font-size:11px}
+.preset span{font-size:10px;line-height:1.35}
+.empty-state{color:var(--muted);font-size:12px;line-height:1.6}
+.clear-note{color:var(--muted);font-size:11px;margin:0 0 14px}
+input[type=number]{width:100%;border:1px solid var(--line2);background:#0d192a;color:var(--text);border-radius:10px;padding:10px 11px;outline:none;min-height:42px}
+input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(98,182,255,.11)}
+body:not([data-theme="light"]) .panel{background:var(--panel)}
+body[data-theme="light"]{color-scheme:light;--bg:#f1f4f9;--bg2:#e8edf5;--panel:#ffffff;--panel2:#f7f9fc;--panel3:#edf1f7;--line:rgba(33,49,73,.13);--line2:rgba(33,49,73,.24);--text:#172337;--muted:#647187;--shadow:0 14px 36px rgba(28,45,72,.10)}
+body[data-theme="light"]{background:radial-gradient(1000px 500px at 12% -12%,rgba(66,127,208,.10),transparent 65%),var(--bg);color:var(--text)}
+body[data-theme="light"] .panel{background:var(--panel);box-shadow:var(--shadow)}
+body[data-theme="light"] .panel-head,body[data-theme="light"] details.group summary{color:var(--text)}
+body[data-theme="light"] label{color:#35445b}
+body[data-theme="light"] select,body[data-theme="light"] input[type=text],body[data-theme="light"] input[type=number],body[data-theme="light"] textarea{background:#f8fafd;color:#172337;border-color:rgba(33,49,73,.22)}
+body[data-theme="light"] select option{background:#fff;color:#172337}
+body[data-theme="light"] .tabs{background:#edf1f7}
+body[data-theme="light"] .tab.active{color:#172337}
+body[data-theme="light"] .output-box{background:#f6f8fc;color:#27364c}
+body[data-theme="light"] .summary-item b{color:#26364d}
+body[data-theme="light"] .summary h4{color:#3d5270}
+body[data-theme="light"] .saved-item{background:#f6f8fc}
+body[data-theme="light"] .modal{background:#fff;color:#172337}
+body[data-theme="light"] .preset-details,body[data-theme="light"] details.group{background:#fbfcfe}
+body[data-theme="light"] details.group[open]{background:#f7f9fc}
+body[data-theme="light"] .preset{background:#f7f9fc;color:#172337}
+body[data-theme="light"] .preset-title strong{color:#3d5270}
+body[data-theme="light"] .group-meta{color:#647187}
+body[data-theme="light"] .vocal-note{color:#176348}
+body[data-theme="light"] .btn{background:#fff;color:#203149}
+body[data-theme="light"] .btn.primary{color:#071526}
+body[data-theme="light"] .appearance-settings>summary{background:#fff;color:#203149}
+body[data-theme="light"] .appearance-pop{background:#fff}
+body[data-theme="light"] .range-value{color:#24629a}
+body[data-theme="light"] .footer-note{color:#68768a}
+@media(max-width:850px){.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.preset-grid{grid-template-columns:1fr 1fr}.top-actions{align-items:stretch}.appearance-settings{width:100%}.appearance-settings>summary{width:100%}.appearance-pop{left:0;right:auto}.version-pill{margin-left:5px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">♫</div>
+      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.0</span></h1><p>Suno Prompt Architect</p></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn danger" id="clearBtn" type="button" title="Vaciar todas las variables">⌫ Limpiar campos</button>
+      <button class="btn" id="themeToggle" type="button">☼ Modo claro</button>
+      <details class="appearance-settings" id="appearanceSettings">
+        <summary>◉ Colores</summary>
+        <div class="appearance-pop">
+          <strong>Personalizar apariencia</strong>
+          <div class="color-row"><label for="accentPicker">Color de acento</label><input type="color" id="accentPicker" value="#62b6ff"></div>
+          <div class="color-row"><label for="backgroundPicker">Fondo principal</label><input type="color" id="backgroundPicker" value="#0b1220"></div>
+          <div class="color-row"><label for="panelPicker">Paneles</label><input type="color" id="panelPicker" value="#142238"></div>
+          <button class="btn subtle" id="resetColors" type="button">Restaurar colores</button>
+        </div>
+      </details>
+      <button class="btn" id="saveBtn" type="button">◉ Guardar configuración</button>
+      <button class="btn" id="savedBtn" type="button">▤ Mis configuraciones</button>
+      <button class="btn" id="exportJsonBtn" type="button">↓ Exportar JSON</button>
+      <button class="btn" id="importJsonBtn" type="button">↑ Importar JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+<main class="workspace">
+    <section class="panel">
+      <div class="panel-head"><div><h3>Estudio de composición</h3><small>Configura cada dimensión de tu producción</small></div><span class="tag">EDITOR</span></div>
+      <div class="form-body">
+        <details class="preset-details" id="presetDetails">
+          <summary><span>Presets musicales de inicio</span><span class="group-meta" id="presetCountText">Presets · Clic para desplegar</span></summary>
+          <div class="preset-grid" id="presetGrid"></div>
+        </details>
+        <p class="clear-note">Comienza desde cero o abre un preset para cargar una configuración de referencia. Puedes modificar todas las variables después.</p>
+
+        <details class="group" open>
+          <summary>01 · Identidad y fusión <span class="group-meta">Géneros / concepto</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field"><label for="genre1">Género principal</label><select id="genre1"></select></div>
+            <div class="field"><label for="genre2">Segundo género</label><select id="genre2"></select></div>
+            <div class="field full"><label for="blend">Balance de la fusión</label><select id="blend">
+              <option value="">Seleccionar balance de fusión...</option><option value="Balanced fusion, both genres equally prominent">50/50 · Equilibrado</option>
+              <option value="Primary genre dominant, secondary genre used as complementary elements">Predominio del género principal</option>
+              <option value="Secondary genre dominant, primary genre used as complementary elements">Predominio del segundo género</option>
+              <option value="Orchestral elements lead the composition, electronics provide rhythmic and textural support">Predominio orquestal</option>
+              <option value="Electronic production leads the composition, orchestral elements provide melodic and emotional impact">Predominio electrónico</option>
+              <option value="Rock band instrumentation leads, electronic and orchestral elements enhance the arrangement">Predominio rock</option>
+              <option value="Experimental genre fusion with unexpected transitions and evolving sonic identities">Fusión experimental</option>
+            </select></div>
+            <div class="field"><label for="mood">Ambiente / emoción</label><select id="mood"></select></div>
+            <div class="field"><label for="theme">Concepto musical</label><input id="theme" type="text" placeholder="Ej. esperanza, transformación, nostalgia..."></div>
+            <div class="field full"><label for="custom">Dirección creativa adicional</label><textarea id="custom" placeholder="Añade detalles específicos: melodía principal, instrumentos protagonistas, referencias de época, contrastes, etc."></textarea></div>
+          </div></div>
+        </details>
+
+        <details class="group" open>
+          <summary>02 · Ritmo y composición <span class="group-meta">Tempo / energía</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field"><label for="bpm">Tempo (BPM)</label><input id="bpm" type="number" min="50" max="200" step="1" placeholder="Ej. 124"><small class="hint">Opcional. Déjalo vacío para no fijar el tempo.</small></div>
+            <div class="field"><label for="key">Tonalidad</label><select id="key"></select></div>
+            <div class="field"><label for="energy">Nivel de energía (1–10)</label><input id="energy" type="number" min="1" max="10" step="1" placeholder="Ej. 8"><small class="hint">Opcional. Déjalo vacío para no definir intensidad.</small></div>
+            <div class="field"><label for="groove">Groove / patrón rítmico</label><select id="groove"></select></div>
+            <div class="field full"><label for="duration">Duración objetivo aproximada</label><select id="duration"></select><small class="hint">La duración es una orientación descriptiva; Suno puede generar una extensión diferente.</small></div>
+          </div></div>
+        </details>
+
+        <details class="group" open>
+          <summary>03 · Instrumentación <span class="group-meta">Orquesta / electrónica / banda</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field"><label for="orchestra">Orquesta e instrumentos sinfónicos</label><select id="orchestra"></select></div>
+            <div class="field"><label for="orchestralStyle">Tratamiento orquestal</label><select id="orchestralStyle"></select></div>
+            <div class="field"><label for="synth">Sintetizadores y texturas</label><select id="synth"></select></div>
+            <div class="field"><label for="bass">Bajo</label><select id="bass"></select></div>
+            <div class="field"><label for="drums">Percusión y batería</label><select id="drums"></select></div>
+            <div class="field"><label for="guitar">Guitarras</label><select id="guitar"></select></div>
+            <div class="field full"><label for="keys">Piano y teclados</label><select id="keys"></select></div>
+          </div></div>
+        </details>
+
+        <details class="group" open>
+          <summary>04 · Voz e interpretación <span class="group-meta">Voces / coros / letras</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field full"><label for="voice">Modalidad vocal</label><select id="voice"></select></div>
+            <div class="field" id="languageField"><label for="language">Idioma</label><select id="language"></select></div>
+            <div class="field" id="vocalStyleField"><label for="vocalStyle">Estilo de interpretación</label><select id="vocalStyle"></select></div>
+            <div class="field full" id="vocalTextureField"><label for="vocalTexture">Textura vocal</label><select id="vocalTexture"></select></div>
+            <div class="field full" id="vocalNoteField"><div class="vocal-note" id="vocalNote"></div></div>
+            <div class="field full" id="lyricsModeField"><label for="lyricsMode">Modo de letras</label><select id="lyricsMode"></select></div>
+            <div class="field full" id="lyricsThemeField"><label for="lyricsTheme">Tema y argumento de la canción</label><textarea id="lyricsTheme" placeholder="Describe la historia, emociones, personajes o mensaje que debe transmitir la letra..."></textarea></div>
+            <div class="field full" id="lyricsTextField"><label for="lyricsText">Letra existente / letra completa</label><textarea id="lyricsText" rows="10" placeholder="Pega aquí tu letra existente. Puedes incluir etiquetas como [Verse 1], [Pre-Chorus], [Chorus], [Bridge] y [Outro]."></textarea></div>
+          </div></div>
+        </details>
+
+        <details class="group" open>
+          <summary>05 · Estructura y dinámica <span class="group-meta">Arreglo / evolución</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field full"><label for="structure">Estructura principal</label><select id="structure"></select></div>
+            <div class="field"><label for="dynamics">Dinámica de intensidad</label><select id="dynamics"></select></div>
+            <div class="field"><label for="transitions">Transiciones y efectos</label><select id="transitions"></select></div>
+          </div></div>
+        </details>
+
+        <details class="group">
+          <summary>06 · Producción profesional <span class="group-meta">Mezcla / acabado</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field"><label for="production">Estética de producción</label><select id="production"></select></div>
+            <div class="field"><label for="mix">Mezcla y espacialidad</label><select id="mix"></select></div>
+            <div class="field full"><label for="exclude">Excluir estilos y elementos no deseados</label><textarea id="exclude" rows="4" placeholder="Ej. muddy mix, harsh clipping, unwanted genres..."></textarea><small class="hint">Este texto se enviará al campo Exclude. Si tu versión de Suno no muestra ese campo, puedes omitirlo.</small></div>
+          </div></div>
+        </details>
+      </div>
+    </section>
+
+    <aside class="panel output-panel">
+      <div class="panel-head"><div><h3>Resultado para Suno</h3><small>Salida actualizada automáticamente</small></div><span class="tag">PROMPT</span></div>
+      <div class="output-body">
+        <p class="output-intro">Selecciona una pestaña para revisar y copiar cada campo. Puedes editar la letra generada antes de copiarla.</p>
+        <div class="tabs" role="tablist" aria-label="Campos de Suno">
+          <button class="tab active" data-tab="style" role="tab" aria-selected="true">STYLE</button>
+          <button class="tab" data-tab="lyrics" role="tab" aria-selected="false">LYRICS</button>
+          <button class="tab" data-tab="exclude" role="tab" aria-selected="false">EXCLUDE</button>
+        </div>
+        <div id="output" class="output-box empty" aria-live="polite"><span class="empty-state">El resultado aparecerá aquí cuando selecciones variables o cargues un preset.</span></div>
+        <div class="output-actions">
+          <button class="btn primary" id="copyCurrent" type="button">▣ Copiar campo actual</button>
+          <button class="btn" id="copyAll" type="button">▤ Copiar todo</button>
+          <button class="btn" id="downloadTxt" type="button">↓ Descargar .TXT</button>
+        </div>
+        <div class="summary">
+          <h4>Resumen de configuración</h4>
+          <div class="summary-grid" id="summary"></div>
+        </div>
+        <div class="footer-note">Consejo: utiliza Custom Mode en Suno. Pega Style en “Styles”, Lyrics en el campo de letras y Exclude en las exclusiones disponibles. Los BPM, tonalidad, duración y estructura son orientativos; el modelo puede interpretarlos con variaciones.</div>
+      </div>
+    </aside>
+  </main>
+  <p class="footer-note">Universal Music Studio Beta 1.0 · Herramienta local para diseñar prompts. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
+  <div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="savedTitle">Mis configuraciones</h3><button class="btn" id="closeSaved" type="button">✕ Cerrar</button></div><p>Configuraciones guardadas en este navegador. Para moverlas a otro equipo utiliza Exportar JSON.</p><div class="modal-list" id="savedList"></div></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const optionSets = {
+  genre1: [
+    ['Electronic / EDM','Electronic Dance Music (EDM)'],['Ambient Electronic','Ambient Electronic'],['Melodic Techno','Melodic Techno'],['Industrial Techno','Industrial Techno'],['Progressive House','Progressive House'],['Deep House','Deep House'],['Tech House','Tech House'],['Trance','Trance'],['Psytrance','Psytrance'],['Drum and Bass','Drum and Bass'],['Dubstep','Dubstep'],['Future Bass','Future Bass'],['Synthwave / Retrowave','Synthwave and Retrowave'],['Downtempo / Chillout','Downtempo Chillout'],['Breakbeat / Electro','Breakbeat Electro'],['Orchestral EDM','Orchestral EDM'],['Symphonic Electronic','Symphonic Electronic'],['Cinematic Electronic','Cinematic Electronic'],['Hybrid Cinematic Bass','Hybrid Cinematic Bass'],['Neo-Classical Electronic','Neo Classical Electronic'],['Electronic Rock','Electronic Rock'],['Pop Rock','Pop Rock'],['Arena Rock','Arena Rock'],['Alternative Rock','Alternative Rock'],['Hard Rock','Hard Rock'],['Symphonic Rock','Symphonic Rock'],['Indie Rock','Indie Rock'],['Pop','Contemporary Pop'],['Indie Pop','Indie Pop'],['Dance Pop','Dance Pop'],['Synth Pop','Synth Pop'],['Electropop','Electropop'],['R&B / Soul','Contemporary R&B and Soul'],['Cinematic Orchestral','Cinematic Orchestral Score'],['Epic Orchestral','Epic Symphonic Orchestra'],['Classical / Neo-Classical','Classical and Neo Classical Music'],['Film Score','Cinematic Film Score'],['New Age','New Age'],['Latin Pop','Latin Pop'],['Latin Electronic','Latin Electronic'],['Latin Rock','Latin Rock'],['Acoustic Pop','Acoustic Pop'],['Funk / Disco','Funk and Disco'],['Jazz Fusion','Jazz Fusion'],['Reggae Fusion','Reggae Fusion'],['World Music','World Music Fusion']
+  ],
+  mood: ['Épico y monumental','Cinematográfico y emocional','Oscuro y misterioso','Eufórico y energético','Romántico y melódico','Melancólico y nostálgico','Futurista y tecnológico','Elegante y sofisticado','Heroico y triunfal','Relajado y atmosférico','Agresivo e intenso','Optimista y luminoso','Introspectivo y profundo'],
+  key: ['No especificada','C major','C minor','C# major','C# minor','D major','D minor','Eb major','Eb minor','E major','E minor','F major','F minor','F# major','F# minor','G major','G minor','Ab major','Ab minor','A major','A minor','Bb major','Bb minor','B major','B minor'],
+  groove: [
+    ['Four-on-the-floor electrónico','Four-on-the-floor electronic pulse with orchestral rhythmic accents'],['Progressive rolling groove','Progressive rolling electronic groove with evolving rhythmic layers'],['Half-time cinematográfico','Cinematic half-time rhythm with massive percussion accents'],['Batería rock tradicional','Driving live rock groove with dynamic acoustic drum patterns'],['Pop moderno','Contemporary pop rhythmic groove with tight drums and catchy syncopation'],['Breakbeat','Syncopated breakbeat groove with intricate rhythmic variations'],['Trance driving','Driving trance pulse with continuous rhythmic arpeggios'],['Ambient libre','Free-flowing atmospheric rhythm with subtle pulses and no rigid dance beat'],['Industrial mecánico','Mechanical industrial rhythm with aggressive syncopated percussion'],['Latin groove','Syncopated Latin rhythmic groove with organic percussion and danceable accents'],['Funk groove','Groovy syncopated rhythm with tight bass and expressive percussion']
+  ],
+  duration: ['1 to 2 minutes, approximate','2 to 3 minutes, approximate','3 to 4 minutes, approximate','4 to 5 minutes, approximate','5 to 7 minutes, extended composition','Extended DJ mix, approximate'],
+  orchestra: [
+    ['Orquesta sinfónica completa','Full symphony orchestra with violins, violas, cellos, woodwinds and brass'],['Cuerdas: violines y cellos','Sweeping violins, expressive violas and rich cellos'],['Metales: trompas y trompetas','Majestic French horns, cinematic trumpets, trombones and orchestral brass'],['Coro y orquesta','Full symphony orchestra with sweeping strings, brass, woodwinds and grand choir'],['Piano y cámara','Intimate chamber strings, grand piano and delicate orchestral textures'],['Cuerdas oscuras','Low cellos, dramatic violas, aggressive staccato violins and dark string textures'],['Percusión sinfónica','Orchestral timpani, taiko drums, concert percussion and cymbal swells'],['Sin orquesta','No orchestral instruments']
+  ],
+  orchestralStyle: [
+    ['Melodías amplias y cinematográficas','Sweeping melodic strings, dramatic crescendos and cinematic counterpoint'],['Ostinatos y staccato','Driving rhythmic string ostinatos, staccato patterns and layered orchestral motifs'],['Armonías clásicas','Elegant classical counterpoint, intricate orchestral harmonies and expressive legato'],['Gran escala épica','Massive orchestral crescendos, monumental brass and dramatic string arrangements'],['Ambiente sutil','Subtle orchestral textures, sparse string arrangements and delicate harmonic layers'],['Coral y operístico','Operatic orchestral arrangements with dramatic choral harmonic textures'],['Minimalista contemporáneo','Minimalist orchestral patterns with repetitive motifs and gradual harmonic development']
+  ],
+  synth: [
+    ['Analog pads + arpegios','Atmospheric analog pads, melodic arpeggios and powerful synthesizer leads'],['Massive supersaws','Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads'],['Ambient experimental','Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres'],['Dark industrial','Dark industrial synthesizers, distorted sequences and aggressive analog textures'],['Vintage synthwave','Vintage analog synthesizers, retro arpeggios and nostalgic electronic textures'],['Melodic plucks','Delicate melodic plucks, sparkling arpeggios and warm synthesizer layers'],['Synth bass y secuencias','Driving synthesizer sequences, rhythmic electronic pulses and electronic bass synths'],['Minimalista','Minimal electronic textures, subtle analog pads and restrained synthesizer accents'],['Modular experimental','Modular synthesizer textures, evolving sequences and experimental electronic sound design']
+  ],
+  bass: [
+    ['Deep distorted bass','Deep distorted electronic bass with powerful sub bass'],['Melodic bass','Powerful melodic bassline with controlled distortion and harmonic movement'],['Warm analog bass','Warm analog synthesizer bass with rich harmonics'],['Live electric bass','Driving live electric bass guitar with organic punch and articulation'],['Orchestral low end','Deep cinematic low strings, basses and orchestral low-end textures'],['Industrial bass','Aggressive industrial bass with gritty electronic textures'],['Sub bass ambiental','Smooth deep sub bass with restrained atmospheric low frequencies'],['Funk bass','Syncopated expressive electric bass guitar with tight rhythmic articulation']
+  ],
+  drums: [
+    ['Híbrida sinfónica-electrónica','Hybrid orchestral percussion, timpani, taiko drums and electronic kick'],['Acústica rock en vivo','Powerful live acoustic rock drums, dynamic cymbals and energetic fills'],['EDM / Dance','Punchy electronic kick, crisp claps, risers and modern dance percussion'],['Industrial','Heavy industrial percussion, metallic impacts and aggressive electronic drums'],['Cinematográfica','Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells'],['Minimal / Ambient','Subtle electronic pulses, minimal percussion and atmospheric rhythmic accents'],['Jazz / Funk','Organic syncopated drums, expressive fills and dynamic live percussion'],['Latin percussion','Organic Latin percussion, hand drums, shakers, congas and rhythmic accents']
+  ],
+  guitar: [
+    ['Limpias + distorsionadas','Clean atmospheric electric guitars and powerful distorted guitar riffs'],['Rock potente','Heavy distorted electric guitar riffs, power chords and melodic lead guitar solos'],['Pop Rock melódico','Bright melodic electric guitar hooks, clean arpeggios and controlled distorted chords'],['Acústicas','Warm acoustic guitar strumming and fingerpicked acoustic textures'],['Ambientales','Clean ambient electric guitar textures with spacious delay and reverb'],['Sin guitarras protagonistas','No prominent guitars, focus on electronic and orchestral instruments'],['Funk / clean rhythm guitar','Tight rhythmic clean electric guitar, funky muted strumming and syncopated accents']
+  ],
+  keys: [
+    ['Piano cinematográfico','Emotional grand piano with atmospheric keyboard textures'],['Piano clásico','Expressive classical grand piano with elegant arpeggios'],['Sintetizadores de teclado','Layered modern keyboards and synthesizer textures'],['Rhodes / Piano eléctrico','Warm electric Rhodes piano and soulful keyboard harmonies'],['Órgano épico','Powerful cinematic organ and dramatic sustained keyboard chords'],['Sin piano','No prominent piano or keyboard']
+  ],
+  voice: [
+    ['Instrumental — sin voces','Instrumental — no vocals'],['Solo coro armónico — sin letra cantada','Wordless harmonic choir only'],['Voz femenina solista','Female lead vocals'],['Voz masculina solista','Male lead vocals'],['Dueto femenino y masculino','Male and female duet vocals'],['Coro femenino con letra','Female choir with sung lyrics'],['Coro masculino con letra','Male choir with sung lyrics'],['Coro mixto con letra','Mixed symphonic choir with sung lyrics'],['Voz solista + coro armónico','Lead vocals supported by wordless harmonic choir'],['Vocal chops sin palabras','Wordless vocal chops'],['Voz hablada / Narración','Spoken word narration']
+  ],
+  language: [['Español latinoamericano','Spanish lyrics, natural Latin American Spanish pronunciation'],['Español neutro','Spanish lyrics, clear neutral Spanish pronunciation'],['Inglés','English lyrics, natural English pronunciation'],['Bilingüe español / inglés','Bilingual Spanish and English lyrics'],['Portugués','Portuguese lyrics, natural Brazilian Portuguese pronunciation'],['Francés','French lyrics, natural French pronunciation'],['Italiano','Italian lyrics, natural Italian pronunciation']],
+  vocalStyle: [['Emotiva y expresiva','Expressive, emotional vocal delivery'],['Épica y poderosa','Powerful soaring vocals with dramatic delivery'],['Etérea y atmosférica','Ethereal airy vocals and haunting melodies'],['Operística','Dramatic operatic vocal performance with sustained notes'],['Pop contemporáneo','Contemporary pop vocal delivery with catchy melodic phrasing'],['Rock potente','Powerful rock vocal delivery with dynamic intensity'],['Íntima y delicada','Intimate delicate vocals with restrained emotional expression'],['Soul / Gospel','Soulful expressive vocals with rich gospel-inspired dynamics'],['Íntima y narrativa','Intimate storytelling vocal performance with clear diction']],
+  vocalTexture: [['Armonías en capas','Layered cinematic harmonies'],['Dobles voces','Doubled vocals and subtle harmonies'],['Coros amplios','Wide layered backing vocal ensembles'],['Voz cercana y seca','Intimate close-miked vocal with minimal effects'],['Reverb cinematográfica','Spacious cinematic reverberation and atmospheric vocal layers'],['Coro sinfónico de fondo','Symphonic choir backing layers supporting the lead vocals']],
+  lyricsMode: [['Generar letras a partir de una temática','generate'],['Utilizar mis propias letras','own'],['Sin letra, solo vocalizaciones','wordless']],
+  structure: [
+    ['Épica con dos grandes drops','Orchestral intro, gradual electronic build-up, powerful hybrid drop, emotional breakdown, monumental final climax and cinematic outro'],['Pop / Rock convencional','Intro, verse, pre-chorus, catchy chorus, second verse, chorus, guitar solo, bridge, final chorus and outro'],['EDM / Dance','Atmospheric DJ intro, progressive build-up, first drop, breakdown, second build-up, final drop and extended outro'],['Cinematográfica progresiva','Atmospheric opening, gradual orchestral development, progressive electronic build, grand symphonic climax and extended outro'],['Trance sinfónico','Atmospheric intro, progressive arpeggio build, orchestral breakdown, euphoric melodic drop, final climax and DJ outro'],['Ambient evolutiva','Slow atmospheric opening, evolving instrumental layers, gradual emotional crescendo and fading ambient outro'],['Rock de estadio','Powerful guitar intro, verse, explosive chorus, instrumental guitar solo, bridge and massive final chorus'],['Minimalista','Minimal intro, subtle rhythmic development, gradual textural layering, emotional climax and delicate outro'],['Verso-coro con puente','Intro, verse one, pre-chorus, chorus, verse two, chorus, bridge, final chorus and outro']
+  ],
+  dynamics: [
+    ['Crecimiento progresivo','Soft beginning, gradual escalation, explosive chorus and powerful final climax'],['Contrastes fuertes','Extreme dynamic contrasts, quiet intimate sections and explosive instrumental passages'],['Energía constante','Consistent high energy with dynamic variations and powerful rhythmic drive'],['Emocional y gradual','Intimate opening, emotional development, powerful middle section and reflective ending'],['Oscura e intensa','Tense dark atmosphere with increasingly aggressive and powerful dynamics'],['Dinámica orgánica de banda','Natural live-band dynamics, expressive instrumental interplay and strong chorus lift']
+  ],
+  transitions: [
+    ['Cinematográficas','Cinematic risers, orchestral swells, dramatic impacts and smooth transitions'],['EDM / Drops','Electronic risers, filter sweeps, tension builds, impacts and massive drop transitions'],['Orquestales','Orchestral crescendos, string swells, brass accents and timpani impacts'],['Rock','Live drum fills, guitar transitions, cymbal crashes and dynamic instrumental breaks'],['Ambient','Subtle atmospheric transitions, evolving textures and smooth spatial effects'],['Experimentales','Creative sound design, unexpected rhythmic transitions and evolving sonic textures']
+  ],
+  production: [
+    ['Cinematográfica híbrida','Premium cinematic hybrid production, realistic instruments and polished professional studio sound'],['Electrónica moderna','Modern high-end electronic studio production, polished commercial sound and detailed synthesis'],['Orquesta realista','Authentic orchestral recording aesthetic, realistic instrument articulation and natural dynamics'],['Banda en vivo','Authentic live band recording feel, natural acoustic drums and expressive instrument performances'],['Vintage analógica','Warm analog tape character, rich harmonics, vintage equipment coloration and natural saturation'],['Contemporánea comercial','Contemporary radio-ready production, precise arrangements and polished commercial mastering'],['Experimental y atmosférica','Experimental sonic textures, unconventional sound design and immersive cinematic atmosphere']
+  ],
+  mix: [
+    ['Amplia y cinematográfica','Wide stereo image, powerful controlled low end, clear vocals and detailed orchestral separation'],['Potente y contundente','Punchy dynamic mix, tight bass, strong transients and impactful drums'],['Cálida y orgánica','Warm natural mix, organic instrument separation and smooth dynamic balance'],['Profunda e inmersiva','Deep immersive spatial image, atmospheric reverberation and expansive soundstage'],['Limpia y definida','Clean detailed mix, precise frequency balance, focused instruments and transparent sound']
+  ]
+};;
+const selectIds = Object.keys(optionSets);
+const fieldIds = [
+ 'genre1','genre2','blend','mood','theme','custom','bpm','key','energy','groove','duration',
+ 'orchestra','orchestralStyle','synth','bass','drums','guitar','keys','voice','language','vocalStyle',
+ 'vocalTexture','lyricsMode','lyricsTheme','lyricsText','structure','dynamics','transitions','production','mix','exclude'
+];
+const blankState = Object.fromEntries(fieldIds.map(id => [id, '']));
+const fillSelect = (id, items, placeholder='Seleccionar...') => {
+ const el=$(id); if(!el) return; el.innerHTML='';
+ const ph=document.createElement('option'); ph.value=''; ph.textContent=placeholder; el.appendChild(ph);
+ (items||[]).forEach(item=>{const [label,value]=Array.isArray(item)?item:[item,item];const o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)});
+};
+selectIds.forEach(id=>fillSelect(id, optionSets[id]));
+fillSelect('genre2', optionSets.genre1, 'No usar segundo género');
+
+const presets = {
+ symphonic:{name:'Epic Symphonic Electronic',desc:'Orquesta + electrónica épica',state:{genre1:'Symphonic Electronic',genre2:'Epic Symphonic Orchestra',blend:'Orchestral elements lead the composition, electronics provide rhythmic and textural support',mood:'Épico y monumental',bpm:'124',key:'D minor',energy:'9',groove:'Four-on-the-floor electronic pulse with orchestral rhythmic accents',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Deep distorted electronic bass with powerful sub bass',drums:'Hybrid orchestral percussion, timpani, taiko drums and electronic kick',guitar:'No prominent guitars, focus on electronic and orchestral instruments',keys:'Emotional grand piano with atmospheric keyboard textures',voice:'Wordless harmonic choir only',structure:'Orchestral intro, gradual electronic build-up, powerful hybrid drop, emotional breakdown, monumental final climax and cinematic outro',dynamics:'Soft beginning, gradual escalation, explosive chorus and powerful final climax',transitions:'Cinematic risers, orchestral swells, dramatic impacts and smooth transitions',production:'Premium cinematic hybrid production, realistic instruments and polished professional studio sound',mix:'Wide stereo image, powerful controlled low end, clear vocals and detailed orchestral separation'}},
+ poprock:{name:'Modern Pop Rock',desc:'Guitarras + melodías comerciales',state:{genre1:'Pop Rock',genre2:'Contemporary Pop',blend:'Primary genre dominant, secondary genre used as complementary elements',mood:'Optimista y luminoso',bpm:'116',key:'G major',energy:'7',groove:'Driving live rock groove with dynamic acoustic drum patterns',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Powerful live acoustic rock drums, dynamic cymbals and energetic fills',guitar:'Bright melodic electric guitar hooks, clean arpeggios and controlled distorted chords',keys:'Layered modern keyboards and synthesizer textures',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Contemporary pop vocal delivery with catchy melodic phrasing',vocalTexture:'Layered cinematic harmonies',lyricsMode:'generate',structure:'Intro, verse, pre-chorus, catchy chorus, second verse, chorus, guitar solo, bridge, final chorus and outro',production:'Contemporary radio-ready production, precise arrangements and polished commercial mastering',mix:'Punchy dynamic mix, tight bass, strong transients and impactful drums'}},
+ cinematic:{name:'Cinematic EDM',desc:'Drops masivos + banda sonora',state:{genre1:'Cinematic Electronic',genre2:'Epic Symphonic Orchestra',mood:'Cinematográfico y emocional',bpm:'124',key:'D minor',energy:'9',groove:'Cinematic half-time rhythm with massive percussion accents',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Deep distorted electronic bass with powerful sub bass',drums:'Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells',voice:'Wordless harmonic choir only',structure:'Atmospheric opening, gradual orchestral development, progressive electronic build, grand symphonic climax and extended outro',production:'Premium cinematic hybrid production, realistic instruments and polished professional studio sound'}},
+ synthwave:{name:'Synthwave 80s',desc:'Retro futurista + nostalgia',state:{genre1:'Synthwave and Retrowave',genre2:'Synth Pop',mood:'Futurista y tecnológico',bpm:'102',key:'A minor',energy:'6',groove:'Progressive rolling electronic groove with evolving rhythmic layers',orchestra:'No orchestral instruments',synth:'Vintage analog synthesizers, retro arpeggios and nostalgic electronic textures',bass:'Warm analog synthesizer bass with rich harmonics',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',guitar:'Clean ambient electric guitar textures with spacious delay and reverb',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Ethereal airy vocals and haunting melodies',lyricsMode:'generate',structure:'Atmospheric DJ intro, progressive build-up, first drop, breakdown, second build-up, final drop and extended outro',production:'Warm analog tape character, rich harmonics, vintage equipment coloration and natural saturation'}},
+ dark:{name:'Dark Industrial',desc:'Techno oscuro + tensión',state:{genre1:'Industrial Techno',genre2:'Hard Rock',mood:'Oscuro y misterioso',bpm:'136',key:'C minor',energy:'10',groove:'Mechanical industrial rhythm with aggressive syncopated percussion',orchestra:'Low cellos, dramatic violas, aggressive staccato violins and dark string textures',orchestralStyle:'Driving rhythmic string ostinatos, staccato patterns and layered orchestral motifs',synth:'Dark industrial synthesizers, distorted sequences and aggressive analog textures',bass:'Aggressive industrial bass with gritty electronic textures',drums:'Heavy industrial percussion, metallic impacts and aggressive electronic drums',voice:'Male lead vocals',vocalStyle:'Powerful rock vocal delivery with dynamic intensity',lyricsMode:'generate',structure:'Orchestral intro, gradual electronic build-up, powerful hybrid drop, emotional breakdown, monumental final climax and cinematic outro',production:'Modern high-end electronic studio production, polished commercial sound and detailed synthesis'}},
+ ambient:{name:'Ambient Electronica',desc:'Texturas + atmósfera',state:{genre1:'Ambient Electronic',genre2:'New Age',mood:'Relajado y atmosférico',bpm:'86',key:'E minor',energy:'3',groove:'Free-flowing atmospheric rhythm with subtle pulses and no rigid dance beat',orchestra:'Intimate chamber strings, grand piano and delicate orchestral textures',orchestralStyle:'Subtle orchestral textures, sparse string arrangements and delicate harmonic layers',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Smooth deep sub bass with restrained atmospheric low frequencies',drums:'Subtle electronic pulses, minimal percussion and atmospheric rhythmic accents',guitar:'Clean ambient electric guitar textures with spacious delay and reverb',voice:'Wordless harmonic choir only',structure:'Slow atmospheric opening, evolving instrumental layers, gradual emotional crescendo and fading ambient outro',dynamics:'Intimate opening, emotional development, powerful middle section and reflective ending',production:'Experimental sonic textures, unconventional sound design and immersive cinematic atmosphere',mix:'Deep immersive spatial image, atmospheric reverberation and expansive soundstage'}},
+ orchestralrock:{name:'Symphonic Rock',desc:'Rock de estadio + sinfónica',state:{genre1:'Symphonic Rock',genre2:'Arena Rock',mood:'Heroico y triunfal',bpm:'128',key:'D minor',energy:'9',groove:'Driving live rock groove with dynamic acoustic drum patterns',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Atmospheric analog pads, melodic arpeggios and powerful synthesizer leads',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Powerful live acoustic rock drums, dynamic cymbals and energetic fills',guitar:'Heavy distorted electric guitar riffs, power chords and melodic lead guitar solos',keys:'Powerful cinematic organ and dramatic sustained keyboard chords',voice:'Male lead vocals',vocalStyle:'Powerful rock vocal delivery with dynamic intensity',lyricsMode:'generate',structure:'Powerful guitar intro, verse, explosive chorus, instrumental guitar solo, bridge and massive final chorus'}},
+ latinelectro:{name:'Latin Electronic Pop',desc:'Ritmos latinos + electrónica',state:{genre1:'Latin Electronic',genre2:'Dance Pop',mood:'Optimista y luminoso',bpm:'118',key:'A minor',energy:'8',groove:'Syncopated Latin rhythmic groove with organic percussion and danceable accents',orchestra:'No orchestral instruments',synth:'Atmospheric analog pads, melodic arpeggios and powerful synthesizer leads',bass:'Powerful melodic bassline with controlled distortion and harmonic movement',drums:'Organic Latin percussion, hand drums, shakers, congas and rhythmic accents',guitar:'Bright melodic electric guitar hooks, clean arpeggios and controlled distorted chords',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Contemporary pop vocal delivery with catchy melodic phrasing',lyricsMode:'generate',structure:'Intro, verse, pre-chorus, catchy chorus, second verse, chorus, guitar solo, bridge, final chorus and outro',production:'Contemporary radio-ready production, precise arrangements and polished commercial mastering'}},
+ progressive:{name:'Progressive House',desc:'Groove progresivo + melodías',state:{genre1:'Progressive House',genre2:'Melodic Techno',mood:'Eufórico y energético',bpm:'126',key:'F# minor',energy:'8',groove:'Progressive rolling electronic groove with evolving rhythmic layers',orchestra:'No orchestral instruments',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Powerful melodic bassline with controlled distortion and harmonic movement',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Female lead vocals',language:'English lyrics, natural English pronunciation',vocalStyle:'Ethereal airy vocals and haunting melodies',lyricsMode:'generate',structure:'Atmospheric DJ intro, progressive build-up, first drop, breakdown, second build-up, final drop and extended outro'}},
+ deepHouse:{name:'Deep House Lounge',desc:'Groove cálido + elegante',state:{genre1:'Deep House',genre2:'Jazz Fusion',mood:'Elegante y sofisticado',bpm:'120',key:'A minor',energy:'5',groove:'Progressive rolling electronic groove with evolving rhythmic layers',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Warm analog synthesizer bass with rich harmonics',drums:'Subtle electronic pulses, minimal percussion and atmospheric rhythmic accents',guitar:'Tight rhythmic clean electric guitar, funky muted strumming and syncopated accents',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Female lead vocals',vocalStyle:'Soulful expressive vocals with rich gospel-inspired dynamics',lyricsMode:'generate'}},
+ trance:{name:'Orchestral Trance',desc:'Trance + cuerdas épicas',state:{genre1:'Trance',genre2:'Epic Symphonic Orchestra',mood:'Eufórico y energético',bpm:'138',key:'D minor',energy:'9',groove:'Driving trance pulse with continuous rhythmic arpeggios',orchestra:'Sweeping violins, expressive violas and rich cellos',orchestralStyle:'Sweeping melodic strings, dramatic crescendos and cinematic counterpoint',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Powerful melodic bassline with controlled distortion and harmonic movement',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Wordless harmonic choir only',structure:'Atmospheric intro, progressive arpeggio build, orchestral breakdown, euphoric melodic drop, final climax and DJ outro'}},
+ futureBass:{name:'Future Bass',desc:'Melodías emotivas + bass',state:{genre1:'Future Bass',genre2:'Contemporary Pop',mood:'Eufórico y energético',bpm:'150',key:'F major',energy:'8',groove:'Cinematic half-time rhythm with massive percussion accents',orchestra:'No orchestral instruments',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Powerful melodic bassline with controlled distortion and harmonic movement',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Expressive, emotional vocal delivery',lyricsMode:'generate'}},
+ dubstep:{name:'Cinematic Dubstep',desc:'Bass pesado + orquesta',state:{genre1:'Dubstep',genre2:'Cinematic Orchestral Score',mood:'Épico y monumental',bpm:'140',key:'C minor',energy:'10',groove:'Cinematic half-time rhythm with massive percussion accents',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Dark industrial synthesizers, distorted sequences and aggressive analog textures',bass:'Aggressive industrial bass with gritty electronic textures',drums:'Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells',voice:'Wordless harmonic choir only'}},
+ indiepop:{name:'Indie Pop Dreamy',desc:'Pop alternativo + atmósfera',state:{genre1:'Indie Pop',genre2:'Ambient Electronic',mood:'Melancólico y nostálgico',bpm:'108',key:'G major',energy:'5',groove:'Contemporary pop rhythmic groove with tight drums and catchy syncopation',orchestra:'Sweeping violins, expressive violas and rich cellos',orchestralStyle:'Subtle orchestral textures, sparse string arrangements and delicate harmonic layers',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Warm analog synthesizer bass with rich harmonics',drums:'Organic syncopated drums, expressive fills and dynamic live percussion',guitar:'Clean ambient electric guitar textures with spacious delay and reverb',voice:'Female lead vocals',vocalStyle:'Intimate delicate vocals with restrained emotional expression',lyricsMode:'generate'}},
+ hardRock:{name:'Hard Rock Anthem',desc:'Riffs + batería contundente',state:{genre1:'Hard Rock',genre2:'Arena Rock',mood:'Agresivo e intenso',bpm:'132',key:'E minor',energy:'10',groove:'Driving live rock groove with dynamic acoustic drum patterns',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Powerful live acoustic rock drums, dynamic cymbals and energetic fills',guitar:'Heavy distorted electric guitar riffs, power chords and melodic lead guitar solos',keys:'Powerful cinematic organ and dramatic sustained keyboard chords',voice:'Male lead vocals',vocalStyle:'Powerful rock vocal delivery with dynamic intensity',lyricsMode:'generate',structure:'Powerful guitar intro, verse, explosive chorus, instrumental guitar solo, bridge and massive final chorus'}},
+ latinRock:{name:'Latin Rock Fusion',desc:'Rock + percusión latina',state:{genre1:'Latin Rock',genre2:'Alternative Rock',mood:'Optimista y luminoso',bpm:'112',key:'E minor',energy:'8',groove:'Syncopated Latin rhythmic groove with organic percussion and danceable accents',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Organic Latin percussion, hand drums, shakers, congas and rhythmic accents',guitar:'Clean atmospheric electric guitars and powerful distorted guitar riffs',voice:'Male lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Expressive, emotional vocal delivery',lyricsMode:'generate'}},
+ electropop:{name:'Electropop',desc:'Pop brillante + sintetizadores',state:{genre1:'Electropop',genre2:'Dance Pop',mood:'Eufórico y energético',bpm:'120',key:'C major',energy:'8',groove:'Contemporary pop rhythmic groove with tight drums and catchy syncopation',orchestra:'No orchestral instruments',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Warm analog synthesizer bass with rich harmonics',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Contemporary pop vocal delivery with catchy melodic phrasing',lyricsMode:'generate'}},
+ funkDisco:{name:'Funk Disco Revival',desc:'Bajo funky + groove bailable',state:{genre1:'Funk and Disco',genre2:'Dance Pop',mood:'Optimista y luminoso',bpm:'115',key:'E minor',energy:'8',groove:'Groovy syncopated rhythm with tight bass and expressive percussion',orchestra:'No orchestral instruments',synth:'Vintage analog synthesizers, retro arpeggios and nostalgic electronic textures',bass:'Syncopated expressive electric bass guitar with tight rhythmic articulation',drums:'Organic syncopated drums, expressive fills and dynamic live percussion',guitar:'Tight rhythmic clean electric guitar, funky muted strumming and syncopated accents',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Female lead vocals',vocalStyle:'Soulful expressive vocals with rich gospel-inspired dynamics',lyricsMode:'generate'}},
+ jazzFusion:{name:'Jazz Electronic Fusion',desc:'Jazz armónico + electrónica',state:{genre1:'Jazz Fusion',genre2:'Deep House',mood:'Elegante y sofisticado',bpm:'112',key:'D minor',energy:'6',groove:'Groovy syncopated rhythm with tight bass and expressive percussion',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Syncopated expressive electric bass guitar with tight rhythmic articulation',drums:'Organic syncopated drums, expressive fills and dynamic live percussion',guitar:'Tight rhythmic clean electric guitar, funky muted strumming and syncopated accents',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Instrumental — no vocals'}},
+ neoclassical:{name:'Neo-Classical Piano',desc:'Piano + cuerdas minimalistas',state:{genre1:'Classical and Neo Classical Music',genre2:'New Age',mood:'Melancólico y nostálgico',bpm:'78',key:'A minor',energy:'3',groove:'Free-flowing atmospheric rhythm with subtle pulses and no rigid dance beat',orchestra:'Intimate chamber strings, grand piano and delicate orchestral textures',orchestralStyle:'Elegant classical counterpoint, intricate orchestral harmonies and expressive legato',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Deep cinematic low strings, basses and orchestral low-end textures',drums:'Subtle electronic pulses, minimal percussion and atmospheric rhythmic accents',guitar:'No prominent guitars, focus on electronic and orchestral instruments',keys:'Expressive classical grand piano with elegant arpeggios',voice:'Instrumental — no vocals',structure:'Minimal intro, subtle rhythmic development, gradual textural layering, emotional climax and delicate outro'}},
+ filmScore:{name:'Cinematic Film Score',desc:'Banda sonora orquestal',state:{genre1:'Cinematic Orchestral Score',genre2:'Epic Symphonic Orchestra',mood:'Cinematográfico y emocional',bpm:'96',key:'D minor',energy:'8',groove:'Cinematic half-time rhythm with massive percussion accents',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Deep distorted electronic bass with powerful sub bass',drums:'Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells',voice:'Wordless harmonic choir only'}},
+ chillout:{name:'Chillout Downtempo',desc:'Texturas suaves + calma',state:{genre1:'Downtempo Chillout',genre2:'Ambient Electronic',mood:'Relajado y atmosférico',bpm:'90',key:'C major',energy:'3',groove:'Free-flowing atmospheric rhythm with subtle pulses and no rigid dance beat',orchestra:'No orchestral instruments',orchestralStyle:'Subtle orchestral textures, sparse string arrangements and delicate harmonic layers',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Smooth deep sub bass with restrained atmospheric low frequencies',drums:'Subtle electronic pulses, minimal percussion and atmospheric rhythmic accents',guitar:'Clean ambient electric guitar textures with spacious delay and reverb',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Wordless vocal chops'}},
+ psytrance:{name:'Psytrance',desc:'Arpegios hipnóticos + energía',state:{genre1:'Psytrance',genre2:'Industrial Techno',mood:'Futurista y tecnológico',bpm:'145',key:'F# minor',energy:'10',groove:'Driving trance pulse with continuous rhythmic arpeggios',orchestra:'No orchestral instruments',orchestralStyle:'Driving rhythmic string ostinatos, staccato patterns and layered orchestral motifs',synth:'Modular synthesizer textures, evolving sequences and experimental electronic sound design',bass:'Aggressive industrial bass with gritty electronic textures',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Instrumental — no vocals'}},
+ reggae:{name:'Reggae Fusion',desc:'Ritmo orgánico + pop',state:{genre1:'Reggae Fusion',genre2:'Latin Pop',mood:'Optimista y luminoso',bpm:'92',key:'G major',energy:'6',groove:'Syncopated Latin rhythmic groove with organic percussion and danceable accents',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Organic Latin percussion, hand drums, shakers, congas and rhythmic accents',guitar:'Warm acoustic guitar strumming and fingerpicked acoustic textures',keys:'Warm electric Rhodes piano and soulful keyboard harmonies',voice:'Male lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',lyricsMode:'generate'}},
+ choir:{name:'Ethereal Symphonic Choir',desc:'Coro sin palabras + ambient',state:{genre1:'Cinematic Electronic',genre2:'New Age',mood:'Heroico y triunfal',bpm:'100',key:'D minor',energy:'6',groove:'Free-flowing atmospheric rhythm with subtle pulses and no rigid dance beat',orchestra:'Full symphony orchestra with sweeping strings, brass, woodwinds and grand choir',orchestralStyle:'Operatic orchestral arrangements with dramatic choral harmonic textures',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Deep distorted electronic bass with powerful sub bass',drums:'Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells',voice:'Wordless harmonic choir only',structure:'Slow atmospheric opening, evolving instrumental layers, gradual emotional crescendo and fading ambient outro'}},
+ industrialrock:{name:'Industrial Rock',desc:'Rock pesado + electrónica oscura',state:{genre1:'Hard Rock',genre2:'Industrial Techno',mood:'Oscuro y misterioso',bpm:'128',key:'C minor',energy:'10',groove:'Mechanical industrial rhythm with aggressive syncopated percussion',orchestra:'Low cellos, dramatic violas, aggressive staccato violins and dark string textures',synth:'Dark industrial synthesizers, distorted sequences and aggressive analog textures',bass:'Aggressive industrial bass with gritty electronic textures',drums:'Heavy industrial percussion, metallic impacts and aggressive electronic drums',guitar:'Heavy distorted electric guitar riffs, power chords and melodic lead guitar solos',voice:'Male lead vocals',vocalStyle:'Powerful rock vocal delivery with dynamic intensity',lyricsMode:'generate'}},
+ danceOrch:{name:'Dance Pop Orchestra',desc:'Pop bailable + cuerdas',state:{genre1:'Dance Pop',genre2:'Epic Symphonic Orchestra',mood:'Eufórico y energético',bpm:'124',key:'A minor',energy:'8',groove:'Four-on-the-floor electronic pulse with orchestral rhythmic accents',orchestra:'Sweeping violins, expressive violas and rich cellos',orchestralStyle:'Sweeping melodic strings, dramatic crescendos and cinematic counterpoint',synth:'Massive supersaw synthesizers, soaring electronic leads and expansive atmospheric pads',bass:'Powerful melodic bassline with controlled distortion and harmonic movement',drums:'Punchy electronic kick, crisp claps, risers and modern dance percussion',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Powerful soaring vocals with dramatic delivery',lyricsMode:'generate'}},
+ acousticpop:{name:'Acoustic Pop',desc:'Guitarra acústica + voz',state:{genre1:'Acoustic Pop',genre2:'Contemporary Pop',mood:'Romántico y melódico',bpm:'98',key:'G major',energy:'5',groove:'Contemporary pop rhythmic groove with tight drums and catchy syncopation',orchestra:'No orchestral instruments',synth:'Minimal electronic textures, subtle analog pads and restrained synthesizer accents',bass:'Driving live electric bass guitar with organic punch and articulation',drums:'Organic syncopated drums, expressive fills and dynamic live percussion',guitar:'Warm acoustic guitar strumming and fingerpicked acoustic textures',keys:'Expressive classical grand piano with elegant arpeggios',voice:'Female lead vocals',language:'Spanish lyrics, natural Latin American Spanish pronunciation',vocalStyle:'Intimate delicate vocals with restrained emotional expression',lyricsMode:'generate'}},
+ worldFusion:{name:'World Music Cinematic',desc:'Instrumentos étnicos + score',state:{genre1:'World Music Fusion',genre2:'Cinematic Orchestral Score',mood:'Heroico y triunfal',bpm:'110',key:'D minor',energy:'7',groove:'Syncopated Latin rhythmic groove with organic percussion and danceable accents',orchestra:'Full symphony orchestra with violins, violas, cellos, woodwinds and brass',orchestralStyle:'Massive orchestral crescendos, monumental brass and dramatic string arrangements',synth:'Evolving ambient soundscapes, granular synth textures and ethereal electronic atmospheres',bass:'Deep distorted electronic bass with powerful sub bass',drums:'Massive cinematic percussion, orchestral timpani, thunderous taiko drums and cymbal swells',voice:'Wordless harmonic choir only'}}
+};
+
+function populatePresets(){
+ const grid=$('presetGrid'); grid.innerHTML='';
+ $('presetCountText').textContent=`${Object.keys(presets).length} estilos · Clic para desplegar`;
+ Object.entries(presets).forEach(([id,preset])=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='preset';btn.dataset.preset=id;
+  const name=document.createElement('b');name.textContent=preset.name;
+  const desc=document.createElement('span');desc.textContent=preset.desc;
+  btn.append(name,desc);btn.addEventListener('click',()=>{clearActivePreset();btn.classList.add('active');applyState({...blankState,...preset.state});$('presetDetails').open=false;showToast(`Preset ${preset.name} cargado`)});
+  grid.appendChild(btn);
+ });
+}
+function readState(){const s={};fieldIds.forEach(id=>{const el=$(id);s[id]=el?String(el.value??'').trim():''});return s}
+function applyState(state){fieldIds.forEach(id=>{const el=$(id);if(el)el.value=state&&state[id]!==undefined?state[id]:''});updateConditionalFields();render()}
+function clearActivePreset(){document.querySelectorAll('.preset.active').forEach(b=>b.classList.remove('active'))}
+function isInstrumental(s=readState()){return s.voice==='Instrumental — no vocals'}
+function isChoir(s=readState()){return s.voice==='Wordless harmonic choir only'}
+function isChops(s=readState()){return s.voice==='Wordless vocal chops'}
+function isLeadChoir(s=readState()){return s.voice==='Lead vocals supported by wordless harmonic choir'}
+function isNarration(s=readState()){return s.voice==='Spoken word narration'}
+function updateConditionalFields(){
+ const s=readState(), noWords=isInstrumental(s)||isChoir(s)||isChops(s);
+ $('languageField').style.display=(!s.voice||noWords)?'none':'';
+ $('vocalStyleField').style.display=(!s.voice||noWords)?'none':'';
+ $('vocalTextureField').style.display=(!s.voice||isInstrumental(s)||isChops(s))?'none':'';
+ $('vocalNoteField').style.display=(!s.voice)?'none':((noWords||isLeadChoir(s)||isNarration(s))?'block':'none');
+ $('lyricsModeField').style.display=(!s.voice||noWords)?'none':'';
+ $('lyricsThemeField').style.display=(!noWords&&s.voice&&s.lyricsMode==='generate')?'block':'none';
+ $('lyricsTextField').style.display=(!noWords&&s.voice&&s.lyricsMode==='own')?'block':'none';
+ let note='';
+ if(isChoir(s))note='Solo coro armónico sin letra: vocalizaciones sostenidas “ahh / ohh”, armonías por secciones vocales y capas corales. Sin cantante solista ni palabras.';
+ else if(isLeadChoir(s))note='La voz principal interpreta la letra y el coro de apoyo realiza armonías sin palabras.';
+ else if(isChops(s))note='Solo vocal chops no verbales: muestras breves y melódicas usadas como textura rítmica. Sin palabras.';
+ else if(isInstrumental(s))note='Modo instrumental: se excluirán voces, coros, vocalizaciones y letras.';
+ else if(isNarration(s))note='Modo hablado: narración hablada en lugar de interpretación melódica cantada.';
+ $('vocalNote').textContent=note;
+}
+function getVoiceLine(s){
+ if(!s.voice)return '';
+ if(isInstrumental(s))return 'Instrumental composition only, no vocals, no lyrics, no choir, no vocal samples';
+ if(isChoir(s))return 'Wordless harmonic choir only, sustained ahh and ohh vowel harmonies, layered soprano, alto, tenor and bass choral textures, no lyrics, no intelligible words, no solo lead vocals';
+ if(isChops(s))return 'Wordless electronic vocal chops, short melodic non-verbal vocal textures, no lyrics and no intelligible words';
+ if(isLeadChoir(s))return `Lead vocals, ${s.language}, ${s.vocalStyle}, ${s.vocalTexture}, supported by a layered wordless symphonic choir singing sustained ahh and ohh harmonies, no words in the backing choir`;
+ if(isNarration(s))return `Spoken word narration, ${s.language}, clear expressive speech delivery, cinematic narration texture`;
+ return [s.voice,s.language,s.vocalStyle,s.vocalTexture].filter(Boolean).join(', ');
+}
+function buildStyle(s){
+ const genres=s.genre1&&s.genre2?`Fusion of ${s.genre1} and ${s.genre2}`:(s.genre1||s.genre2);
+ const parts=genres?[genres]:[];
+ if(s.blend&&s.genre1&&s.genre2)parts.push(s.blend);
+ if(s.bpm)parts.push(`${s.bpm} BPM`);
+ if(s.key&&s.key!=='No especificada')parts.push(`Key: ${s.key}`);
+ if(s.energy)parts.push(`Energy level ${s.energy}/10`);
+ if(s.mood)parts.push(`Mood: ${s.mood}`);
+ ['groove','orchestra','orchestralStyle','synth','bass','drums','guitar','keys'].forEach(id=>{if(s[id])parts.push(s[id])});
+ const vocal=getVoiceLine(s);if(vocal)parts.push(vocal);
+ ['structure','dynamics','transitions'].forEach(id=>{if(s[id])parts.push(s[id])});
+ if(s.duration)parts.push(`Approximate target duration: ${s.duration}`);
+ ['production','mix'].forEach(id=>{if(s[id])parts.push(s[id])});
+ if(s.theme)parts.push(`Original musical concept: ${s.theme}`);
+ if(s.custom)parts.push(`Additional creative direction: ${s.custom}`);
+ return parts.filter(Boolean).join('. ')+(parts.length?'.':'');
+}
+function buildLyrics(s){
+ if(!s.voice)return '';
+ if(isInstrumental(s))return '[Instrumental composition]\n\nNo vocals, no lyrics, no choir and no vocal samples. Develop the composition entirely through instruments.';
+ if(isChoir(s))return '[Wordless Harmonic Choir Only]\n\n[Sustained ahh and ohh vowel harmonies]\n[Layered soprano, alto, tenor and bass choir]\n[No lyrics, no intelligible words, no solo singer]\n\n[Instrumental orchestral and electronic sections]\n\n[Grand Symphonic Climax]';
+ if(isChops(s))return '[Wordless Vocal Chops Only]\n\n[Short melodic non-verbal vocal samples]\n[No lyrics, no intelligible words]\n\n[Instrumental sections]';
+ if(s.lyricsMode==='wordless')return '[Wordless Vocalizations]\n\nUse non-verbal melodic vocalizations only. No lyrics or intelligible words.';
+ if(s.lyricsMode==='own')return s.lyricsText||'';
+ if(s.lyricsMode==='generate'){
+  const topic=s.theme||s.lyricsTheme||'a memorable emotional story';
+  const language=s.language||'Spanish';
+  return `[LYRICS GENERATION BRIEF — ${language}]\n\nWrite original song lyrics based on this theme: ${topic}.\n\nCreate a coherent narrative with vivid imagery, natural phrasing, a memorable and singable chorus, emotional development and a strong final section. Avoid generic clichés, forced rhymes and unnecessary repetition.\n\nSuggested structure:\n[Verse 1]\n[Pre-Chorus]\n[Chorus]\n[Verse 2]\n[Chorus]\n[Bridge]\n[Final Chorus]\n[Outro]`;
+ }
+ return '';
+}
+function render(){
+ const s=readState(), active=document.querySelector('.tab.active')?.dataset.tab||'style';
+ const outputs={style:buildStyle(s),lyrics:buildLyrics(s),exclude:s.exclude||''};
+ const value=outputs[active];
+ $('output').textContent=value||'El resultado aparecerá aquí cuando selecciones variables o cargues un preset.';
+ $('output').classList.toggle('empty',!value);
+ $('summary').innerHTML='';
+ const summaryItems=[['Género',s.genre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
+ if(!summaryItems.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Sin variables configuradas todavía.';$('summary').appendChild(p)}
+ summaryItems.forEach(([k,v])=>{const d=document.createElement('div');d.className='summary-item';const b=document.createElement('b');b.textContent=v;d.append(document.createTextNode(k),b);$('summary').appendChild(d)});
+ window.currentOutputs=outputs;
+}
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
+async function copyText(text){if(!text){showToast('No hay contenido para copiar');return}try{await navigator.clipboard.writeText(text);showToast('Copiado al portapapeles')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('Copiado al portapapeles')}catch(err){showToast('No se pudo copiar automáticamente')}ta.remove()}}
+function download(filename,content,type='text/plain;charset=utf-8'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+fieldIds.forEach(id=>{const el=$(id);if(el){['input','change'].forEach(evt=>el.addEventListener(evt,()=>{clearActivePreset();if(id==='voice'||id==='lyricsMode')updateConditionalFields();render()}));}});
+$('clearBtn').addEventListener('click',()=>{applyState(blankState);clearActivePreset();$('presetDetails').open=false;showToast('Todos los campos fueron limpiados')});
+$('copyCurrent').addEventListener('click',()=>copyText(window.currentOutputs[document.querySelector('.tab.active').dataset.tab]));
+$('copyAll').addEventListener('click',()=>{const o=window.currentOutputs;copyText(`STYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}`)});
+$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Suno_Prompt_Configuration_Beta_1.0.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.0\n\nSTYLE OF MUSIC:\n${o.style}\n\nLYRICS:\n${o.lyrics}\n\nEXCLUDE STYLES:\n${o.exclude}\n`)});
+$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_Beta_1.0_Config.json',JSON.stringify(readState(),null,2),'application/json'));
+$('importJsonBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);clearActivePreset();showToast('Configuración importada')}catch(err){showToast('Archivo JSON no válido')}e.target.value=''});
+const storageKey='universalMusicStudio.savedConfigs.beta1';
+const getSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}};
+$('saveBtn').addEventListener('click',()=>{const name=prompt('Nombre para esta configuración:','Mi producción musical');if(!name||!name.trim())return;const saved=getSaved();saved.unshift({id:Date.now(),name:name.trim(),date:new Date().toISOString(),state:readState()});localStorage.setItem(storageKey,JSON.stringify(saved.slice(0,50)));showToast('Configuración guardada en este navegador')});
+function renderSaved(){const list=$('savedList');list.innerHTML='';const saved=getSaved();if(!saved.length){const p=document.createElement('p');p.className='hint';p.textContent='Todavía no tienes configuraciones guardadas.';list.appendChild(p);return}saved.forEach(item=>{const row=document.createElement('div');row.className='saved-item';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=item.name;const date=document.createElement('small');date.textContent=new Date(item.date).toLocaleString();info.append(title,date);const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='6px';const load=document.createElement('button');load.className='btn';load.textContent='Cargar';load.addEventListener('click',()=>{applyState(item.state);clearActivePreset();$('savedModal').classList.remove('show');showToast('Configuración cargada')});const del=document.createElement('button');del.className='btn danger';del.textContent='✕';del.title='Eliminar';del.addEventListener('click',()=>{const next=getSaved().filter(x=>x.id!==item.id);localStorage.setItem(storageKey,JSON.stringify(next));renderSaved();showToast('Configuración eliminada')});actions.append(load,del);row.append(info,actions);list.appendChild(row)})}
+$('savedBtn').addEventListener('click',()=>{$('savedModal').classList.add('show');renderSaved()});$('closeSaved').addEventListener('click',()=>$('savedModal').classList.remove('show'));$('savedModal').addEventListener('click',e=>{if(e.target===$('savedModal'))$('savedModal').classList.remove('show')});
+
+// Theme and editable color palette.
+const themeKey='universalMusicStudio.theme.beta1', paletteKey='universalMusicStudio.palette.beta1';
+const palettes={dark:{accent:'#62b6ff',bg:'#0b1220',panel:'#142238'},light:{accent:'#2677c8',bg:'#f1f4f9',panel:'#ffffff'}};
+let activeTheme=localStorage.getItem(themeKey)||'dark';
+function applyPalette(){
+ const p=(()=>{try{return JSON.parse(localStorage.getItem(paletteKey)||'null')}catch(e){return null}})()||palettes[activeTheme];
+ document.documentElement.style.setProperty('--accent',p.accent||palettes[activeTheme].accent);
+ document.documentElement.style.setProperty('--bg',p.bg||palettes[activeTheme].bg);
+ document.documentElement.style.setProperty('--panel',p.panel||palettes[activeTheme].panel);
+ $('accentPicker').value=p.accent||palettes[activeTheme].accent;
+ $('backgroundPicker').value=p.bg||palettes[activeTheme].bg;
+ $('panelPicker').value=p.panel||palettes[activeTheme].panel;
+}
+function applyTheme(){document.body.dataset.theme=activeTheme;$('themeToggle').textContent=activeTheme==='dark'?'☼ Modo claro':'☾ Modo oscuro';document.querySelector('meta[name="theme-color"]').content=activeTheme==='dark'?'#101827':'#f1f4f9';applyPalette()}
+$('themeToggle').addEventListener('click',()=>{activeTheme=activeTheme==='dark'?'light':'dark';localStorage.setItem(themeKey,activeTheme);localStorage.removeItem(paletteKey);applyTheme();showToast(activeTheme==='dark'?'Modo oscuro activado':'Modo claro activado')});
+function storeColors(){const p={accent:$('accentPicker').value,bg:$('backgroundPicker').value,panel:$('panelPicker').value};localStorage.setItem(paletteKey,JSON.stringify(p));applyPalette()}
+['accentPicker','backgroundPicker','panelPicker'].forEach(id=>$(id).addEventListener('input',storeColors));
+$('resetColors').addEventListener('click',()=>{localStorage.removeItem(paletteKey);applyPalette();showToast('Paleta predeterminada restaurada')});
+
+populatePresets();
+applyTheme();
+applyState(blankState);
+})();
+</script>
+</body>
+</html>
