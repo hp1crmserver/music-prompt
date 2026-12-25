@@ -1,22 +1,18 @@
 # Universal Music Studio — Suno Prompt Architect
 
-**Current documented version: Beta 1.1**
+**Current version: 2.0**
 
-A responsive, standalone HTML prompt builder for creating detailed, structured music-generation prompts for Suno, with a separate output package for Mozart AI. The interface is designed for desktop, tablet and mobile use.
+A responsive, standalone HTML prompt builder for designing detailed music-generation prompts for Suno. It supports multigenre composition, detailed arrangement controls, vocal characterization and short-form commercial music formats.
 
-## What's new in Beta 1.1
+## What's new in version 2.0
 
-- Added an integrated favicon and reorganized header layout.
-- Improved responsive behavior across screen sizes.
-- Expanded the genre and subgenre catalog with international styles and more detailed musical classifications.
-- Added extensive **Regional Mexican** coverage, including norteño, norteño sax, banda sinaloense, mariachi, ranchera, corridos, corridos tumbados, sierreño, campirano, huapango, grupero, duranguense and tecnobanda.
-- Added custom text fields for user-defined genres and subgenres.
-- Expanded instrumentation choices across the available instrument families, including strings, brass, woodwinds, synthesizers, bass, guitars, keyboards and percussion.
-- Added more instrument choices associated with Regional Mexican arrangements, such as accordion, bajo sexto, bajo quinto, requinto, tololoche, tuba, tambora, tarola and clarinets.
-- Expanded dynamic song-structure controls with additional sections, arrangement directions and custom structure text.
-- Added quick-pick buttons in the **Exclude** section to append unwanted styles and elements to the exclusion prompt.
-- Added a dedicated **Mozart AI** output package, with separate composition, lyric, layer and refinement prompts.
-- Added advanced vocal controls for **vocal register** and **vocal range/tessitura**, including user-defined note ranges.
+- Added a customizable target-duration field in **Approximate Target Duration**, with time entry in minutes and seconds.
+- Added dedicated creative modes for:
+  - **Jingles and sonic branding:** sung or instrumental jingles, brand names, slogans, musical hooks, calls to action and audio signatures.
+  - **Instrumental corporate themes:** professional brand identity music, institutional themes and corporate presentation music without vocals.
+  - **Commercials and advertising:** music beds for product and service campaigns, advertising spots, voice-over support and calls to action.
+  - **Reels and short-form video:** immediate hooks, compact arrangements, transitions aligned to edits and loop-friendly endings.
+- Integrated the new duration and production-format variables into the standard Suno prompt outputs: **Style**, **Lyrics** and **Exclude**.
 
 ## Main features
 
@@ -24,38 +20,43 @@ A responsive, standalone HTML prompt builder for creating detailed, structured m
 
 - Multi-genre prompt building and genre fusion.
 - Controls for tempo, key, energy, mood and groove.
-- Detailed instrumentation and arrangement options.
+- Expanded genre and subgenre catalog, including extensive **Regional Mexican** coverage: norteño, norteño sax, banda sinaloense, mariachi, ranchera, corridos, corridos tumbados, sierreño, campirano, huapango, grupero, duranguense and tecnobanda.
+- Custom text fields for user-defined genres and subgenres.
+- Detailed instrumentation across strings, brass, woodwinds, synthesizers, bass, guitars, keyboards and percussion.
+- Regional Mexican instruments, including accordion, bajo sexto, bajo quinto, requinto, tololoche, tuba, tambora, tarola and clarinets.
+- Dynamic song-structure controls, arrangement directions and custom structure text.
 - Vocal modes, including female, male, duet, instrumental and wordless harmonic choir.
+- Vocal register controls, including chest/modal, head, mixed, falsetto, belting, lyrical/classical, whistle and vocal fry.
+- Tessitura and voice-type options, plus a custom vocal range field for explicit note boundaries, for example `A3–E5`.
 - Original lyric direction and a dedicated field for user-provided lyrics.
-- Song structure, dynamics, transitions and production settings.
 - Separate **Style**, **Lyrics** and **Exclude** prompt outputs.
+- Quick-pick buttons in **Exclude** to add unwanted styles and elements.
 - Presets, light/dark themes and customizable colors.
 - Import/export of prompt configurations.
 
-### Vocal characterization
+### Duration and production formats
 
-- Vocal register choices, including chest/modal, head, mixed, falsetto, belting, lyrical/classical, whistle and vocal fry.
-- Ability to specify register transitions and vocal delivery.
-- Tessitura and voice-type options across lower, middle and higher voice categories, including bass, baritone, tenor, contralto, alto, mezzo-soprano, soprano and coloratura soprano.
-- Custom vocal range field for explicit note boundaries, for example `A3–E5`.
+- Custom target duration using minutes and seconds.
+- Quick duration choices for common short and long formats.
+- Dedicated prompt direction for jingles, corporate instrumental themes, commercials and reels.
+- Musical direction can be tailored to the intended use, brand identity, message, vocal presence and video-editing context.
 
-### Mozart AI deliverables
+## Prompt deliverables
 
-The dedicated **Mozart AI** tab prepares a copy-ready prompt package organized into:
+The application retains the standard three-part Suno output:
 
-- **Create:** the main composition brief, describing the musical direction and arrangement.
-- **Lyrics:** the lyric content in a separate output.
-- **Layers:** individual instructions for musical layers such as drums, bass, harmony, keyboards, melody, guitars, regional instruments, synthesizers and vocals.
-- **Refinement:** additional prompts to revise a section, strengthen the instrumental identity or refine the ending.
+- **Style:** genre, mood, tempo, instrumentation, arrangement, vocal delivery, production and target-duration guidance.
+- **Lyrics:** user-provided lyrics or lyric-generation direction, including jingle and advertising copy requirements where applicable.
+- **Exclude:** styles, instruments, vocal characteristics and other elements to avoid.
 
-The Mozart AI package is generated locally for copying into the corresponding workflow. The HTML tool does **not** connect to Mozart AI through an API or automatically submit prompts to that service.
+The application does not generate or submit music directly; it creates prompts for the user to copy into Suno.
 
 ## Run locally or host
 
-The application is a static HTML page.
+The application is a standalone static HTML page.
 
-1. Download the **Universal Music Studio — Beta 1.1** HTML file.
-2. To publish it on this repository, upload the file to the repository root and name it **`index.html`**.
+1. Download the **Universal Music Studio — Version 2.0** HTML file.
+2. To publish it on this repository, upload the application file to the repository root and name it **`index.html`**.
 3. Open `index.html` locally in a modern browser, or serve the folder with Apache, Nginx or another static web server.
 
 ## GitHub Pages
@@ -74,5 +75,6 @@ The published site will be available at:
 ## Project
 
 - Repository: [hp1crmserver/music-prompt](https://github.com/hp1crmserver/music-prompt)
-- Application release documented here: **Universal Music Studio — Beta 1.1**
+- Current application release: **Universal Music Studio — Version 2.0**
 - Expected deployment filename: **`index.html`**
+- Prompt target: **Suno**
