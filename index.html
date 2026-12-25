@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Universal Music Studio Beta 1.1: estudio multigénero ampliado para diseñar prompts musicales detallados para Suno.">
+<meta name="description" content="Universal Music Studio 2.0: estudio multigénero para diseñar canciones, jingles, música corporativa y piezas para comerciales y reels en Suno.">
 <meta name="application-name" content="Universal Music Studio">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2350b8ff%27/%3E%3Cstop offset=%271%27 stop-color=%27%238175ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2717%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M27 15v27.5a8 8 0 1 1-5-7.4V22l24-5v21.5a8 8 0 1 1-5-7.4V12z%27 fill=%27%23081321%27/%3E%3C/svg%3E">
-<title>Universal Music Studio | Suno Prompt Architect · Beta 1.1</title>
+<title>Universal Music Studio | Suno Prompt Architect · Version 2.0</title>
 <style>
 :root{
   --bg:#0b1220;--bg2:#111c2d;--panel:#142238;--panel2:#192b43;--panel3:#0e1929;
@@ -82,7 +82,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .output-panel{position:sticky;top:16px}
 .output-body{padding:17px}
 .output-intro{color:var(--muted);font-size:12px;margin:0 0 14px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:#0c1727;border:1px solid var(--line);border-radius:12px;margin-bottom:13px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:#0c1727;border:1px solid var(--line);border-radius:12px;margin-bottom:13px}
 .tab{border:0;border-radius:8px;padding:10px 8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
 .tab.active{background:linear-gradient(135deg,rgba(98,182,255,.2),rgba(140,124,255,.18));color:#f0f7ff;box-shadow:inset 0 0 0 1px rgba(145,193,255,.16)}
 .output-box{min-height:260px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0a1422;border:1px solid var(--line);border-radius:12px;padding:15px;color:#d7e5f7;font-size:12px;line-height:1.68;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -156,7 +156,7 @@ body[data-theme="light"] .footer-note{color:#68768a}
 @media(max-width:650px){.preset-grid{grid-template-columns:1fr 1fr}.top-actions{align-items:stretch}.appearance-settings{width:100%}.appearance-settings>summary{width:100%}.appearance-pop{left:0;right:auto}.version-pill{margin-left:5px}}
 
 
-/* Beta 1.1 — responsive header, expanded controls and touch-friendly layout */
+/* Version 2.0 — campaign formats, jingles, corporate instrumentals and custom duration */
 .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:19px;background:rgba(15,27,44,.72);backdrop-filter:blur(14px)}
 .brand{width:100%;align-items:center}.brand h1{font-size:clamp(17px,2vw,24px);line-height:1.22;overflow-wrap:anywhere}.brand p{font-size:10px;letter-spacing:.15em}
 .top-actions{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:11px;padding-top:13px;border-top:1px solid var(--line)}
@@ -190,7 +190,7 @@ select,textarea,input{max-width:100%}
   <header class="topbar">
     <div class="brand">
       <div class="logo">♫</div>
-      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">BETA 1.1</span></h1><p>Suno Prompt Architect</p></div>
+      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">VERSION 2.0</span></h1><p>Suno Prompt Architect</p></div>
     </div>
     <div class="top-actions">
       <div class="action-group" aria-label="Acciones y apariencia">
@@ -229,6 +229,25 @@ select,textarea,input{max-width:100%}
         <p class="clear-note">Comienza desde cero o abre un preset para cargar una configuración de referencia. Puedes modificar todas las variables después.</p>
 
         <details class="group" open>
+          <summary>00 · Tipo de entregable y objetivo <span class="group-meta">Canción / marca / campaña</span></summary>
+          <div class="group-content"><div class="fields">
+            <div class="field full"><label for="projectType">Tipo de proyecto musical</label><select id="projectType"></select><small class="hint">Selecciona un formato para activar instrucciones y variables específicas para jingles, temas corporativos, comerciales o reels.</small></div>
+            <div class="field project-specific" id="brandNameField"><label for="brandName">Marca / empresa / producto</label><input id="brandName" type="text" placeholder="Nombre de marca, empresa, producto o servicio..."></div>
+            <div class="field project-specific" id="brandTaglineField"><label for="brandTagline">Eslogan / frase de marca</label><input id="brandTagline" type="text" placeholder="Frase principal que debe recordarse..."></div>
+            <div class="field project-specific" id="brandPersonalityField"><label for="brandPersonality">Personalidad de marca</label><select id="brandPersonality"></select></div>
+            <div class="field project-specific" id="usageContextField"><label for="usageContext">Uso / aplicación principal</label><select id="usageContext"></select></div>
+            <div class="field project-specific" id="campaignToneField"><label for="campaignTone">Tono de comunicación</label><select id="campaignTone"></select></div>
+            <div class="field project-specific" id="hookField"><label for="hook">Hook / idea que debe captar la atención</label><textarea id="hook" rows="2" placeholder="Melodía, frase, sonido o idea que debe captar la atención desde el inicio..."></textarea></div>
+            <div class="field project-specific" id="callToActionField"><label for="callToAction">Llamado a la acción (CTA)</label><input id="callToAction" type="text" placeholder="Ej. Conócenos, compra ahora, solicita información..."></div>
+            <div class="field project-specific" id="voiceoverModeField"><label for="voiceoverMode">Tratamiento de voz para marca / campaña</label><select id="voiceoverMode"></select></div>
+            <div class="field project-specific" id="platformFormatField"><label for="platformFormat">Plataforma / formato de publicación</label><select id="platformFormat"></select></div>
+            <div class="field project-specific" id="musicPacingField"><label for="musicPacing">Ritmo de edición / progresión musical</label><select id="musicPacing"></select></div>
+            <div class="field project-specific" id="sonicLogoField"><label for="sonicLogo">Firma sonora / audio logo</label><select id="sonicLogo"></select></div>
+            <div class="field project-specific" id="endingStyleField"><label for="endingStyle">Tipo de cierre</label><select id="endingStyle"></select></div>
+          </div></div>
+        </details>
+
+        <details class="group" open>
           <summary>01 · Identidad y fusión <span class="group-meta">Géneros / concepto</span></summary>
           <div class="group-content"><div class="fields">
             <div class="field"><label for="genre1">Género principal</label><select id="genre1"></select></div>
@@ -259,7 +278,8 @@ select,textarea,input{max-width:100%}
             <div class="field"><label for="key">Tonalidad</label><select id="key"></select></div>
             <div class="field"><label for="energy">Nivel de energía (1–10)</label><input id="energy" type="number" min="1" max="10" step="1" placeholder="Ej. 8"><small class="hint">Opcional. Déjalo vacío para no definir intensidad.</small></div>
             <div class="field"><label for="groove">Groove / patrón rítmico</label><select id="groove"></select></div>
-            <div class="field full"><label for="duration">Duración objetivo aproximada</label><select id="duration"></select><small class="hint">La duración es una orientación descriptiva; Suno puede generar una extensión diferente.</small></div>
+            <div class="field full" id="durationField"><label for="duration">Duración objetivo aproximada</label><select id="duration"></select><small class="hint">Selecciona un rango habitual o elige “Duración personalizada” para definir el tiempo exacto de referencia.</small></div>
+            <div class="field full" id="durationCustomField"><label for="durationCustom">Duración personalizada (mm:ss)</label><input id="durationCustom" type="text" inputmode="numeric" placeholder="Ej. 0:30, 1:15, 2:30 o 90 segundos"><small class="hint">Admite mm:ss, segundos (90s) o minutos y segundos (1 min 30 s). Se incorporará como duración total objetivo.</small></div>
           </div></div>
         </details>
 
@@ -286,7 +306,7 @@ select,textarea,input{max-width:100%}
         <details class="group" open>
           <summary>04 · Voz e interpretación <span class="group-meta">Voces / coros / letras</span></summary>
           <div class="group-content"><div class="fields">
-            <div class="field full"><label for="voice">Modalidad vocal</label><select id="voice"></select></div>
+            <div class="field full" id="voiceModeField"><label for="voice">Modalidad vocal</label><select id="voice"></select></div>
             <div class="field" id="languageField"><label for="language">Idioma</label><select id="language"></select></div>
             <div class="field" id="vocalStyleField"><label for="vocalStyle">Estilo de interpretación</label><select id="vocalStyle"></select></div>
             <div class="field full" id="vocalTextureField"><label for="vocalTexture">Textura vocal</label><select id="vocalTexture"></select></div>
@@ -330,7 +350,7 @@ select,textarea,input{max-width:100%}
     </section>
 
     <aside class="panel output-panel">
-      <div class="panel-head"><div><h3>Entregables musicales</h3><small>Campos listos para Suno</small></div><span class="tag">PROMPT PACK</span></div>
+      <div class="panel-head"><div><h3>Entregables musicales</h3><small>Campos listos para Suno · STYLE / LYRICS / EXCLUDE</small></div><span class="tag">PROMPT PACK</span></div>
       <div class="output-body">
         <p class="output-intro">Selecciona una pestaña para revisar y copiar cada campo. Puedes editar la letra generada antes de copiarla.</p>
         <div class="tabs" role="tablist" aria-label="Campos de Suno">
@@ -352,7 +372,7 @@ select,textarea,input{max-width:100%}
       </div>
     </aside>
   </main>
-  <p class="footer-note">Universal Music Studio Beta 1.1 · Generador de prompts y entregables para Suno. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
+  <p class="footer-note">Universal Music Studio 2.0 · Generador de prompts y entregables para Suno. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
@@ -423,7 +443,7 @@ const optionSets = {
     ['Amplia y cinematográfica','Wide stereo image, powerful controlled low end, clear vocals and detailed orchestral separation'],['Potente y contundente','Punchy dynamic mix, tight bass, strong transients and impactful drums'],['Cálida y orgánica','Warm natural mix, organic instrument separation and smooth dynamic balance'],['Profunda e inmersiva','Deep immersive spatial image, atmospheric reverberation and expansive soundstage'],['Limpia y definida','Clean detailed mix, precise frequency balance, focused instruments and transparent sound']
   ]
  };
-// Expanded genre library and additional production variables — Beta 1.1.
+// Expanded genre library and production variables — retained from Beta 1.1.
 const expandedGenres = [
  ['Afro House','Afro House'],['Organic House','Organic House'],['Melodic House','Melodic House'],['Bass House','Bass House'],['Future Rave','Future Rave'],['Speed House','Speed House'],['Hardstyle','Hardstyle'],['Hardcore Techno','Hardcore Techno'],['UK Garage','UK Garage'],['2-Step Garage','2-Step Garage'],['Jersey Club','Jersey Club'],['Liquid Drum and Bass','Liquid Drum and Bass'],['Neurofunk','Neurofunk'],['Breakcore','Breakcore'],['Trip-Hop','Trip-Hop'],['IDM / Intelligent Electronica','IDM / Intelligent Electronica'],['Big Beat','Big Beat'],['Electroclash','Electroclash'],['Darkwave','Darkwave'],['EBM','Electronic Body Music'],['Vaporwave','Vaporwave'],['Dream Pop','Dream Pop'],['Bedroom Pop','Bedroom Pop'],['Art Pop','Art Pop'],['Hyperpop','Hyperpop'],['Baroque Pop','Baroque Pop'],['Power Pop','Power Pop'],['Indie Folk','Indie Folk'],['Folk Pop','Folk Pop'],['Country Pop','Country Pop'],['Country Rock','Country Rock'],['Americana','Americana'],['Bluegrass','Bluegrass'],['Alt-Country','Alternative Country'],['Blues Rock','Blues Rock'],['Southern Rock','Southern Rock'],['Psychedelic Rock','Psychedelic Rock'],['Post-Rock','Post-Rock'],['Shoegaze','Shoegaze'],['Grunge','Grunge'],['Punk Rock','Punk Rock'],['Pop Punk','Pop Punk'],['Emo Rock','Emo Rock'],['Post-Hardcore','Post-Hardcore'],['Alternative Metal','Alternative Metal'],['Progressive Metal','Progressive Metal'],['Symphonic Metal','Symphonic Metal'],['Power Metal','Power Metal'],['Gothic Metal','Gothic Metal'],['Folk Metal','Folk Metal'],['Metalcore','Metalcore'],['Nu Metal','Nu Metal'],['Latin Urban','Latin Urban'],['Reggaeton','Reggaeton'],['Dembow','Dembow'],['Latin Trap','Latin Trap'],['Bachata','Bachata'],['Salsa','Salsa'],['Merengue','Merengue'],['Cumbia','Cumbia'],['Cumbia Sonidera','Cumbia Sonidera'],['Vallenato','Vallenato'],['Bolero','Bolero'],['Mambo','Mambo'],['Cha-Cha-Chá','Cha-Cha-Chá'],['Son Cubano','Son Cubano'],['Rumba Flamenca','Rumba Flamenca'],['Flamenco Pop','Flamenco Pop'],['Tango','Tango'],['Bossa Nova','Bossa Nova'],['Samba','Samba'],['MPB','Música Popular Brasileira'],['Regional Mexicano','Regional Mexican Music'],['Norteño','Norteño'],['Norteño Sax','Norteño Sax'],['Norteño Banda','Norteño Banda'],['Banda Sinaloense','Banda Sinaloense'],['Banda Tradicional','Traditional Mexican Banda'],['Mariachi','Mariachi'],['Ranchera','Ranchera'],['Corrido','Corrido'],['Corrido Tumbado','Corrido Tumbado'],['Corrido Progresivo','Progressive Corrido'],['Corrido Bélico','Corrido Bélico'],['Corrido Romántico','Romantic Corrido'],['Sierreño','Sierreño'],['Campirano','Campirano'],['Sierreño Urbano','Urban Sierreño'],['Huapango Norteño','Norteño Huapango'],['Huapango Arribeño','Huapango Arribeño'],['Música Huasteca','Huasteca Regional Music'],['Grupero','Grupero'],['Balada Grupera','Grupero Ballad'],['Duranguense','Duranguense'],['Tecnobanda','Tecnobanda'],['Quebradita','Quebradita'],['Cumbia Norteña','Cumbia Norteña'],['Cumbia Grupera','Cumbia Grupera'],['Bolero Ranchero','Bolero Ranchero'],['Mariachi Pop','Mariachi Pop'],['Ranchera Pop','Ranchera Pop'],['Polka Norteña','Norteño Polka'],['Redova y Chotís','Redova and Chotis'],['Son Jarocho','Son Jarocho'],['Son Huasteco','Son Huasteco'],['Son Istmeño','Son Istmeño'],['Jazz','Jazz'],['Bebop','Bebop'],['Smooth Jazz','Smooth Jazz'],['Swing','Swing'],['Big Band','Big Band'],['Modal Jazz','Modal Jazz'],['Nu Jazz','Nu Jazz'],['Gospel','Gospel'],['Contemporary Christian','Contemporary Christian Music'],['Spiritual / Sacred','Sacred Music'],['Neo-Soul','Neo-Soul'],['Funk','Funk'],['Disco','Disco'],['Afrobeats','Afrobeats'],['Amapiano','Amapiano'],['Highlife','Highlife'],['Reggae','Reggae'],['Dancehall','Dancehall'],['Dub','Dub'],['Ska','Ska'],['Celtic Folk','Celtic Folk'],['Andean Folk','Andean Folk'],['World Fusion','World Music Fusion'],['New Classical','Contemporary Classical'],['Chamber Music','Chamber Music'],['Minimalism','Musical Minimalism'],['Opera','Opera'],['Neoclassical','Neoclassical Music']
 ];
@@ -505,8 +525,71 @@ optionSets.transitions.push(
  ['Cortes electrónicos glitch','Glitch cuts, beat mutes, stutter edits and reverse impacts'],
  ['Transiciones acústicas','Natural instrumental turnarounds, strummed pickups and melodic responses']
 );
+// Version 2.0 — tailored formats for brand, corporate and short-form commercial music.
+optionSets.duration.push(
+ ['6 segundos · bumper','6 seconds'],['10 segundos · microjingle','10 seconds'],['15 segundos · anuncio corto','15 seconds'],['20 segundos','20 seconds'],['30 segundos · reel / comercial','30 seconds'],['45 segundos','45 seconds'],['60 segundos · reel / anuncio','60 seconds'],['90 segundos','90 seconds'],['Duración personalizada','Custom duration']
+);
+optionSets.projectType = [
+ ['Canción / composición estándar','Standard song'],
+ ['Jingle / identidad sonora de marca','Jingle / brand audio logo'],
+ ['Tema corporativo instrumental','Corporate instrumental theme'],
+ ['Música para comercial / anuncio','Commercial / advertising music'],
+ ['Música para Reels / videos cortos','Reels / short-form social music']
+];
+optionSets.brandPersonality = [
+ ['Profesional y confiable','Professional, reliable and trustworthy'],['Premium y sofisticada','Premium, elegant and sophisticated'],['Innovadora y tecnológica','Innovative, modern and technology-driven'],['Cercana y humana','Approachable, warm and human'],['Energética y audaz','Energetic, bold and confident'],['Optimista y positiva','Optimistic, positive and uplifting'],['Institucional y sólida','Institutional, established and authoritative'],['Juvenil y dinámica','Youthful, fresh and dynamic'],['Natural y sostenible','Natural, authentic and sustainability-oriented']
+];
+optionSets.usageContext = [
+ ['Identidad sonora / presentación de marca','Brand identity and brand presentation'],['Video corporativo / institucional','Corporate or institutional video'],['Presentación ejecutiva / pitch','Executive presentation or pitch'],['Lanzamiento de producto / servicio','Product or service launch'],['Comercial de televisión / video','Television or online video commercial'],['Spot de radio / audio','Radio or audio advertising spot'],['Reel / TikTok / Shorts','Short-form social video'],['Video de producto / demostración','Product video or demonstration'],['Evento / apertura de escenario','Event opener or stage introduction'],['Capacitación / microlearning','Training, onboarding or microlearning'],['Podcast / intro / outro','Podcast intro or outro'],['Campaña social / comunitaria','Social or community campaign']
+];
+optionSets.campaignTone = [
+ ['Inspirador y aspiracional','Inspirational and aspirational'],['Emocional y cercano','Emotional and relatable'],['Potente y memorable','Powerful and memorable'],['Elegante y premium','Elegant and premium'],['Urgente y persuasivo','Urgent, persuasive and action-oriented'],['Divertido y desenfadado','Fun, playful and lighthearted'],['Serio e institucional','Serious and institutional'],['Épico y cinematográfico','Epic and cinematic'],['Minimalista y moderno','Minimal, modern and refined']
+];
+optionSets.voiceoverMode = [
+ ['Instrumental, sin voces','Instrumental only, no vocals'],['Locución hablada','Spoken voiceover narration'],['Jingle cantado / hook vocal','Sung jingle or vocal hook'],['Locución + hook cantado','Spoken voiceover plus sung hook'],['Coro armónico sin palabras','Wordless harmonic choir'],['Sin preferencia / decidir después','No preference, decide during production']
+];
+optionSets.platformFormat = [
+ ['Multiplataforma','Platform-agnostic master version'],['Instagram Reels','Instagram Reels short-form vertical video'],['TikTok','TikTok short-form vertical video'],['YouTube Shorts','YouTube Shorts vertical video'],['YouTube / video digital','YouTube or online video commercial'],['Televisión','Television commercial'],['Radio / audio digital','Radio or digital audio spot'],['Presentación / pantalla corporativa','Corporate presentation or display screens'],['Evento / escenario','Live event or stage playback']
+];
+optionSets.musicPacing = [
+ ['Hook inmediato en los primeros 1–2 s','Immediate attention-grabbing hook in the first 1–2 seconds'],['Entrada progresiva y elegante','Gradual, elegant opening and development'],['Cortes rítmicos sincronizados con edición','Rhythmic accents and transitions synchronized to picture edits'],['Crecimiento hacia un clímax','Progressive build toward a clear climax'],['Energía constante bajo locución','Consistent unobtrusive energy under voiceover'],['Pausas para destacar mensaje / producto','Intentional gaps to emphasize message or product'],['Diseño en loop continuo','Seamless loop-friendly musical design'],['Golpes y acentos para montaje rápido','Punchy accents for fast-paced editing']
+];
+optionSets.sonicLogo = [
+ ['Audio logo breve al final','Short branded audio logo at the end'],['Motivo melódico de 3–5 notas','Distinctive 3–5 note melodic brand mnemonic'],['Sting de marca con impacto','Memorable branded sonic sting with impact'],['Motivo de marca integrado durante la pieza','Recurring brand motif woven through the music'],['Sin firma sonora','No separate sonic logo']
+];
+optionSets.endingStyle = [
+ ['Cierre limpio y resuelto','Clean resolved ending'],['Impacto final / sting','Final impact or sonic sting'],['Cierre abrupto sincronizado con imagen','Abrupt stop synchronized to the final visual'],['Cola reverberante elegante','Elegant reverberant tail'],['Fade out progresivo','Gradual fade out'],['Loop perfecto sin corte audible','Seamless loop with no audible edit'],['Acorde final sostenido','Sustained final chord']
+];
+// Extend the structure library with short-form and branded arrangements.
+optionSets.structure.push(
+ ['Jingle 5–10 segundos','5–10 second micro-jingle: immediate melodic hook, brand mnemonic and concise branded finish'],
+ ['Jingle 15 segundos','15-second jingle: hook, brand name or slogan, brief melodic development and sonic logo'],
+ ['Jingle 30 segundos','30-second jingle: short intro, memorable refrain, brand message and final audio signature'],
+ ['Comercial 15 segundos','15-second advertising cue: immediate hook, quick brand/product reveal, CTA space and decisive ending'],
+ ['Comercial 30 segundos','30-second advertising cue: hook, development, product reveal, emotional lift and CTA ending'],
+ ['Reel 15–30 segundos','15–30 second short-form cue: immediate hook, rhythmic edit points, compact build and loopable ending'],
+ ['Reel 30–60 segundos','30–60 second short-form cue: hook, evolving sections, edit accents, climax and resolved or loopable finish'],
+ ['Tema corporativo instrumental','Corporate instrumental theme: confident motif, measured development, uplifting central lift and professional ending']
+);
+optionSets.introArrangement.push(
+ ['Hook de marca inmediato','Immediate branded melodic or rhythmic hook within the first 1–2 seconds'],
+ ['Apertura con audio logo','Short sonic logo or brand mnemonic as the opening signature'],
+ ['Entrada limpia para locución','Minimal instrumental opening that leaves clear space for voiceover']
+);
+optionSets.chorusArrangement.push(
+ ['Hook de jingle','Short, instantly memorable sung or instrumental brand hook with simple melodic repetition'],
+ ['Motivo corporativo','Memorable, confident corporate theme motif with restrained uplifting arrangement'],
+ ['Clímax para comercial','Concise advertising climax with a clear product or brand accent']
+);
+optionSets.finaleArrangement.push(
+ ['Firma sonora de marca','Branded sonic logo or short musical signature as the final sound'],
+ ['Cierre en loop para reel','Loop-compatible ending that connects smoothly to the opening beat'],
+ ['Cierre con espacio para CTA','Musical resolution with a short clean gap for spoken call to action']
+);
+
 const selectIds = Object.keys(optionSets);
 const fieldIds = [
+ 'projectType','brandName','brandTagline','brandPersonality','usageContext','campaignTone','hook','callToAction','voiceoverMode','platformFormat','musicPacing','sonicLogo','endingStyle','durationCustom',
  'genre1','genre2','subgenre1','subgenre2','customGenre','customSubgenre','blend','mood','theme','custom','bpm','key','energy','groove','duration',
  'orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument','voice','language','vocalStyle',
  'vocalTexture','voiceRegister','voiceTessitura','voiceRangeCustom','lyricsMode','lyricsTheme','lyricsText','structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','customStructure','dynamics','transitions','production','mix','exclude'
@@ -566,32 +649,42 @@ function populatePresets(){
 function readState(){const s={};fieldIds.forEach(id=>{const el=$(id);s[id]=el?String(el.value??'').trim():''});return s}
 function applyState(state){fieldIds.forEach(id=>{const el=$(id);if(el)el.value=state&&state[id]!==undefined?state[id]:''});updateConditionalFields();render()}
 function clearActivePreset(){document.querySelectorAll('.preset.active').forEach(b=>b.classList.remove('active'))}
-function isInstrumental(s=readState()){return s.voice==='Instrumental — no vocals'}
+function isInstrumental(s=readState()){return s.projectType==='Corporate instrumental theme'||s.voiceoverMode==='Instrumental only, no vocals'||s.voice==='Instrumental — no vocals'}
 function isChoir(s=readState()){return s.voice==='Wordless harmonic choir only'}
 function isChops(s=readState()){return s.voice==='Wordless vocal chops'}
 function isLeadChoir(s=readState()){return s.voice==='Lead vocals supported by wordless harmonic choir'}
-function isNarration(s=readState()){return s.voice==='Spoken word narration'}
+function isNarration(s=readState()){return s.voice==='Spoken word narration'||s.voiceoverMode==='Spoken voiceover narration'}
 function updateConditionalFields(){
  const s=readState(), noWords=isInstrumental(s)||isChoir(s)||isChops(s);
- $('languageField').style.display=(!s.voice||noWords)?'none':'';
- $('vocalStyleField').style.display=(!s.voice||noWords)?'none':'';
- $('vocalTextureField').style.display=(!s.voice||isInstrumental(s)||isChops(s))?'none':'';
- const rangeVisible=!!s.voice&&!isInstrumental(s)&&!isChops(s)&&!isChoir(s)&&!isNarration(s);
+ const hasProject=!!s.projectType&&s.projectType!=='Standard song';
+ const corporate=s.projectType==='Corporate instrumental theme';
+ const projectVoice=hasProject&&['Spoken voiceover narration','Sung jingle or vocal hook','Spoken voiceover plus sung hook'].includes(s.voiceoverMode);
+ const customDuration=s.duration==='Custom duration';
+ ['brandNameField','brandTaglineField','brandPersonalityField','usageContextField','campaignToneField','hookField','callToActionField','platformFormatField','musicPacingField','sonicLogoField','endingStyleField'].forEach(id=>{if($(id))$(id).style.display=hasProject?'':'none'});
+ $('voiceoverModeField').style.display=(hasProject&&!corporate)?'':'none';
+ $('durationCustomField').style.display=customDuration?'':'none';
+ $('voiceModeField').style.display=(corporate||(hasProject&&s.voiceoverMode==='Instrumental only, no vocals'))?'none':'';
+ $('languageField').style.display=((!s.voice&&!projectVoice)||noWords||corporate)?'none':'';
+ $('vocalStyleField').style.display=(!s.voice||noWords||corporate)?'none':'';
+ $('vocalTextureField').style.display=(!s.voice||isInstrumental(s)||isChops(s)||corporate)?'none':'';
+ const rangeVisible=!!s.voice&&!isInstrumental(s)&&!isChops(s)&&!isChoir(s)&&!isNarration(s)&&!corporate;
  $('voiceRegisterField').style.display=rangeVisible?'':'none';
  $('voiceTessituraField').style.display=rangeVisible?'':'none';
  $('voiceRangeCustomField').style.display=rangeVisible?'':'none';
  $('vocalNoteField').style.display=(!s.voice)?'none':((noWords||isLeadChoir(s)||isNarration(s))?'block':'none');
- $('lyricsModeField').style.display=(!s.voice||noWords)?'none':'';
- $('lyricsThemeField').style.display=(!noWords&&s.voice&&s.lyricsMode==='generate')?'block':'none';
- $('lyricsTextField').style.display=(!noWords&&s.voice&&s.lyricsMode==='own')?'block':'none';
+ const lyricsEnabled=(!!s.voice||(hasProject&&!corporate))&&!noWords;
+ $('lyricsModeField').style.display=lyricsEnabled?'':'none';
+ $('lyricsThemeField').style.display=(lyricsEnabled&&s.lyricsMode==='generate')?'block':'none';
+ $('lyricsTextField').style.display=(lyricsEnabled&&s.lyricsMode==='own')?'block':'none';
  let note='';
- if(isChoir(s))note='Solo coro armónico sin letra: vocalizaciones sostenidas “ahh / ohh”, armonías por secciones vocales y capas corales. Sin cantante solista ni palabras.';
+ if(corporate)note='Tema corporativo instrumental: prioriza identidad musical profesional, memorable y discreta. Sin voz principal, letra, coros ni muestras vocales.';
+ else if(isChoir(s))note='Solo coro armónico sin letra: vocalizaciones sostenidas “ahh / ohh”, armonías por secciones vocales y capas corales. Sin cantante solista ni palabras.';
  else if(isLeadChoir(s))note='La voz principal interpreta la letra y el coro de apoyo realiza armonías sin palabras.';
  else if(isChops(s))note='Solo vocal chops no verbales: muestras breves y melódicas usadas como textura rítmica. Sin palabras.';
  else if(isInstrumental(s))note='Modo instrumental: se excluirán voces, coros, vocalizaciones y letras.';
  else if(isNarration(s))note='Modo hablado: narración hablada en lugar de interpretación melódica cantada.';
  else if(s.voiceRegister||s.voiceTessitura||s.voiceRangeCustom)note='Registro y tesitura se incorporan como orientación interpretativa para guiar la altura, comodidad y color de la voz. Los rangos indicados son aproximados y pueden variar según cada cantante.';
- $('vocalNote').textContent=note;
+ if($('vocalNote'))$('vocalNote').textContent=note;
 }
 function getVoiceLine(s){
  if(!s.voice)return '';
@@ -609,6 +702,55 @@ function getVoiceLine(s){
  if(rangeDetails.length)base+=`, ${rangeDetails.join(', ')}; keep the melody comfortable and idiomatic for the specified voice type`;
  return base;
 }
+function describeDuration(raw){
+ const value=String(raw||'').trim();
+ if(!value)return '';
+ let m=value.match(/^(\d{1,3}):([0-5]?\d)$/);
+ if(m){const mins=Number(m[1]),secs=Number(m[2]),total=mins*60+secs;return `${mins} minute${mins===1?'':'s'} ${secs} seconds (${total} seconds)`;}
+ m=value.match(/^(\d+(?:\.\d+)?)\s*(s|sec|secs|seconds|seg|segs|segundo|segundos)$/i);
+ if(m)return `${m[1]} seconds`;
+ m=value.match(/^(\d+(?:\.\d+)?)\s*(m|min|mins|minute|minutes|minuto|minutos)$/i);
+ if(m)return `${m[1]} minutes`;
+ m=value.match(/^(\d+)\s*(m|min|minuto|minutos)\s*(\d+)\s*(s|sec|seg|segundos)$/i);
+ if(m)return `${m[1]} minutes ${m[3]} seconds (${Number(m[1])*60+Number(m[3])} seconds)`;
+ if(/^\d+(?:\.\d+)?$/.test(value))return `${value} seconds`;
+ return value;
+}
+function buildProjectDirection(s){
+ const type=s.projectType;
+ if(!type||type==='Standard song')return '';
+ const info=[];
+ const add=(label,value)=>{if(value)info.push(`${label}: ${value}`)};
+ add('Brand / company / product',s.brandName);
+ add('Brand tagline',s.brandTagline);
+ add('Brand personality',s.brandPersonality);
+ add('Primary usage',s.usageContext);
+ add('Communication tone',s.campaignTone);
+ add('Voiceover treatment',s.voiceoverMode);
+ add('Attention hook',s.hook);
+ add('Call to action',s.callToAction);
+ add('Platform / delivery format',s.platformFormat);
+ add('Editing rhythm / musical pacing',s.musicPacing);
+ add('Sonic logo',s.sonicLogo);
+ add('Ending style',s.endingStyle);
+ if(type==='Jingle / brand audio logo'){
+  const details=info.length?` ${info.join('. ')}.`:'';
+  return `[JINGLE / BRAND AUDIO IDENTITY] Create a highly memorable, concise brand jingle. Establish the main melodic or rhythmic hook immediately, make the brand name and tagline easy to understand and remember, use simple repeatable melodic phrasing, and finish with a distinctive audio signature. Keep the arrangement focused and avoid unnecessary sections. ${s.voiceoverMode==='Instrumental only, no vocals'?'Instrumental brand mnemonic only, no vocals or lyrics.':s.voiceoverMode==='Spoken voiceover narration'?'Use clear spoken brand identification rather than sung lyrics.':'Include a short, catchy sung hook unless a different vocal treatment is specified.'}${details}`;
+ }
+ if(type==='Corporate instrumental theme'){
+  const details=info.length?` ${info.join('. ')}.`:'';
+  return `[CORPORATE INSTRUMENTAL THEME] Create a polished, fully instrumental corporate music theme for professional brand communication. Use a confident, trustworthy and memorable melodic identity, refined instrumentation, balanced energy, clear harmonic development and a positive but not distracting emotional lift. No lead vocals, lyrics, choir, voice samples or spoken narration. Leave sonic space for voiceover or on-screen messaging when appropriate.${details}`;
+ }
+ if(type==='Commercial / advertising music'){
+  const details=info.length?` ${info.join('. ')}.`:'';
+  return `[COMMERCIAL / ADVERTISING MUSIC] Compose a concise, high-impact advertising music bed that supports a clear brand or product message. Capture attention quickly, create memorable edit points, leave space for voiceover when required, build toward the key product or benefit reveal, and support the call to action without overpowering it.${details}`;
+ }
+ if(type==='Reels / short-form social music'){
+  const details=info.length?` ${info.join('. ')}.`:'';
+  return `[REELS / SHORT-FORM SOCIAL MUSIC] Create an instantly engaging short-form music cue for vertical social video. Deliver a recognizable hook in the first 1–2 seconds, create clear rhythmic accents for fast visual cuts, maintain energy and clarity on mobile speakers, and finish with a seamless loop or intentional branded ending. Avoid long intros and slow developments.${details}`;
+ }
+ return '';
+}
 function buildStyle(s){
  const primary=s.customGenre||s.genre1, secondary=s.genre2;
  const genreParts=[primary,secondary].filter(Boolean);
@@ -623,22 +765,38 @@ function buildStyle(s){
  if(s.energy)parts.push(`Energy level ${s.energy}/10`);
  if(s.mood)parts.push(`Mood: ${s.mood}`);
  ['groove','orchestra','orchestralStyle','synth','bass','drums','guitar','keys','strings','brassWoodwinds','regionalMexican','acousticWorld','percussionDetail','electronicDetail','soloInstrument'].forEach(id=>{if(s[id])parts.push(s[id])});
+ const projectDirection=buildProjectDirection(s);if(projectDirection)parts.push(projectDirection);
  const vocal=getVoiceLine(s);if(vocal)parts.push(vocal);
- ['structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','dynamics','transitions'].forEach(id=>{if(s[id])parts.push(s[id])});
+ ['structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','dynamics','transitions'].forEach(id=>{if(s[id])parts.push(id==='structure'?`Song structure: ${s[id]}`:s[id])});
  if(s.customStructure)parts.push(`Custom arrangement instructions: ${s.customStructure}`);
- if(s.duration)parts.push(`Approximate target duration: ${s.duration}`);
+ if(s.duration==='Custom duration'&&s.durationCustom)parts.push(`Custom target duration: approximately ${describeDuration(s.durationCustom)}. Respect this total runtime and compress or expand the arrangement accordingly`);
+ else if(s.duration&&s.duration!=='Custom duration')parts.push(`Approximate target duration: ${s.duration}`);
  ['production','mix'].forEach(id=>{if(s[id])parts.push(s[id])});
  if(s.theme)parts.push(`Original musical concept: ${s.theme}`);
  if(s.custom)parts.push(`Additional creative direction: ${s.custom}`);
  return parts.filter(Boolean).join('. ')+(parts.length?'.':'');
 }
 function buildLyrics(s){
+ if(s.projectType==='Corporate instrumental theme')return '[Corporate instrumental composition]\n\nNo vocals, no lyrics, no choir, no vocal samples and no spoken narration. Develop the corporate identity entirely through instruments. Keep the arrangement polished and leave space for voiceover or on-screen messaging if needed.';
+ if(isInstrumental(s))return '[Instrumental composition]\n\nNo lyrics, no lead vocals, no choir and no vocal samples. Develop the music entirely through instruments. Leave space for voiceover or on-screen messaging when relevant.';
+ if(s.lyricsMode==='own'&&s.lyricsText)return s.lyricsText;
+ const brand=s.brandName||'the brand';
+ const slogan=s.brandTagline||s.hook||s.callToAction||'the main brand message';
+ if(s.projectType==='Jingle / brand audio logo'){
+  if(s.voiceoverMode==='Spoken voiceover narration')return `[JINGLE / SPOKEN BRAND SCRIPT]\n\nCreate a very concise spoken brand identification for ${brand}. Include this message or tagline: ${slogan}. Keep articulation clear, friendly and memorable. Add the call to action only if it fits the duration: ${s.callToAction||'none specified'}. Leave a short musical audio-logo sting after the spoken phrase.`;
+  if(s.voiceoverMode==='Instrumental only, no vocals')return '[INSTRUMENTAL BRAND JINGLE]\n\nNo lyrics or spoken voice. Create a short, unmistakable instrumental brand mnemonic with a simple melodic hook and a clean sonic-logo ending.';
+  return `[JINGLE LYRIC BRIEF]\n\nWrite an original, highly memorable short jingle in ${s.language||'Spanish'}. Brand: ${brand}. Main tagline or message: ${slogan}. Call to action: ${s.callToAction||'none specified'}. Use very concise lines, simple natural language, a catchy repeatable hook, clear brand-name pronunciation and a satisfying sonic-logo ending. Avoid long verses, complex storytelling and forced rhymes. Fit the lyrics to approximately ${s.duration==='Custom duration'?(describeDuration(s.durationCustom)||'the selected custom duration'):s.duration||'a short advertising format'}.`;
+ }
+ if(s.projectType==='Commercial / advertising music'||s.projectType==='Reels / short-form social music'){
+  if(s.voiceoverMode==='Spoken voiceover narration'||s.voiceoverMode==='Spoken voiceover plus sung hook')return `[ADVERTISING VOICEOVER / AUDIO SCRIPT]\n\nCreate a concise voiceover script in ${s.language||'Spanish'} for ${brand}. Key message: ${s.brandTagline||s.hook||'communicate the main product or service benefit'}. Call to action: ${s.callToAction||'not specified'}. Use short, clear phrases that fit the selected duration. Music must leave enough space for speech. ${s.voiceoverMode==='Spoken voiceover plus sung hook'?'Add a brief sung brand hook after the spoken message.':''}`;
+  if(s.voiceoverMode==='Sung jingle or vocal hook')return `[SHORT-FORM SUNG HOOK BRIEF]\n\nWrite a very short, memorable vocal hook in ${s.language||'Spanish'} for ${brand}. Main message: ${s.brandTagline||s.hook||'brand or product benefit'}. Call to action: ${s.callToAction||'not specified'}. Make it immediately understandable, repeatable and synchronized to quick visual edits. Do not write long verses.`;
+  if(s.voiceoverMode==='Instrumental only, no vocals')return '[Instrumental advertising music]\n\nNo lyrics, no vocals and no voiceover. The instrumental must communicate the selected brand tone and leave a clear space for on-screen text and visual product messaging.';
+  if(s.voiceoverMode==='No preference, decide during production')return `[VOICE / LYRICS DIRECTION]\n\nKeep the main musical hook memorable and leave a clean space where a spoken voiceover or short sung phrase can be added later. Brand: ${brand}. Key message: ${s.brandTagline||s.hook||'not specified'}. Call to action: ${s.callToAction||'not specified'}.`;
+ }
  if(!s.voice)return '';
- if(isInstrumental(s))return '[Instrumental composition]\n\nNo vocals, no lyrics, no choir and no vocal samples. Develop the composition entirely through instruments.';
  if(isChoir(s))return '[Wordless Harmonic Choir Only]\n\n[Sustained ahh and ohh vowel harmonies]\n[Layered soprano, alto, tenor and bass choir]\n[No lyrics, no intelligible words, no solo singer]\n\n[Instrumental orchestral and electronic sections]\n\n[Grand Symphonic Climax]';
  if(isChops(s))return '[Wordless Vocal Chops Only]\n\n[Short melodic non-verbal vocal samples]\n[No lyrics, no intelligible words]\n\n[Instrumental sections]';
  if(s.lyricsMode==='wordless')return '[Wordless Vocalizations]\n\nUse non-verbal melodic vocalizations only. No lyrics or intelligible words.';
- if(s.lyricsMode==='own')return s.lyricsText||'';
  if(s.lyricsMode==='generate'){
   const topic=s.theme||s.lyricsTheme||'a memorable emotional story';
   const language=s.language||'Spanish';
@@ -653,7 +811,8 @@ function render(){
  $('output').textContent=value||'El resultado aparecerá aquí cuando selecciones variables o cargues un preset.';
  $('output').classList.toggle('empty',!value);
  $('summary').innerHTML='';
- const summaryItems=[['Género',s.customGenre||s.genre1],['Subgénero',s.customSubgenre||s.subgenre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice],['Registro',s.voiceRegister],['Tesitura',s.voiceTessitura||s.voiceRangeCustom],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
+ const durationLabel=s.duration==='Custom duration'?(describeDuration(s.durationCustom)||'Personalizada (sin definir)'):s.duration;
+ const summaryItems=[['Entregable',s.projectType],['Marca / proyecto',s.brandName],['Duración',durationLabel],['Género',s.customGenre||s.genre1],['Subgénero',s.customSubgenre||s.subgenre1],['Segundo género',s.genre2],['Tempo',s.bpm?`${s.bpm} BPM`:'' ],['Energía',s.energy?`${s.energy}/10`:'' ],['Voz',s.voice||s.voiceoverMode],['Registro',s.voiceRegister],['Tesitura',s.voiceTessitura||s.voiceRangeCustom],['Idioma',(!isInstrumental(s)&&!isChoir(s)&&!isChops(s))?s.language:'']].filter(x=>x[1]);
  if(!summaryItems.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Sin variables configuradas todavía.';$('summary').appendChild(p)}
  summaryItems.forEach(([k,v])=>{const d=document.createElement('div');d.className='summary-item';const b=document.createElement('b');b.textContent=v;d.append(document.createTextNode(k),b);$('summary').appendChild(d)});
  window.currentOutputs=outputs;
@@ -663,7 +822,7 @@ async function copyText(text){if(!text){showToast('No hay contenido para copiar'
 function download(filename,content,type='text/plain;charset=utf-8'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
 function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});render()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-fieldIds.forEach(id=>{const el=$(id);if(el){['input','change'].forEach(evt=>el.addEventListener(evt,()=>{clearActivePreset();if(id==='voice'||id==='lyricsMode')updateConditionalFields();render()}));}});
+fieldIds.forEach(id=>{const el=$(id);if(el){['input','change'].forEach(evt=>el.addEventListener(evt,()=>{clearActivePreset();if(['voice','lyricsMode','projectType','duration','voiceoverMode'].includes(id))updateConditionalFields();render()}));}});
 $('clearBtn').addEventListener('click',()=>{applyState(blankState);clearActivePreset();$('presetDetails').open=false;showToast('Todos los campos fueron limpiados')});
 $('copyCurrent').addEventListener('click',()=>copyText(window.currentOutputs[document.querySelector('.tab.active').dataset.tab]));
 $('copyAll').addEventListener('click',()=>{const o=window.currentOutputs;copyText(`STYLE OF MUSIC:
@@ -674,7 +833,7 @@ ${o.lyrics}
 
 EXCLUDE STYLES:
 ${o.exclude}`)});
-$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Universal_Music_Studio_Beta_1.1_Deliverables.txt',`UNIVERSAL MUSIC STUDIO — BETA 1.1
+$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Universal_Music_Studio_V2.0_Deliverables.txt',`UNIVERSAL MUSIC STUDIO — VERSION 2.0
 
 STYLE OF MUSIC:
 ${o.style}
@@ -685,10 +844,10 @@ ${o.lyrics}
 EXCLUDE STYLES:
 ${o.exclude}
 `)});
-$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_Beta_1.1_Config.json',JSON.stringify(readState(),null,2),'application/json'));
+$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_V2.0_Config.json',JSON.stringify(readState(),null,2),'application/json'));
 $('importJsonBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);clearActivePreset();showToast('Configuración importada')}catch(err){showToast('Archivo JSON no válido')}e.target.value=''});
-const storageKey='universalMusicStudio.savedConfigs.beta1';
+const storageKey='universalMusicStudio.savedConfigs.beta1'; // Keep prior key to preserve locally saved Beta 1.x configurations.
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}};
 $('saveBtn').addEventListener('click',()=>{const name=prompt('Nombre para esta configuración:','Mi producción musical');if(!name||!name.trim())return;const saved=getSaved();saved.unshift({id:Date.now(),name:name.trim(),date:new Date().toISOString(),state:readState()});localStorage.setItem(storageKey,JSON.stringify(saved.slice(0,50)));showToast('Configuración guardada en este navegador')});
 function renderSaved(){const list=$('savedList');list.innerHTML='';const saved=getSaved();if(!saved.length){const p=document.createElement('p');p.className='hint';p.textContent='Todavía no tienes configuraciones guardadas.';list.appendChild(p);return}saved.forEach(item=>{const row=document.createElement('div');row.className='saved-item';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=item.name;const date=document.createElement('small');date.textContent=new Date(item.date).toLocaleString();info.append(title,date);const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='6px';const load=document.createElement('button');load.className='btn';load.textContent='Cargar';load.addEventListener('click',()=>{applyState(item.state);clearActivePreset();$('savedModal').classList.remove('show');showToast('Configuración cargada')});const del=document.createElement('button');del.className='btn danger';del.textContent='✕';del.title='Eliminar';del.addEventListener('click',()=>{const next=getSaved().filter(x=>x.id!==item.id);localStorage.setItem(storageKey,JSON.stringify(next));renderSaved();showToast('Configuración eliminada')});actions.append(load,del);row.append(info,actions);list.appendChild(row)})}
