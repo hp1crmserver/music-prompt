@@ -1,8 +1,17 @@
 # Universal Music Studio — Suno Prompt Architect
 
-**Current version: 2.0**
+**Current version: 2.1**
 
 A responsive, standalone HTML prompt builder for designing detailed music-generation prompts for Suno. It supports multigenre composition, detailed arrangement controls, vocal characterization and short-form commercial music formats.
+
+## What's new in version 2.1
+
+- Improved popup and floating-menu layering so interface panels, including the color-customization menu, appear above surrounding cards instead of being obscured.
+- Adjusted stacking contexts and popup positioning for more reliable behavior across desktop and smaller screens.
+- Expanded the musical catalog to **309 genres and 598 subgenres**.
+- Added broader coverage across electronic music, rock and metal, Asian pop, hip-hop, R&B, Latin music, Brazilian and Caribbean styles, African and Asian traditions, folk music, classical music and soundtracks.
+- Expanded regional and stylistic variants, while retaining the dedicated Regional Mexican selections.
+- Improved the dependent subgenre selector data so shared genre options are not unnecessarily repeated between the primary and secondary genre selectors.
 
 ## What's new in version 2.0
 
@@ -12,7 +21,7 @@ A responsive, standalone HTML prompt builder for designing detailed music-genera
   - **Instrumental corporate themes:** professional brand identity music, institutional themes and corporate presentation music without vocals.
   - **Commercials and advertising:** music beds for product and service campaigns, advertising spots, voice-over support and calls to action.
   - **Reels and short-form video:** immediate hooks, compact arrangements, transitions aligned to edits and loop-friendly endings.
-- Integrated the new duration and production-format variables into the standard Suno prompt outputs: **Style**, **Lyrics** and **Exclude**.
+- Integrated duration and production-format variables into the standard Suno prompt outputs: **Style**, **Lyrics** and **Exclude**.
 
 ## Main features
 
@@ -20,7 +29,8 @@ A responsive, standalone HTML prompt builder for designing detailed music-genera
 
 - Multi-genre prompt building and genre fusion.
 - Controls for tempo, key, energy, mood and groove.
-- Expanded genre and subgenre catalog, including extensive **Regional Mexican** coverage: norteño, norteño sax, banda sinaloense, mariachi, ranchera, corridos, corridos tumbados, sierreño, campirano, huapango, grupero, duranguense and tecnobanda.
+- Expanded international genre and subgenre catalog.
+- Extensive **Regional Mexican** coverage, including norteño, norteño sax, banda sinaloense, mariachi, ranchera, corridos, corridos tumbados, sierreño, campirano, huapango, grupero, duranguense and tecnobanda.
 - Custom text fields for user-defined genres and subgenres.
 - Detailed instrumentation across strings, brass, woodwinds, synthesizers, bass, guitars, keyboards and percussion.
 - Regional Mexican instruments, including accordion, bajo sexto, bajo quinto, requinto, tololoche, tuba, tambora, tarola and clarinets.
@@ -34,12 +44,13 @@ A responsive, standalone HTML prompt builder for designing detailed music-genera
 - Presets, light/dark themes and customizable colors.
 - Import/export of prompt configurations.
 
-### Duration and production formats
+### Duration and commercial production formats
 
 - Custom target duration using minutes and seconds.
 - Quick duration choices for common short and long formats.
 - Dedicated prompt direction for jingles, corporate instrumental themes, commercials and reels.
 - Musical direction can be tailored to the intended use, brand identity, message, vocal presence and video-editing context.
+- Brand and campaign moods can be expressed through the selected genre, instrumentation, arrangement and production direction.
 
 ## Prompt deliverables
 
@@ -49,13 +60,13 @@ The application retains the standard three-part Suno output:
 - **Lyrics:** user-provided lyrics or lyric-generation direction, including jingle and advertising copy requirements where applicable.
 - **Exclude:** styles, instruments, vocal characteristics and other elements to avoid.
 
-The application does not generate or submit music directly; it creates prompts for the user to copy into Suno.
+The application does not generate or submit music directly; it creates prompts for the user to copy into Suno. It does not include a separate Mozart AI deliverable.
 
 ## Run locally or host
 
 The application is a standalone static HTML page.
 
-1. Download the **Universal Music Studio — Version 2.0** HTML file.
+1. Download the **Universal Music Studio — Version 2.1** HTML file.
 2. To publish it on this repository, upload the application file to the repository root and name it **`index.html`**.
 3. Open `index.html` locally in a modern browser, or serve the folder with Apache, Nginx or another static web server.
 
@@ -75,6 +86,6 @@ The published site will be available at:
 ## Project
 
 - Repository: [hp1crmserver/music-prompt](https://github.com/hp1crmserver/music-prompt)
-- Current application release: **Universal Music Studio — Version 2.0**
+- Current application release: **Universal Music Studio — Version 2.1**
 - Expected deployment filename: **`index.html`**
 - Prompt target: **Suno**
