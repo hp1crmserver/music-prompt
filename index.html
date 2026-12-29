@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Universal Music Studio 2.1: catálogo ampliado de géneros y subgéneros, interfaz responsive para diseñar canciones, jingles, música corporativa y piezas para comerciales y reels en Suno.">
+<meta name="description" content="Universal Music Studio 2.2: idiomas vocales ampliados y biblioteca de géneros organizada de géneros y subgéneros, interfaz responsive para diseñar canciones, jingles, música corporativa y piezas para comerciales y reels en Suno.">
 <meta name="application-name" content="Universal Music Studio">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2350b8ff%27/%3E%3Cstop offset=%271%27 stop-color=%27%238175ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2717%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M27 15v27.5a8 8 0 1 1-5-7.4V22l24-5v21.5a8 8 0 1 1-5-7.4V12z%27 fill=%27%23081321%27/%3E%3C/svg%3E">
-<title>Universal Music Studio | Suno Prompt Architect · Version 2.1</title>
+<title>Universal Music Studio | Suno Prompt Architect · Version 2.2</title>
 <style>
 :root{
   --bg:#0b1220;--bg2:#111c2d;--panel:#142238;--panel2:#192b43;--panel3:#0e1929;
@@ -204,7 +204,7 @@ select,textarea,input{max-width:100%}
   <header class="topbar">
     <div class="brand">
       <div class="logo">♫</div>
-      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">VERSION 2.1</span></h1><p>Suno Prompt Architect · Music production &amp; genre library</p></div>
+      <div><h1>UNIVERSAL MUSIC STUDIO <span class="version-pill">VERSION 2.2</span></h1><p>Suno Prompt Architect · Music production &amp; genre library</p></div>
     </div>
     <div class="top-actions">
       <div class="action-group" aria-label="Acciones y apariencia">
@@ -269,7 +269,7 @@ select,textarea,input{max-width:100%}
             <div class="field"><label for="subgenre1">Subgénero principal</label><select id="subgenre1"></select></div>
             <div class="field"><label for="subgenre2">Subgénero complementario</label><select id="subgenre2"></select></div>
             <div class="field"><label for="customGenre">Género personalizado</label><input id="customGenre" type="text" placeholder="Escribe un género propio..."></div>
-            <div class="field"><label for="customSubgenre">Subgénero personalizado</label><input id="customSubgenre" type="text" placeholder="Escribe un subgénero o microestilo..."></div><div class="field full"><small class="hint">La biblioteca incluye estilos internacionales y una sección ampliada de Regional Mexicano. Los campos personalizados permiten introducir etiquetas propias.</small></div>
+            <div class="field"><label for="customSubgenre">Subgénero personalizado</label><input id="customSubgenre" type="text" placeholder="Escribe un subgénero o microestilo..."></div><div class="field full"><small class="hint">La biblioteca incluye estilos internacionales y una sección ampliada de Regional Mexicano. Los campos personalizados permiten introducir etiquetas propias. La biblioteca se organiza por familias sin eliminar estilos.</small></div>
             <div class="field full"><label for="blend">Balance de la fusión</label><select id="blend">
               <option value="">Seleccionar balance de fusión...</option><option value="Balanced fusion, both genres equally prominent">50/50 · Equilibrado</option>
               <option value="Primary genre dominant, secondary genre used as complementary elements">Predominio del género principal</option>
@@ -386,7 +386,7 @@ select,textarea,input{max-width:100%}
       </div>
     </aside>
   </main>
-  <p class="footer-note">Universal Music Studio 2.1 · Generador de prompts y entregables para Suno. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
+  <p class="footer-note">Universal Music Studio 2.2 · Generador de prompts y entregables para Suno. No requiere conexión a una API ni transmite tus configuraciones a servicios externos. Las configuraciones guardadas permanecen en el almacenamiento local de este navegador.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
@@ -431,7 +431,7 @@ const optionSets = {
   voice: [
     ['Instrumental — sin voces','Instrumental — no vocals'],['Solo coro armónico — sin letra cantada','Wordless harmonic choir only'],['Voz femenina solista','Female lead vocals'],['Voz masculina solista','Male lead vocals'],['Dueto femenino y masculino','Male and female duet vocals'],['Coro femenino con letra','Female choir with sung lyrics'],['Coro masculino con letra','Male choir with sung lyrics'],['Coro mixto con letra','Mixed symphonic choir with sung lyrics'],['Voz solista + coro armónico','Lead vocals supported by wordless harmonic choir'],['Vocal chops sin palabras','Wordless vocal chops'],['Voz hablada / Narración','Spoken word narration']
   ],
-  language: [['Español latinoamericano','Spanish lyrics, natural Latin American Spanish pronunciation'],['Español neutro','Spanish lyrics, clear neutral Spanish pronunciation'],['Inglés','English lyrics, natural English pronunciation'],['Bilingüe español / inglés','Bilingual Spanish and English lyrics'],['Portugués','Portuguese lyrics, natural Brazilian Portuguese pronunciation'],['Francés','French lyrics, natural French pronunciation'],['Italiano','Italian lyrics, natural Italian pronunciation']],
+  language: [['Español latinoamericano','Spanish lyrics, natural Latin American Spanish pronunciation'],['Español neutro','Spanish lyrics, clear neutral Spanish pronunciation'],['Inglés','English lyrics, natural English pronunciation'],['Bilingüe español / inglés','Bilingual Spanish and English lyrics'],['Portugués','Portuguese lyrics, natural Brazilian Portuguese pronunciation'],['Francés','French lyrics, natural French pronunciation'],['Italiano','Italian lyrics, natural Italian pronunciation'],['Hindi','Hindi lyrics, written in Devanagari script, with natural native Hindi pronunciation and idiomatic prosody'],['Alemán','German lyrics, natural native German pronunciation, clear consonants and idiomatic phrasing'],['Ruso','Russian lyrics, natural native Russian pronunciation, accurate stress placement and idiomatic phrasing']],
   vocalStyle: [['Emotiva y expresiva','Expressive, emotional vocal delivery'],['Épica y poderosa','Powerful soaring vocals with dramatic delivery'],['Etérea y atmosférica','Ethereal airy vocals and haunting melodies'],['Operística','Dramatic operatic vocal performance with sustained notes'],['Pop contemporáneo','Contemporary pop vocal delivery with catchy melodic phrasing'],['Rock potente','Powerful rock vocal delivery with dynamic intensity'],['Íntima y delicada','Intimate delicate vocals with restrained emotional expression'],['Soul / Gospel','Soulful expressive vocals with rich gospel-inspired dynamics'],['Íntima y narrativa','Intimate storytelling vocal performance with clear diction']],
   vocalTexture: [['Armonías en capas','Layered cinematic harmonies'],['Dobles voces','Doubled vocals and subtle harmonies'],['Coros amplios','Wide layered backing vocal ensembles'],['Voz cercana y seca','Intimate close-miked vocal with minimal effects'],['Reverb cinematográfica','Spacious cinematic reverberation and atmospheric vocal layers'],['Coro sinfónico de fondo','Symphonic choir backing layers supporting the lead vocals']],
   voiceRegister: [
@@ -463,7 +463,7 @@ const expandedGenres = [
 ];
 optionSets.genre1.push(...expandedGenres);
 
-// Version 2.1 — additional global, regional, contemporary and production-music genres.
+// Version 2.1 library retained; Version 2.2 adds organized category groups in selectors and more vocal languages.
 const genreExpansionV21 = [
  ['Future House','Future House'],['Bassline / UK Bass','Bassline and UK Bass'],['Speed Garage','Speed Garage'],['Garage House','Garage House'],['French House / Filter House','French House and Filter House'],['Nu-Disco','Nu-Disco'],['Italo Disco','Italo Disco'],['Eurodance','Eurodance'],['Eurobeat','Eurobeat'],['Hands Up','Hands Up Dance'],['Tech Trance','Tech Trance'],['Acid House','Acid House'],['Detroit Techno','Detroit Techno'],['Dub Techno','Dub Techno'],['Minimal Techno','Minimal Techno'],['Hardgroove Techno','Hardgroove Techno'],['Schranz','Schranz'],['Electro House','Electro House'],['Big Room','Big Room House'],['Progressive Breaks','Progressive Breaks'],['Jungle','Jungle'],['Jump-Up Drum and Bass','Jump-Up Drum and Bass'],['Drumstep','Drumstep'],['Liquid Funk','Liquid Funk'],['Glitch Hop','Glitch Hop'],['Chillstep','Chillstep'],['Chillwave','Chillwave'],['Witch House','Witch House'],['Ethereal Wave','Ethereal Wave'],['Post-Punk','Post-Punk'],['New Wave','New Wave'],['Gothic Rock','Gothic Rock'],['Glam Rock','Glam Rock'],['Classic Rock','Classic Rock'],['Art Rock','Art Rock'],['Krautrock','Krautrock'],['Stoner Rock','Stoner Rock'],['Desert Rock','Desert Rock'],['Math Rock','Math Rock'],['Mathcore','Mathcore'],['Djent','Djent'],['Thrash Metal','Thrash Metal'],['Death Metal','Death Metal'],['Melodic Death Metal','Melodic Death Metal'],['Black Metal','Black Metal'],['Doom Metal','Doom Metal'],['Sludge Metal','Sludge Metal'],['Industrial Metal','Industrial Metal'],['K-Pop','K-Pop'],['J-Pop','J-Pop'],['C-Pop','C-Pop'],['City Pop japonés','Japanese City Pop'],['Anime Pop','Anime Pop'],['J-Rock','J-Rock'],['Visual Kei','Visual Kei'],['Bollywood / Filmi','Bollywood and Filmi Music'],['Música clásica hindustani','Hindustani Classical Music'],['Música carnática','Carnatic Classical Music'],['Bhangra','Bhangra'],['Punjabi Pop','Punjabi Pop'],['Qawwali','Qawwali'],['Ghazal','Ghazal'],['Afropop','Afropop'],['Afro Soul','Afro Soul'],['Gqom','Gqom'],['Kwaito','Kwaito'],['Soukous','Soukous'],['Mbalax','Mbalax'],['Makossa','Makossa'],['Zouk','Zouk'],['Kompa / Compas','Kompa and Compas'],['Soca','Soca'],['Calypso','Calypso'],['Plena puertorriqueña','Puerto Rican Plena'],['Bomba puertorriqueña','Puerto Rican Bomba'],['Fado portugués','Portuguese Fado'],['Balkan Brass','Balkan Brass'],['Klezmer','Klezmer'],['Música folclórica griega','Greek Folk Music'],['Arabic Pop','Arabic Pop'],['Música persa','Persian Music'],['Música turca clásica','Turkish Classical Music'],['Sertanejo','Sertanejo'],['Sertanejo universitario','Sertanejo Universitário'],['Forró','Forró'],['Forró pé de serra','Forró Pé de Serra'],['Pagode brasileño','Brazilian Pagode'],['Samba-enredo','Samba-Enredo'],['Axé','Axé Music'],['Funk carioca','Funk Carioca'],['Brega Funk','Brega Funk'],['Pagode baiano','Pagode Baiano'],['Cumbia peruana / chicha','Peruvian Cumbia and Chicha'],['Cumbia amazónica','Amazonian Cumbia'],['Cumbia rebajada','Cumbia Rebajada'],['Cumbia villera','Cumbia Villera'],['Cumbia colombiana','Colombian Cumbia'],['Porro colombiano','Colombian Porro'],['Joropo venezolano','Venezuelan Joropo'],['Música llanera','Llanera Music'],['Pasillo ecuatoriano','Ecuadorian Pasillo'],['Pasillo colombiano','Colombian Pasillo'],['Cueca','Cueca'],['Tondero peruano','Peruvian Tondero'],['Marinera peruana','Peruvian Marinera'],['Vals criollo peruano','Peruvian Criollo Waltz'],['Tango electrónico','Electro Tango'],['Milonga','Milonga'],['Funk carioca melody','Funk Carioca Melody'],['Salsa choke','Salsa Choke'],['Timba cubana','Cuban Timba'],['Son montuno','Son Montuno'],['Rumba cubana','Cuban Rumba'],['Guaracha','Guaracha'],['Música jíbara','Puerto Rican Jibaro Music'],['Regional mexicano alternativo','Alternative Regional Mexican'],['Sierreño acústico','Acoustic Sierreño'],['Corrido progresivo instrumental','Instrumental Progressive Corrido'],['Música de videojuegos','Video Game Music'],['Anime Soundtrack','Anime Soundtrack'],['Trailer Music','Cinematic Trailer Music'],['Documentary Score','Documentary Film Score'],['Corporate / Production Music','Corporate and Production Music'],['Advertising / Library Music','Advertising and Library Music'],['Sonic Branding / Audio Logo','Sonic Branding and Audio Logo'],['Children’s Music','Children’s Music'],['Holiday / Christmas Music','Holiday and Christmas Music'],['Sports Anthem','Sports Anthem Music'],['Educational / Explainer Music','Educational and Explainer Video Music']
 ];
@@ -651,10 +651,66 @@ const fieldIds = [
  'vocalTexture','voiceRegister','voiceTessitura','voiceRangeCustom','lyricsMode','lyricsTheme','lyricsText','structure','introArrangement','verseArrangement','preChorusArrangement','chorusArrangement','bridgeArrangement','instrumentalBreak','finaleArrangement','customStructure','dynamics','transitions','production','mix','exclude'
 ];
 const blankState = Object.fromEntries(fieldIds.map(id => [id, '']));
+const genreSelectIds = new Set(['genre1','genre2','subgenre1','subgenre2']);
+const genreGroupOrder = [
+ 'Electrónica, Dance y Experimental',
+ 'Pop y Pop Asiático',
+ 'Rock y Metal',
+ 'Hip-Hop, Rap, R&B y Soul',
+ 'Jazz, Blues, Funk y Disco',
+ 'Latina, Urbana y Caribeña',
+ 'Regional Mexicano',
+ 'Country, Folk y Americana',
+ 'Música Africana',
+ 'Asia del Sur y Medio Oriente',
+ 'Asia Oriental',
+ 'Europa y Tradiciones del Mundo',
+ 'Clásica, Orquestal y Bandas Sonoras',
+ 'Góspel, Espiritual e Infantil',
+ 'Corporativa, Comercial y Producción',
+ 'Otros estilos'
+];
+const normalizedGenreLabel = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function genreGroupFor(label) {
+ const n=normalizedGenreLabel(label);
+ if(/norteno|banda |banda$|mariachi|ranchera|corrido|sierreno|campirano|huapango|grupero|duranguense|tecnobanda|quebradita|son jarocho|son huasteco|son istmeno|son calentano|polka nortena|redova|chotis|tololoche|tuba sinaloense|regional mexicano|regional mexican|musica huasteca|balada grupera|tamborazo|tierra caliente/.test(n)) return 'Regional Mexicano';
+ if(/corporate|commercial|advertis|sonic branding|audio logo|podcast|production music|library music|microjingle|bumper|explainer|documentary underscore|logo reveal|musica de espera|musica de presentacion ejecutiva|music for (reels|commercials)/.test(n)) return 'Corporativa, Comercial y Producción';
+ if(/bollywood|hindustani|carnatic|bhangra|punjabi|qawwali|ghazal|sitar|filmi|raga|bhajan|arabic|persian|persa|turkish|turca|maqam|middle eastern|afghan|iranian|indian/.test(n)) return 'Asia del Sur y Medio Oriente';
+ if(/k-pop|j-pop|c-pop|mandopop|cantopop|city pop|anime|enka|kayo|kayō|j-rock|visual kei|shibuya|gugak|taiko|guofeng|japanese|chinese|korean|mongolian|east asian/.test(n)) return 'Asia Oriental';
+ if(/afro|afrobeats|afropop|amapiano|gqom|kwaito|highlife|palm-wine|soukous|mbalax|makossa|juju niger|fuji niger|ethiopian|desert blues|tuareg|gnawa|african/.test(n)) return 'Música Africana';
+ if(/electronic|edm|house|techno|trance|psytrance|psy[ -]?(ambient|bient|dub|breaks)|drum and bass|drum & bass|jump-up|drumstep|dubstep|bass music|uk bass|bassline|breakbeat|breaks|breakcore|garage|jersey club|jungle|electro|synth|wave|ambient|new age|downtempo|chillout|chillstep|chillwave|balearic|idm|rave|glitch|hardgroove|hardstyle|hardcore techno|big beat|big room|future rave|future bass|speed house|eurodance|eurobeat|hands[ -]?up|trip-hop|trip hop|ebm|vaporwave|acid house|schranz/.test(n)) return 'Electrónica, Dance y Experimental';
+ if(/k-pop|j-pop|c-pop|mandopop|cantopop|pop|kay[oō]kyoku|city pop/.test(n)) return 'Pop y Pop Asiático';
+ if(/metal|rock|punk|grunge|shoegaze|dreamgaze|post-rock|post punk|post-punk|djent|mathcore|metalcore|hardcore|emo|krautrock|stoner|desert rock|gothic rock|glam rock|psychobilly|madchester|blackgaze|funeral doom|nwobhm|power ballad/.test(n)) return 'Rock y Metal';
+ if(/hip-hop|hip hop|rap|r&b|rnb|neo-soul|neosoul|soul|trap|drill|phonk|boom bap|chillhop|crunk|new jack swing|quiet storm/.test(n)) return 'Hip-Hop, Rap, R&B y Soul';
+ if(/funk carioca|brega funk|pagode baiano/.test(n)) return 'Latina, Urbana y Caribeña';
+ if(/jazz|blues|funk|disco|motown|swing|bebop|big band|gospel soul|blue-eyed soul|acid jazz/.test(n)) return 'Jazz, Blues, Funk y Disco';
+ if(/country|bluegrass|americana|folk|appalachian|celtic|irish|scottish|nordic|viking|old-time|roots music|fado|chanson|musette|italian canzone|tarantella|flamenco|copla|balkan|klezmer|greek|griega|sephardic|portuguese fado/.test(n)) return 'Country, Folk y Americana';
+ if(/latin|reggaeton|dembow|bachata|salsa|merengue|cumbia|vallenato|bolero|mambo|cha-cha|son cubano|rumba|flamenco pop|tango|milonga|bossa|samba|mpb|musica popular brasileira|sertanejo|forro|piseiro|arrocha|pagode|axe|funk carioca|brega funk|zouk|kompa|soca|calypso|dancehall|reggae|dub|ska|plena|bomba|jibara|joropo|llanera|pasillo|cueca|marinera|vals criollo|tondero|festejo|lando|porro|guaracha|timba|son montuno|samba-enredo|samba can|latin urban|world music fusion/.test(n)) return 'Latina, Urbana y Caribeña';
+ if(/classical|classico|clasico|clasicismo|baroque|barroco|romanticismo|romantic|impression|impresion|minimalis|neoclass|opera|ópera|chamber music|musica de camara|camera|cuarteto de cuerdas|orchestral|orquesta|symphonic|symphony|film score|soundtrack|cinematic|trailer music|score|horror tension|fantasy soundtrack|sci-fi|video game music|videojuegos|anime soundtrack/.test(n)) return 'Clásica, Orquestal y Bandas Sonoras';
+ if(/gospel|christian|sacred|spiritual|worship|children|infantil|nursery|villancico|christmas|holiday|sports anthem|himno deportivo|marcha ceremonial/.test(n)) return 'Góspel, Espiritual e Infantil';
+ if(/european|europe|world|world fusion|folk music|tradicional|traditional|ethnic|music of|global|miscellaneous/.test(n)) return 'Europa y Tradiciones del Mundo';
+ return 'Otros estilos';
+}
 const fillSelect = (id, items, placeholder='Seleccionar...') => {
  const el=$(id); if(!el) return; el.innerHTML='';
  const ph=document.createElement('option'); ph.value=''; ph.textContent=placeholder; el.appendChild(ph);
- (items||[]).forEach(item=>{const [label,value]=Array.isArray(item)?item:[item,item];const o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)});
+ if(genreSelectIds.has(id)) {
+  const grouped=new Map(genreGroupOrder.map(group=>[group,[]]));
+  (items||[]).forEach(item=>{
+   const [label,value]=Array.isArray(item)?item:[item,item];
+   const group=genreGroupFor(label);
+   if(!grouped.has(group)) grouped.set(group,[]);
+   grouped.get(group).push([label,value]);
+  });
+  grouped.forEach((entries,group)=>{
+   if(!entries.length) return;
+   const optgroup=document.createElement('optgroup'); optgroup.label=group;
+   entries.forEach(([label,value])=>{const o=document.createElement('option');o.value=value;o.textContent=label;optgroup.appendChild(o)});
+   el.appendChild(optgroup);
+  });
+ } else {
+  (items||[]).forEach(item=>{const [label,value]=Array.isArray(item)?item:[item,item];const o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)});
+ }
 };
 selectIds.forEach(id=>fillSelect(id, optionSets[id]));
 fillSelect('genre2', optionSets.genre1, 'No usar segundo género');
@@ -889,7 +945,7 @@ ${o.lyrics}
 
 EXCLUDE STYLES:
 ${o.exclude}`)});
-$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Universal_Music_Studio_V2.1_Deliverables.txt',`UNIVERSAL MUSIC STUDIO — VERSION 2.1
+$('downloadTxt').addEventListener('click',()=>{const o=window.currentOutputs;download('Universal_Music_Studio_V2.2_Deliverables.txt',`UNIVERSAL MUSIC STUDIO — VERSION 2.2
 
 STYLE OF MUSIC:
 ${o.style}
@@ -900,7 +956,7 @@ ${o.lyrics}
 EXCLUDE STYLES:
 ${o.exclude}
 `)});
-$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_V2.1_Config.json',JSON.stringify(readState(),null,2),'application/json'));
+$('exportJsonBtn').addEventListener('click',()=>download('Universal_Music_Studio_V2.2_Config.json',JSON.stringify(readState(),null,2),'application/json'));
 $('importJsonBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());applyState(data);clearActivePreset();showToast('Configuración importada')}catch(err){showToast('Archivo JSON no válido')}e.target.value=''});
 const storageKey='universalMusicStudio.savedConfigs.beta1'; // Keep prior key to preserve locally saved Beta 1.x configurations.
